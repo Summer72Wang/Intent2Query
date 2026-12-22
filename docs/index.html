@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intent2Query: From Natural Language Intent to Executable Spatiotemporal Queries for Multi-Agent Trajectory Retrieval</title>
+<meta name="description" content="Intent2Query translates natural-language intent into typed, map-aware DSL programs with signal temporal logic semantics and retrieves multi-agent traffic scenes from trajectory data. ICLR 2027.">
+<meta property="og:title" content="Intent2Query (ICLR 2027)">
+<meta property="og:description" content="From natural language intent to executable spatiotemporal queries for multi-agent trajectory retrieval.">
+<meta property="og:image" content="static/images/banner.png">
+<style>
+  :root {
+    --ink: #0f172a;
+    --muted: #475569;
+    --line: #e2e8f0;
+    --wash: #f8fafc;
+    --navy: #1e2a78;
+    --teal: #0f8f86;
+    --purple: #4c1d95;
+    --radius: 12px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    color: var(--ink);
+    background: #fff;
+    font: 17px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  main { max-width: 980px; margin: 0 auto; padding: 0 24px 64px; }
+  header.hero { text-align: center; padding: 48px 0 28px; }
+  .logo { width: min(520px, 90%); height: auto; }
+  h1 {
+    font-size: clamp(26px, 3.6vw, 38px);
+    line-height: 1.2;
+    margin: 20px auto 18px;
+    max-width: 900px;
+    letter-spacing: -0.01em;
+  }
+  h1 .brand { color: var(--navy); }
+  .authors { font-size: 19px; margin: 0; }
+  .authors span { white-space: nowrap; margin: 0 10px; }
+  .affil { color: var(--muted); margin: 4px 0 0; }
+  .venue {
+    display: inline-block;
+    margin: 14px 0 0;
+    padding: 4px 14px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, rgba(15,143,134,.12), rgba(76,29,149,.12));
+    color: var(--purple);
+    font-weight: 700;
+    letter-spacing: .02em;
+  }
+  .buttons { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 22px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 10px 20px; border-radius: 999px;
+    background: var(--ink); color: #fff; text-decoration: none; font-weight: 600; font-size: 16px;
+    transition: transform .12s ease, background .12s ease;
+  }
+  .btn:hover { background: var(--navy); transform: translateY(-1px); }
+  .btn svg { width: 18px; height: 18px; fill: currentColor; }
+  .btn.disabled { background: #cbd5e1; color: #334155; cursor: default; pointer-events: none; }
+  section { margin-top: 56px; }
+  h2 {
+    font-size: 26px; margin: 0 0 16px; text-align: center;
+    letter-spacing: -0.01em;
+  }
+  h2::after {
+    content: ""; display: block; width: 56px; height: 3px; margin: 10px auto 0; border-radius: 2px;
+    background: linear-gradient(90deg, var(--teal), var(--purple));
+  }
+  p { margin: 0 0 14px; }
+  .abstract p { text-align: justify; hyphens: auto; }
+  figure { margin: 0; }
+  figure img, figure video { width: 100%; height: auto; display: block; border-radius: var(--radius); }
+  figure.framed img { border: 1px solid var(--line); background: #fff; }
+  video { background: #000; }
+  figcaption { color: var(--muted); font-size: 15px; text-align: center; margin-top: 10px; }
+  .highlights { list-style: none; padding: 0; margin: 22px 0 0; display: grid; gap: 14px;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .highlights li { background: var(--wash); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; }
+  .highlights .num { display: block; font-size: 28px; font-weight: 800; color: var(--teal); line-height: 1.2; }
+  .highlights .vs { font-size: 15px; font-weight: 600; color: var(--muted); }
+  .highlights .what { display: block; font-size: 15px; color: var(--muted); margin-top: 4px; }
+  .videos { display: grid; gap: 28px; }
+  .bib { position: relative; }
+  pre {
+    background: var(--wash); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 18px 20px; overflow-x: auto; font-size: 14px; line-height: 1.5; margin: 0;
+  }
+  .copy {
+    position: absolute; top: 10px; right: 10px; border: 1px solid var(--line); background: #fff;
+    border-radius: 8px; padding: 4px 10px; font-size: 13px; cursor: pointer; color: var(--muted);
+  }
+  .copy:hover { color: var(--ink); }
+  footer { border-top: 1px solid var(--line); margin-top: 64px; padding: 24px; text-align: center; color: var(--muted); font-size: 14px; }
+  footer a, .content a { color: var(--navy); }
+  @media (max-width: 600px) { body { font-size: 16px; } .abstract p { text-align: left; } }
+</style>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <img class="logo" src="static/images/banner.png" alt="Intent2Query logo">
+    <h1><span class="brand">Intent2Query</span>: From Natural Language Intent to Executable Spatiotemporal Queries for Multi-Agent Trajectory Retrieval</h1>
+    <p class="authors"><span>Xia Wang</span><span>Ziyan An</span><span>Meiyi Ma</span><span>Jonathan Sprinkle</span></p>
+    <p class="affil">Vanderbilt University, Nashville, TN, USA</p>
+    <span class="venue">ICLR 2027</span>
+    <nav class="buttons" aria-label="Links">
+      <a class="btn disabled" aria-disabled="true" title="The arXiv version is being announced">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15H6zM14 3.5V8h4.5z"/></svg>Paper (arXiv, coming soon)</a>
+      <a class="btn" href="https://github.com/Summer72Wang/Intent2Query">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.11.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>Code</a>
+      <a class="btn" href="https://ndot-laddms.org/">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C7 2 3 3.8 3 6v12c0 2.2 4 4 9 4s9-1.8 9-4V6c0-2.2-4-4-9-4zm0 2c4.4 0 7 1.5 7 2s-2.6 2-7 2-7-1.5-7-2 2.6-2 7-2zM5 9.1C6.6 9.7 9.2 10 12 10s5.4-.3 7-.9V12c0 .5-2.6 2-7 2s-7-1.5-7-2zm0 6c1.6.6 4.2.9 7 .9s5.4-.3 7-.9V18c0 .5-2.6 2-7 2s-7-1.5-7-2z"/></svg>Dataset (LADDMS)</a>
+    </nav>
+  </header>
+
+  <section aria-labelledby="teaser">
+    <figure>
+      <video id="teaser" controls preload="metadata" playsinline poster="static/images/poster_overview.jpg">
+        <source src="static/videos/intent2query_overview.mp4" type="video/mp4">
+        Your browser cannot play this video. <a href="static/videos/intent2query_overview.mp4">Download it</a>.
+      </video>
+      <figcaption>Intent2Query in 30 seconds: a question in plain English becomes a program that searches recorded trajectories (illustrative animation with simulated trajectories).</figcaption>
+    </figure>
+  </section>
+
+  <section class="abstract content" aria-labelledby="abstract-h">
+    <h2 id="abstract-h">Abstract</h2>
+    <p>Retrieving semantically meaningful spatiotemporal trajectories from large-scale driving data is essential for analyzing complex traffic behaviors and improving autonomous systems, yet multi-agent interactions evolving over continuous space and time make retrieval inherently difficult. Meanwhile, existing systems lack both formally verifiable query constraints and an accessible interface aligned with natural language intent, which is more intuitive and flexible than example-driven similarity mining. Such intent is often ambiguous and requires semantic grounding with quantitative, verifiable evidence. We introduce Intent2Query, a framework that translates natural-language intent into a formally defined spatiotemporal query language and executes retrieval programs under Boolean and quantitative semantics. The proposed domain-specific language (DSL) is grounded in signal temporal logic (STL), enabling precise specification of multi-agent behaviors and spatiotemporal reasoning with quantitative robustness. Schema- and grammar-constrained parsing with deterministic validation guarantees executable queries. We further construct a human-annotated scene-level benchmark over intersection LiDAR data to evaluate parsing, retrieval and ranking performance. Against twelve baselines, including LLM-based judges and program synthesis, Intent2Query achieves the highest F1 on all three datasets and outperforms every baseline on medium and hard queries. On our benchmark, it improves F1 from 0.573 to 0.738 over the strongest baseline with non-overlapping confidence intervals, more than doubles the precision of an untyped temporal-logic parser (0.744 vs. 0.352), and gains most of F1 on medium and hard queries (0.708 vs. 0.525). It needs no labeled examples or fine-tuning and runs in 11.4&nbsp;s per query on one CPU thread, while a frontier LLM judge (Claude Opus 5.5) costs $1.71 and 270&nbsp;s per query and reaches lower F1 on 30 expert-written queries (0.706 vs. 0.753).</p>
+  </section>
+
+  <section class="content" aria-labelledby="method-h">
+    <h2 id="method-h">Method</h2>
+    <p>A user states an intent in natural language. A semantic parser, an LLM with grammar-constrained decoding, compiles it into a program of a typed, map-aware query language grounded in signal temporal logic, and deterministic validation guarantees that the program executes. The executor evaluates the program on every scene under Boolean and quantitative semantics; scenes that satisfy it are returned and ranked by their quantitative score, which grades retrieval by the degree of satisfaction.</p>
+    <figure class="framed">
+      <img src="static/images/overview.png" alt="Diagram: a user's natural-language intent is parsed by an LLM with grammar-constrained decoding into a DSL query, validated, and executed against a multi-agent trajectory database with map zones.">
+      <figcaption>User interaction and components of Intent2Query.</figcaption>
+    </figure>
+  </section>
+
+  <section class="content" aria-labelledby="results-h">
+    <h2 id="results-h">Results</h2>
+    <ul class="highlights">
+      <li><span class="num">0.738 <span class="vs">vs. 0.573</span></span><span class="what">F1 on our 300-intent LADDMS benchmark against the strongest of twelve baselines, with non-overlapping confidence intervals.</span></li>
+      <li><span class="num">0.708 <span class="vs">vs. 0.525</span></span><span class="what">F1 on the 251 medium and hard intents, where temporal composition, multi-agent reasoning and map constraints matter most.</span></li>
+      <li><span class="num">11.4&nbsp;s <span class="vs">vs. $1.71 + 270&nbsp;s</span></span><span class="what">Per query: Intent2Query on one CPU thread versus a frontier LLM judge (Claude Opus 5.5), which reaches lower F1 on 30 expert-written intents (0.706 vs. 0.753).</span></li>
+    </ul>
+    <figure class="framed" style="margin-top:22px">
+      <img src="static/images/retrieval_comparison.png" alt="Bar charts of precision, recall and F1 on LADDMS for easy (49), medium (105), hard (146) and all 300 queries, comparing Intent2Query with LLM-as-Judge (7B and 14B), NL2LTL-Rule, Few-Shot (k=3), Embedding Retrieval, RefAV and QBE-DT (k=10).">
+      <figcaption>Precision, recall and F1 on LADDMS by query difficulty: Intent2Query against seven baselines.</figcaption>
+    </figure>
+  </section>
+
+  <section class="content" id="videos" aria-labelledby="videos-h">
+    <h2 id="videos-h">Videos</h2>
+    <div class="videos">
+      <figure id="trailer">
+        <video controls preload="metadata" playsinline poster="static/images/poster_trailer.jpg">
+          <source src="static/videos/intent2query_trailer.mp4" type="video/mp4">
+          Your browser cannot play this video. <a href="static/videos/intent2query_trailer.mp4">Download it</a>.
+        </video>
+        <figcaption>Trailer: a dramatization with illustrative overlays, synthetic voices and an original score. Live-action stock footage from Pexels; none of it is LADDMS data.</figcaption>
+      </figure>
+      <figure id="demo">
+        <video controls preload="metadata" playsinline poster="static/images/poster_demo_tour.jpg">
+          <source src="static/videos/intent2query_demo_tour.mp4" type="video/mp4">
+          Your browser cannot play this video. <a href="static/videos/intent2query_demo_tour.mp4">Download it</a>.
+        </video>
+        <figcaption>Demo walkthrough: natural-language queries replayed on recorded roadside LiDAR trajectories from LADDMS.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="content" aria-labelledby="bib-h">
+    <h2 id="bib-h">Citation</h2>
+    <div class="bib">
+      <button class="copy" type="button" onclick="navigator.clipboard.writeText(document.getElementById('bibtex').innerText).then(()=>{this.textContent='Copied';setTimeout(()=>this.textContent='Copy',1500)})">Copy</button>
+<pre id="bibtex">@inproceedings{wang2027intent2query,
+  title     = {Intent2Query: From Natural Language Intent to Executable Spatiotemporal
+               Queries for Multi-Agent Trajectory Retrieval},
+  author    = {Wang, Xia and An, Ziyan and Ma, Meiyi and Sprinkle, Jonathan},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2027}
+}</pre>
+    </div>
+  </section>
+
+  <section class="content" aria-labelledby="ack-h">
+    <h2 id="ack-h">Acknowledgements</h2>
+    <p style="text-align:center">This work was supported in part by the National Science Foundation (NSF) under Grant Nos. 2434400, 2443803 and 2427711.</p>
+  </section>
+</main>
+<footer>
+  Intent2Query, ICLR 2027 &middot; <a href="https://github.com/Summer72Wang/Intent2Query">Code on GitHub</a> &middot; This page is in the repository's <code>docs/</code> folder.
+</footer>
+</body>
+</html>

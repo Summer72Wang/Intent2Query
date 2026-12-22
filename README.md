@@ -1,4 +1,35 @@
-# Intent2Query: supplementary code and data
+<p align="center">
+  <img src="docs/static/images/banner.png" alt="Intent2Query" width="560">
+</p>
+
+<h2 align="center">Intent2Query: From Natural Language Intent to Executable Spatiotemporal Queries for Multi-Agent Trajectory Retrieval</h2>
+
+<p align="center">
+  Xia Wang, Ziyan An, Meiyi Ma, Jonathan Sprinkle<br>
+  Vanderbilt University
+</p>
+
+<p align="center"><b>ICLR 2027</b></p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/arXiv-coming%20soon-b31b1b.svg" alt="arXiv: coming soon">
+  <a href="https://ndot-laddms.org/"><img src="https://img.shields.io/badge/Dataset-LADDMS-0f766e.svg" alt="Dataset: LADDMS"></a>
+  <a href="https://summer72wang.github.io/Intent2Query/"><img src="https://img.shields.io/badge/Project-Website-4c1d95.svg" alt="Project website"></a>
+</p>
+
+<p align="center">
+  <img src="docs/static/images/overview.png" alt="Intent2Query overview: a natural-language intent is parsed with grammar-constrained decoding into a typed DSL query, validated, and executed on multi-agent trajectories" width="900">
+</p>
+
+<table align="center">
+  <tr>
+    <td align="center"><a href="https://summer72wang.github.io/Intent2Query/#teaser"><img src="docs/static/images/thumb_overview.jpg" alt="Play the overview video" width="270"></a><br><sub>Overview animation (30 s)</sub></td>
+    <td align="center"><a href="https://summer72wang.github.io/Intent2Query/#trailer"><img src="docs/static/images/thumb_trailer.jpg" alt="Play the trailer" width="270"></a><br><sub>Trailer (30 s)</sub></td>
+    <td align="center"><a href="https://summer72wang.github.io/Intent2Query/#demo"><img src="docs/static/images/thumb_demo_tour.jpg" alt="Play the demo walkthrough" width="270"></a><br><sub>Demo walkthrough (70 s)</sub></td>
+  </tr>
+</table>
+
+## Overview
 
 Retrieval of multi-agent traffic scenes from natural-language intents. A front end compiles an intent into a
 program of a typed domain-specific language (DSL) with Signal Temporal Logic (STL) semantics; the executor evaluates
@@ -54,7 +85,8 @@ data/
   external/interaction/<recording>/          an INTERACTION intersection recording (DR_USA_Intersection_EP0)
 ```
 
-* **LADDMS** is a third-party LiDAR trajectory dataset (Barbour et al., 2025); it is available from its providers.
+* **LADDMS** is a third-party LiDAR trajectory dataset (Barbour et al., 2025); it is available from its providers
+  ([ndot-laddms.org](https://ndot-laddms.org/)).
 * **NGSIM** (US Department of Transportation) and **INTERACTION** (Zhan et al., 2019) are public; INTERACTION
   requires accepting its license on the dataset website.
 
@@ -221,6 +253,17 @@ python experiments/dataset_stats.py --data-dir data          # Table 1
 The RefAV-style baseline follows the prompt template, code extraction and repair procedure of RefAV's released code
 (Davidson et al., 2026); its API (`experiments/baselines/refav_api.py`) is our port of RefAV's atomic functions to these
 corpora. Model weights are downloaded from their public repositories (Hugging Face, Ollama, MLX community).
+
+## Citation
+
+```bibtex
+@inproceedings{wang2027intent2query,
+  title     = {Intent2Query: From Natural Language Intent to Executable Spatiotemporal Queries for Multi-Agent Trajectory Retrieval},
+  author    = {Wang, Xia and An, Ziyan and Ma, Meiyi and Sprinkle, Jonathan},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2027}
+}
+```
 
 ## License
 
