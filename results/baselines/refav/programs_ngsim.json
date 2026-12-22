@@ -1,0 +1,781 @@
+{
+ "Q01": {
+  "text": "A vehicle brakes hard.",
+  "from_laddms": "Q01",
+  "raw": "```python\ndescription = 'A vehicle brakes hard.'\nvehicles = get_objects_of_category(\"VEHICLE\")\nhard_braking_vehicles = accelerating(vehicles, min_accel=-math.inf, max_accel=-2.5)\noutput_scenario(hard_braking_vehicles)\n```",
+  "code": "vehicles = get_objects_of_category(\"VEHICLE\")\nhard_braking_vehicles = accelerating(vehicles, min_accel=-math.inf, max_accel=-2.5)\noutput_scenario(hard_braking_vehicles)",
+  "done_reason": "stop",
+  "tokens": 56,
+  "secs": 16.871710062026978
+ },
+ "Q02": {
+  "text": "A car makes a sharp stop.",
+  "from_laddms": "Q02",
+  "raw": "```python\ndescription = 'car making a sharp stop'\nvehicles = get_objects_of_category(\"VEHICLE\")\nsharp_stopping_vehicles = scenario_and([accelerating(vehicles, min_accel=-math.inf, max_accel=-2.5), stationary(vehicles)])\noutput_scenario(sharp_stopping_vehicles)\n```",
+  "code": "vehicles = get_objects_of_category(\"VEHICLE\")\nsharp_stopping_vehicles = scenario_and([accelerating(vehicles, min_accel=-math.inf, max_accel=-2.5), stationary(vehicles)])\noutput_scenario(sharp_stopping_vehicles)",
+  "done_reason": "stop",
+  "tokens": 66,
+  "secs": 19.466432094573975
+ },
+ "Q03": {
+  "text": "A vehicle turns left.",
+  "from_laddms": "Q03",
+  "raw": "```python\ndescription = 'vehicle turning left'\nvehicles = get_objects_of_category(\"VEHICLE\")\nleft_turning_vehicles = turning(vehicles, \"left\")\noutput_scenario(left_turning_vehicles)\n```",
+  "code": "vehicles = get_objects_of_category(\"VEHICLE\")\nleft_turning_vehicles = turning(vehicles, \"left\")\noutput_scenario(left_turning_vehicles)",
+  "done_reason": "stop",
+  "tokens": 44,
+  "secs": 16.908231735229492
+ },
+ "Q031": {
+  "text": "A vehicle turns right.",
+  "from_laddms": "Q031",
+  "raw": "```python\ndescription = 'vehicle turning right'\nvehicles = get_objects_of_category(\"VEHICLE\")\nright_turning_vehicles = turning(vehicles, \"right\")\noutput_scenario(right_turning_vehicles)\n```",
+  "code": "vehicles = get_objects_of_category(\"VEHICLE\")\nright_turning_vehicles = turning(vehicles, \"right\")\noutput_scenario(right_turning_vehicles)",
+  "done_reason": "stop",
+  "tokens": 44,
+  "secs": 17.036802768707275
+ },
+ "Q032": {
+  "text": "A vehicle accelerates.",
+  "from_laddms": "Q032",
+  "raw": "```python\ndescription = 'vehicle that is accelerating'\nvehicles = get_objects_of_category(\"VEHICLE\")\naccelerating_vehicles = accelerating(vehicles)\noutput_scenario(accelerating_vehicles)\n```",
+  "code": "vehicles = get_objects_of_category(\"VEHICLE\")\naccelerating_vehicles = accelerating(vehicles)\noutput_scenario(accelerating_vehicles)",
+  "done_reason": "stop",
+  "tokens": 43,
+  "secs": 16.804769039154053
+ },
+ "Q033": {
+  "text": "A vehicle is stationary.",
+  "from_laddms": "Q033",
+  "raw": "```python\ndescription = 'vehicle is stationary'\nvehicles = get_objects_of_category(\"VEHICLE\")\nstationary_vehicles = stationary(vehicles)\noutput_scenario(stationary_vehicles)\n```",
+  "code": "vehicles = get_objects_of_category(\"VEHICLE\")\nstationary_vehicles = stationary(vehicles)\noutput_scenario(stationary_vehicles)",
+  "done_reason": "stop",
+  "tokens": 39,
+  "secs": 17.33465003967285
+ },
+ "Q034": {
+  "text": "A vehicle is in motion.",
+  "from_laddms": "Q034",
+  "raw": "```python\ndescription = 'vehicle in motion'\nvehicles = get_objects_of_category(\"VEHICLE\")\nmoving_vehicles = has_velocity(vehicles, min_velocity=0.5)\noutput_scenario(moving_vehicles)\n```",
+  "code": "vehicles = get_objects_of_category(\"VEHICLE\")\nmoving_vehicles = has_velocity(vehicles, min_velocity=0.5)\noutput_scenario(moving_vehicles)",
+  "done_reason": "stop",
+  "tokens": 46,
+  "secs": 17.374078035354614
+ },
+ "Q035": {
+  "text": "A vehicle decelerates.",
+  "from_laddms": "Q035",
+  "raw": "```python\ndescription = 'vehicle decelerating'\nvehicles = get_objects_of_category(\"VEHICLE\")\ndecelerating_vehicles = accelerating(vehicles, min_accel=-1.0, max_accel=-0.5)\noutput_scenario(decelerating_vehicles)\n```",
+  "code": "vehicles = get_objects_of_category(\"VEHICLE\")\ndecelerating_vehicles = accelerating(vehicles, min_accel=-1.0, max_accel=-0.5)\noutput_scenario(decelerating_vehicles)",
+  "done_reason": "stop",
+  "tokens": 58,
+  "secs": 19.614535093307495
+ },
+ "Q036": {
+  "text": "A vehicle makes a U-turn.",
+  "from_laddms": "Q036",
+  "raw": "```python\ndescription = 'vehicle making a U-turn'\nvehicles = get_objects_of_category(\"VEHICLE\")\nturning_vehicles = turning(vehicles, \"left\")\nu_turn_vehicles = scenario_and([turning_vehicles, has_objects_in_relative_direction(turning_vehicles, turning_vehicles, \"right\", within_distance=25)])\noutput_scenario(u_turn_vehicles)\n```",
+  "code": "vehicles = get_objects_of_category(\"VEHICLE\")\nturning_vehicles = turning(vehicles, \"left\")\nu_turn_vehicles = scenario_and([turning_vehicles, has_objects_in_relative_direction(turning_vehicles, turning_vehicles, \"right\", within_distance=25)])\noutput_scenario(u_turn_vehicles)",
+  "done_reason": "stop",
+  "tokens": 80,
+  "secs": 21.50665283203125
+ },
+ "Q04": {
+  "text": "A vehicle is moving before it stops.",
+  "from_laddms": "Q04",
+  "raw": "```python\ndescription = 'vehicle moving before it stops'\nvehicles = get_objects_of_category(\"VEHICLE\")\nmoving_vehicles = has_velocity(vehicles, min_velocity=0.5)\nstopped_vehicles = stationary(vehicles)\noutput_scenario(scenario_and([moving_vehicles, stopped_vehicles]))\n```",
+  "code": "vehicles = get_objects_of_category(\"VEHICLE\")\nmoving_vehicles = has_velocity(vehicles, min_velocity=0.5)\nstopped_vehicles = stationary(vehicles)\noutput_scenario(scenario_and([moving_vehicles, stopped_vehicles]))",
+  "done_reason": "stop",
+  "tokens": 63,
+  "secs": 19.30243182182312
+ },
+ "Q041": {
+  "text": "A vehicle exceeds 10 m/s.",
+  "from_laddms": "Q041",
+  "raw": "```python\ndescription = 'vehicle that exceeds 10 m/s'\nvehicles = get_objects_of_category(\"VEHICLE\")\nfast_vehicles = has_velocity(vehicles, min_velocity=10)\noutput_scenario(fast_vehicles)\n```",
+  "code": "vehicles = get_objects_of_category(\"VEHICLE\")\nfast_vehicles = has_velocity(vehicles, min_velocity=10)\noutput_scenario(fast_vehicles)",
+  "done_reason": "stop",
+  "tokens": 50,
+  "secs": 19.433831930160522
+ },
+ "Q042": {
+  "text": "A vehicle travels faster than 15 m/s.",
+  "from_laddms": "Q042",
+  "raw": "```python\ndescription = 'vehicle traveling faster than 15 m/s'\nvehicles = get_objects_of_category(\"VEHICLE\")\nfast_vehicles = has_velocity(vehicles, min_velocity=15)\noutput_scenario(fast_vehicles)\n```",
+  "code": "vehicles = get_objects_of_category(\"VEHICLE\")\nfast_vehicles = has_velocity(vehicles, min_velocity=15)\noutput_scenario(fast_vehicles)",
+  "done_reason": "stop",
+  "tokens": 51,
+  "secs": 18.239685773849487
+ },
+ "Q043": {
+  "text": "A vehicle moves slowly below 2 m/s.",
+  "from_laddms": "Q043",
+  "raw": "```python\ndescription = 'vehicle moving slowly below 2 m/s'\nvehicles = get_objects_of_category(\"VEHICLE\")\nslow_vehicles = has_velocity(vehicles, min_velocity=0.5, max_velocity=2)\noutput_scenario(slow_vehicles)\n```",
+  "code": "vehicles = get_objects_of_category(\"VEHICLE\")\nslow_vehicles = has_velocity(vehicles, min_velocity=0.5, max_velocity=2)\noutput_scenario(slow_vehicles)",
+  "done_reason": "stop",
+  "tokens": 56,
+  "secs": 19.10360598564148
+ },
+ "Q044": {
+  "text": "A vehicle remains stopped for at least 5 seconds.",
+  "from_laddms": "Q044",
+  "raw": "```python\ndescription = 'vehicle remains stopped for at least 5 seconds'\nvehicles = get_objects_of_category(\"VEHICLE\")\nstopped_vehicles = stationary(vehicles)\n# Define a threshold for the minimum duration the vehicle must be stationary\nmin_duration = 5  # seconds\n# Find timestamps where the vehicle is stationary for at least 5 seconds\nlong_stopped_vehicles = {timestamp: track for timestamp, track in stopped_vehicles.items() if len(track) >= min_duration}\noutput_scenario(long_stopped_vehicles)\n```",
+  "code": "vehicles = get_objects_of_category(\"VEHICLE\")\nstopped_vehicles = stationary(vehicles)\n# Define a threshold for the minimum duration the vehicle must be stationary\nmin_duration = 5  # seconds\n# Find timestamps where the vehicle is stationary for at least 5 seconds\nlong_stopped_vehicles = {timestamp: track for timestamp, track in stopped_vehicles.items() if len(track) >= min_duration}\noutput_scenario(long_stopped_vehicles)",
+  "done_reason": "stop",
+  "tokens": 111,
+  "secs": 25.79612898826599
+ },
+ "Q045": {
+  "text": "A vehicle remains stopped for at least 10 seconds.",
+  "from_laddms": "Q045",
+  "raw": "```python\ndescription = 'vehicle remains stopped for at least 10 seconds'\nvehicles = get_objects_of_category(\"VEHICLE\")\nstopped_vehicles = stationary(vehicles)\n# Filter to find vehicles that are stopped for at least 10 seconds\nat_least_10_seconds = scenario_and([stopped_vehicles, has_low_time_to_collision(stopped_vehicles, stopped_vehicles, max_ttc=10.0, max_distance=inf)])\noutput_scenario(at_least_10_seconds)\n```",
+  "code": "vehicles = get_objects_of_category(\"VEHICLE\")\nstopped_vehicles = stationary(vehicles)\n# Filter to find vehicles that are stopped for at least 10 seconds\nat_least_10_seconds = scenario_and([stopped_vehicles, has_low_time_to_collision(stopped_vehicles, stopped_vehicles, max_ttc=10.0, max_distance=inf)])\noutput_scenario(at_least_10_seconds)",
+  "done_reason": "stop",
+  "tokens": 105,
+  "secs": 25.220728874206543
+ },
+ "Q047": {
+  "text": "A vehicle turns right and then stops.",
+  "from_laddms": "Q047",
+  "raw": "```python\ndescription = 'vehicle turning right and then stopping'\nvehicles = get_objects_of_category(\"VEHICLE\")\n# First, find vehicles that are turning right\nright_turning_vehicles = turning(vehicles, \"right\")\n\n# Then, find the timestamps where the vehicle is stationary after the turn\nright_turning_vehicles_stationary = scenario_and([right_turning_vehicles, stationary(vehicles)])\n\n# Output the final scenario\noutput_scenario(right_turning_vehicles_stationary)\n```",
+  "code": "vehicles = get_objects_of_category(\"VEHICLE\")\n# First, find vehicles that are turning right\nright_turning_vehicles = turning(vehicles, \"right\")\n\n# Then, find the timestamps where the vehicle is stationary after the turn\nright_turning_vehicles_stationary = scenario_and([right_turning_vehicles, stationary(vehicles)])\n\n# Output the final scenario\noutput_scenario(right_turning_vehicles_stationary)",
+  "done_reason": "stop",
+  "tokens": 101,
+  "secs": 25.056774854660034
+ },
+ "Q048": {
+  "text": "A vehicle stops and then starts moving again.",
+  "from_laddms": "Q048",
+  "raw": "```python\ndescription = 'vehicle that stops and then starts moving again'\nvehicles = get_objects_of_category(\"VEHICLE\")\nstopped_vehicles = stationary(vehicles)\nmoving_vehicles = has_velocity(vehicles, min_velocity=0.5)\noutput_scenario(scenario_and([stopped_vehicles, moving_vehicles]))\n```",
+  "code": "vehicles = get_objects_of_category(\"VEHICLE\")\nstopped_vehicles = stationary(vehicles)\nmoving_vehicles = has_velocity(vehicles, min_velocity=0.5)\noutput_scenario(scenario_and([stopped_vehicles, moving_vehicles]))",
+  "done_reason": "stop",
+  "tokens": 66,
+  "secs": 19.885499954223633
+ },
+ "Q049": {
+  "text": "A vehicle accelerates and then decelerates.",
+  "from_laddms": "Q049",
+  "raw": "```python\ndescription = 'vehicle that accelerates and then decelerates'\nvehicles = get_objects_of_category(\"VEHICLE\")\naccelerating_vehicles = accelerating(vehicles)\ndecelerating_vehicles = scenario_not(has_velocity(accelerating_vehicles, min_velocity=0.5), accelerating_vehicles)\noutput_scenario(scenario_and([accelerating_vehicles, decelerating_vehicles]))\n```",
+  "code": "vehicles = get_objects_of_category(\"VEHICLE\")\naccelerating_vehicles = accelerating(vehicles)\ndecelerating_vehicles = scenario_not(has_velocity(accelerating_vehicles, min_velocity=0.5), accelerating_vehicles)\noutput_scenario(scenario_and([accelerating_vehicles, decelerating_vehicles]))",
+  "done_reason": "stop",
+  "tokens": 86,
+  "secs": 23.40699791908264
+ },
+ "Q05": {
+  "text": "A vehicle decelerates to a stop.",
+  "from_laddms": "Q05",
+  "raw": "```python\ndescription = 'vehicle decelerating to a stop'\nvehicles = get_objects_of_category(\"VEHICLE\")\ndecelerating_vehicles = accelerating(vehicles, min_accel=-1.0, max_accel=0.0)\nstopped_vehicles = stationary(decelerating_vehicles)\noutput_scenario(stopped_vehicles)\n```",
+  "code": "vehicles = get_objects_of_category(\"VEHICLE\")\ndecelerating_vehicles = accelerating(vehicles, min_accel=-1.0, max_accel=0.0)\nstopped_vehicles = stationary(decelerating_vehicles)\noutput_scenario(stopped_vehicles)",
+  "done_reason": "stop",
+  "tokens": 71,
+  "secs": 24.44431209564209
+ },
+ "Q051": {
+  "text": "A car rapidly decelerates.",
+  "from_laddms": "Q051",
+  "raw": "```python\ndescription = 'car rapidly decelerating'\nvehicles = get_objects_of_category(\"VEHICLE\")\n# Identify vehicles that are decelerating\ndecelerating_vehicles = accelerating(vehicles, min_accel=-2.0, max_accel=-1.0)\n\n# Output the scenario\noutput_scenario(decelerating_vehicles)\n```",
+  "code": "vehicles = get_objects_of_category(\"VEHICLE\")\n# Identify vehicles that are decelerating\ndecelerating_vehicles = accelerating(vehicles, min_accel=-2.0, max_accel=-1.0)\n\n# Output the scenario\noutput_scenario(decelerating_vehicles)",
+  "done_reason": "stop",
+  "tokens": 73,
+  "secs": 24.19383406639099
+ },
+ "Q052": {
+  "text": "A vehicle performs an emergency stop.",
+  "from_laddms": "Q052",
+  "raw": "```python\ndescription = 'vehicle performing an emergency stop'\nvehicles = get_objects_of_category(\"VEHICLE\")\n# Identify vehicles that are stationary\nstopped_vehicles = stationary(vehicles)\n\n# Identify vehicles that are accelerating with a significant deceleration (braking)\nbraking_vehicles = accelerating(stopped_vehicles, min_accel=-2.0, max_accel=-5.0)\n\n# Combine the stationary and braking vehicles to find the emergency stop scenario\nemergency_stop_vehicles = scenario_and([stopped_vehicles, braking_vehicles])\n\n# Output the scenario\noutput_scenario(emergency_stop_vehicles)\n```",
+  "code": "vehicles = get_objects_of_category(\"VEHICLE\")\n# Identify vehicles that are stationary\nstopped_vehicles = stationary(vehicles)\n\n# Identify vehicles that are accelerating with a significant deceleration (braking)\nbraking_vehicles = accelerating(stopped_vehicles, min_accel=-2.0, max_accel=-5.0)\n\n# Combine the stationary and braking vehicles to find the emergency stop scenario\nemergency_stop_vehicles = scenario_and([stopped_vehicles, braking_vehicles])\n\n# Output the scenario\noutput_scenario(emergency_stop_vehicles)",
+  "done_reason": "stop",
+  "tokens": 124,
+  "secs": 33.773951053619385
+ },
+ "Q056": {
+  "text": "A vehicle exceeds 20 m/s.",
+  "from_laddms": "Q056",
+  "raw": "```python\ndescription = 'vehicle that exceeds 20 m/s'\nvehicles = get_objects_of_category(\"VEHICLE\")\nfast_vehicles = has_velocity(vehicles, min_velocity=20)\noutput_scenario(fast_vehicles)\n```",
+  "code": "vehicles = get_objects_of_category(\"VEHICLE\")\nfast_vehicles = has_velocity(vehicles, min_velocity=20)\noutput_scenario(fast_vehicles)",
+  "done_reason": "stop",
+  "tokens": 50,
+  "secs": 23.05103898048401
+ },
+ "Q057": {
+  "text": "A vehicle drives at walking pace.",
+  "from_laddms": "Q057",
+  "raw": "```python\ndescription = 'vehicle driving at walking pace'\nvehicles = get_objects_of_category(\"VEHICLE\")\nwalking_vehicles = has_velocity(vehicles, min_velocity=0.5, max_velocity=1.5)\noutput_scenario(walking_vehicles)\n```",
+  "code": "vehicles = get_objects_of_category(\"VEHICLE\")\nwalking_vehicles = has_velocity(vehicles, min_velocity=0.5, max_velocity=1.5)\noutput_scenario(walking_vehicles)",
+  "done_reason": "stop",
+  "tokens": 55,
+  "secs": 22.738516092300415
+ },
+ "Q058": {
+  "text": "A vehicle brakes hard and then accelerates.",
+  "from_laddms": "Q058",
+  "raw": "```python\ndescription = 'vehicle brakes hard and then accelerates'\nvehicles = get_objects_of_category(\"VEHICLE\")\nhard_braking_vehicles = accelerating(vehicles, min_accel=-2.5)\naccelerating_vehicles = has_velocity(vehicles, min_velocity=2)\noutput_scenario(scenario_and([hard_braking_vehicles, accelerating_vehicles]))\n```",
+  "code": "vehicles = get_objects_of_category(\"VEHICLE\")\nhard_braking_vehicles = accelerating(vehicles, min_accel=-2.5)\naccelerating_vehicles = has_velocity(vehicles, min_velocity=2)\noutput_scenario(scenario_and([hard_braking_vehicles, accelerating_vehicles]))",
+  "done_reason": "stop",
+  "tokens": 76,
+  "secs": 25.96253275871277
+ },
+ "Q061": {
+  "text": "A vehicle turns left or right.",
+  "from_laddms": "Q061",
+  "raw": "```python\ndescription = 'vehicle turning left or right'\nvehicles = get_objects_of_category(\"VEHICLE\")\nturning_left_vehicles = turning(vehicles, \"left\")\nturning_right_vehicles = turning(vehicles, \"right\")\noutput_scenario(scenario_or([turning_left_vehicles, turning_right_vehicles]))\n```",
+  "code": "vehicles = get_objects_of_category(\"VEHICLE\")\nturning_left_vehicles = turning(vehicles, \"left\")\nturning_right_vehicles = turning(vehicles, \"right\")\noutput_scenario(scenario_or([turning_left_vehicles, turning_right_vehicles]))",
+  "done_reason": "stop",
+  "tokens": 68,
+  "secs": 25.64111065864563
+ },
+ "Q062": {
+  "text": "A vehicle neither moves nor accelerates.",
+  "from_laddms": "Q062",
+  "raw": "```python\ndescription = 'vehicle neither moves nor accelerates'\nvehicles = get_objects_of_category(\"VEHICLE\")\nnot_moving_vehicles = stationary(vehicles)\nnot_accelerating_vehicles = scenario_not(accelerating(vehicles), not_moving_vehicles)\noutput_scenario(not_accelerating_vehicles)\n```",
+  "code": "vehicles = get_objects_of_category(\"VEHICLE\")\nnot_moving_vehicles = stationary(vehicles)\nnot_accelerating_vehicles = scenario_not(accelerating(vehicles), not_moving_vehicles)\noutput_scenario(not_accelerating_vehicles)",
+  "done_reason": "stop",
+  "tokens": 67,
+  "secs": 24.320608139038086
+ },
+ "Q063": {
+  "text": "Any agent brakes hard.",
+  "from_laddms": "Q063",
+  "raw": "```python\ndescription = 'any agent brakes hard'\nobjects = get_objects_of_category(\"ANY\")\nhard_braking = accelerating(objects, min_accel=-math.inf, max_accel=-2.5)\noutput_scenario(hard_braking)\n```",
+  "code": "objects = get_objects_of_category(\"ANY\")\nhard_braking = accelerating(objects, min_accel=-math.inf, max_accel=-2.5)\noutput_scenario(hard_braking)",
+  "done_reason": "stop",
+  "tokens": 49,
+  "secs": 22.959123849868774
+ },
+ "Q064": {
+  "text": "A vehicle is moving fast above 12 m/s.",
+  "from_laddms": "Q064",
+  "raw": "```python\ndescription = 'vehicle moving fast above 12 m/s'\nvehicles = get_objects_of_category(\"VEHICLE\")\nfast_vehicles = has_velocity(vehicles, min_velocity=12)\noutput_scenario(fast_vehicles)\n```",
+  "code": "vehicles = get_objects_of_category(\"VEHICLE\")\nfast_vehicles = has_velocity(vehicles, min_velocity=12)\noutput_scenario(fast_vehicles)",
+  "done_reason": "stop",
+  "tokens": 51,
+  "secs": 23.174569129943848
+ },
+ "Q065": {
+  "text": "A vehicle decelerates then accelerates.",
+  "from_laddms": "Q065",
+  "raw": "```python\ndescription = 'vehicle decelerating then accelerating'\nvehicles = get_objects_of_category(\"VEHICLE\")\ndecelerating_vehicles = accelerating(vehicles, min_accel=-1.0, max_accel=0.0)\naccelerating_vehicles = accelerating(vehicles, min_accel=1.0)\ndecelerating_then_accelerating = scenario_and([decelerating_vehicles, accelerating_vehicles])\noutput_scenario(decelerating_then_accelerating)\n```",
+  "code": "vehicles = get_objects_of_category(\"VEHICLE\")\ndecelerating_vehicles = accelerating(vehicles, min_accel=-1.0, max_accel=0.0)\naccelerating_vehicles = accelerating(vehicles, min_accel=1.0)\ndecelerating_then_accelerating = scenario_and([decelerating_vehicles, accelerating_vehicles])\noutput_scenario(decelerating_then_accelerating)",
+  "done_reason": "stop",
+  "tokens": 102,
+  "secs": 63.92139291763306
+ },
+ "Q066": {
+  "text": "A vehicle creeps forward slowly.",
+  "from_laddms": "Q066",
+  "raw": "```python\ndescription = 'vehicle creeping forward slowly'\nvehicles = get_objects_of_category(\"VEHICLE\")\nslow_vehicles = has_velocity(vehicles, min_velocity=0.5, max_velocity=1.0)\noutput_scenario(slow_vehicles)\n```",
+  "code": "vehicles = get_objects_of_category(\"VEHICLE\")\nslow_vehicles = has_velocity(vehicles, min_velocity=0.5, max_velocity=1.0)\noutput_scenario(slow_vehicles)",
+  "done_reason": "stop",
+  "tokens": 54,
+  "secs": 53.8250949382782
+ },
+ "Q068": {
+  "text": "A vehicle stops for at least 3 seconds.",
+  "from_laddms": "Q068",
+  "raw": "```python\ndescription = 'vehicle that stops for at least 3 seconds'\nvehicles = get_objects_of_category(\"VEHICLE\")\nstopped_vehicles = stationary(vehicles)\n# Define a threshold for the duration of stopping\nstopped_vehicles_3_seconds = scenario_and([stopped_vehicles, has_low_time_to_collision(stopped_vehicles, stopped_vehicles, max_ttc=3.0, max_distance=inf)])\noutput_scenario(stopped_vehicles_3_seconds)\n```",
+  "code": "vehicles = get_objects_of_category(\"VEHICLE\")\nstopped_vehicles = stationary(vehicles)\n# Define a threshold for the duration of stopping\nstopped_vehicles_3_seconds = scenario_and([stopped_vehicles, has_low_time_to_collision(stopped_vehicles, stopped_vehicles, max_ttc=3.0, max_distance=inf)])\noutput_scenario(stopped_vehicles_3_seconds)",
+  "done_reason": "stop",
+  "tokens": 98,
+  "secs": 56.618531227111816
+ },
+ "Q070": {
+  "text": "A vehicle decelerates without fully stopping.",
+  "from_laddms": "Q070",
+  "raw": "```python\ndescription = 'vehicle decelerating without fully stopping'\nvehicles = get_objects_of_category(\"VEHICLE\")\ndecelerating_vehicles = accelerating(vehicles, min_accel=-1.0, max_accel=0.0)\nnot_stopped_vehicles = scenario_not(stationary(decelerating_vehicles), decelerating_vehicles)\noutput_scenario(not_stopped_vehicles)\n```",
+  "code": "vehicles = get_objects_of_category(\"VEHICLE\")\ndecelerating_vehicles = accelerating(vehicles, min_accel=-1.0, max_accel=0.0)\nnot_stopped_vehicles = scenario_not(stationary(decelerating_vehicles), decelerating_vehicles)\noutput_scenario(not_stopped_vehicles)",
+  "done_reason": "stop",
+  "tokens": 83,
+  "secs": 25.36835026741028
+ },
+ "Q072": {
+  "text": "A vehicle makes a sharp turn.",
+  "from_laddms": "Q072",
+  "raw": "```python\ndescription = 'vehicle making a sharp turn'\nvehicles = get_objects_of_category(\"VEHICLE\")\nsharp_turning_vehicles = turning(vehicles, direction=\"left\") | turning(vehicles, direction=\"right\")\nsharp_turning_vehicles = scenario_and([sharp_turning_vehicles, has_velocity(vehicles, min_velocity=2.0)])\noutput_scenario(sharp_turning_vehicles)\n```",
+  "code": "vehicles = get_objects_of_category(\"VEHICLE\")\nsharp_turning_vehicles = turning(vehicles, direction=\"left\") | turning(vehicles, direction=\"right\")\nsharp_turning_vehicles = scenario_and([sharp_turning_vehicles, has_velocity(vehicles, min_velocity=2.0)])\noutput_scenario(sharp_turning_vehicles)",
+  "done_reason": "stop",
+  "tokens": 84,
+  "secs": 25.124300003051758
+ },
+ "Q074": {
+  "text": "A vehicle stops briefly then resumes.",
+  "from_laddms": "Q074",
+  "raw": "```python\ndescription = 'vehicle that stops briefly then resumes'\nvehicles = get_objects_of_category(\"VEHICLE\")\nstopped_vehicles = stationary(vehicles)\n# Find vehicles that are stationary for a short period and then resume movement\nbrief_stop_duration = 2  # seconds\nbrief_resume_duration = 1  # seconds\nstopped_vehicles\u77ed\u6682\u505c\u7559 = scenario_and([stopped_vehicles, has_low_time_to_collision(stopped_vehicles, vehicles, max_ttc=brief_stop_duration)])\nresumed_vehicles = has_velocity(stopped_vehicles\u77ed\u6682\u505c\u7559, min_velocity=0.5, max_velocity=inf)\noutput_scenario(resumed_vehicles)\n```",
+  "code": "vehicles = get_objects_of_category(\"VEHICLE\")\nstopped_vehicles = stationary(vehicles)\n# Find vehicles that are stationary for a short period and then resume movement\nbrief_stop_duration = 2  # seconds\nbrief_resume_duration = 1  # seconds\nstopped_vehicles\u77ed\u6682\u505c\u7559 = scenario_and([stopped_vehicles, has_low_time_to_collision(stopped_vehicles, vehicles, max_ttc=brief_stop_duration)])\nresumed_vehicles = has_velocity(stopped_vehicles\u77ed\u6682\u505c\u7559, min_velocity=0.5, max_velocity=inf)\noutput_scenario(resumed_vehicles)",
+  "done_reason": "stop",
+  "tokens": 135,
+  "secs": 27.340314149856567
+ },
+ "Q078": {
+  "text": "Two vehicles are near each other.",
+  "from_laddms": "Q078",
+  "raw": "```python\ndescription = 'two vehicles are near each other'\nvehicles = get_objects_of_category(\"VEHICLE\")\nnear_vehicles = near_objects(vehicles, vehicles, distance_thresh=5.0)\noutput_scenario(near_vehicles)\n```",
+  "code": "vehicles = get_objects_of_category(\"VEHICLE\")\nnear_vehicles = near_objects(vehicles, vehicles, distance_thresh=5.0)\noutput_scenario(near_vehicles)",
+  "done_reason": "stop",
+  "tokens": 51,
+  "secs": 26.19765019416809
+ },
+ "Q08": {
+  "text": "A vehicle approaches another vehicle.",
+  "from_laddms": "Q08",
+  "raw": "```python\ndescription = 'vehicle approaching another vehicle'\nvehicles = get_objects_of_category(\"VEHICLE\")\nmoving_vehicles = has_velocity(vehicles, min_velocity=2)\n# Find vehicles that are moving and close to another vehicle\nnearby_vehicles = near_objects(moving_vehicles, vehicles, distance_thresh=10)\n# Further filter to find vehicles that are moving towards the nearby vehicles\napproaching_vehicles = scenario_and([moving_vehicles, heading_toward(moving_vehicles, nearby_vehicles, min_closing_speed=1.0)])\noutput_scenario(approaching_vehicles)\n```",
+  "code": "vehicles = get_objects_of_category(\"VEHICLE\")\nmoving_vehicles = has_velocity(vehicles, min_velocity=2)\n# Find vehicles that are moving and close to another vehicle\nnearby_vehicles = near_objects(moving_vehicles, vehicles, distance_thresh=10)\n# Further filter to find vehicles that are moving towards the nearby vehicles\napproaching_vehicles = scenario_and([moving_vehicles, heading_toward(moving_vehicles, nearby_vehicles, min_closing_speed=1.0)])\noutput_scenario(approaching_vehicles)",
+  "done_reason": "stop",
+  "tokens": 125,
+  "secs": 30.193761825561523
+ },
+ "Q081": {
+  "text": "A vehicle is ahead of another vehicle.",
+  "from_laddms": "Q081",
+  "raw": "```python\ndescription = 'vehicle ahead of another vehicle'\nvehicles = get_objects_of_category(\"VEHICLE\")\n# Find vehicles that are ahead of another vehicle within 25 meters and are moving in the same general direction\nmoving_vehicles = has_velocity(vehicles, min_velocity=0.5)\nahead_vehicles = has_objects_in_relative_direction(moving_vehicles, moving_vehicles, \"forward\", within_distance=25)\noutput_scenario(ahead_vehicles)\n```",
+  "code": "vehicles = get_objects_of_category(\"VEHICLE\")\n# Find vehicles that are ahead of another vehicle within 25 meters and are moving in the same general direction\nmoving_vehicles = has_velocity(vehicles, min_velocity=0.5)\nahead_vehicles = has_objects_in_relative_direction(moving_vehicles, moving_vehicles, \"forward\", within_distance=25)\noutput_scenario(ahead_vehicles)",
+  "done_reason": "stop",
+  "tokens": 98,
+  "secs": 26.78870987892151
+ },
+ "Q083": {
+  "text": "A vehicle follows another vehicle.",
+  "from_laddms": "Q083",
+  "raw": "```python\ndescription = 'vehicle following another vehicle'\nvehicles = get_objects_of_category(\"VEHICLE\")\nfollowing_vehicles = following(vehicles, vehicles)\noutput_scenario(following_vehicles)\n```",
+  "code": "vehicles = get_objects_of_category(\"VEHICLE\")\nfollowing_vehicles = following(vehicles, vehicles)\noutput_scenario(following_vehicles)",
+  "done_reason": "stop",
+  "tokens": 42,
+  "secs": 24.781171083450317
+ },
+ "Q085": {
+  "text": "A vehicle is within 10 meters of another vehicle.",
+  "from_laddms": "Q085",
+  "raw": "```python\ndescription = 'vehicle within 10 meters of another vehicle'\nvehicles = get_objects_of_category(\"VEHICLE\")\nvehicles_within_10_meters = near_objects(vehicles, vehicles, distance_thresh=10)\noutput_scenario(vehicles_within_10_meters)\n```",
+  "code": "vehicles = get_objects_of_category(\"VEHICLE\")\nvehicles_within_10_meters = near_objects(vehicles, vehicles, distance_thresh=10)\noutput_scenario(vehicles_within_10_meters)",
+  "done_reason": "stop",
+  "tokens": 61,
+  "secs": 25.667217016220093
+ },
+ "Q091": {
+  "text": "A vehicle is to the left of another vehicle.",
+  "from_laddms": "Q091",
+  "raw": "```python\ndescription = 'vehicle to the left of another vehicle'\nvehicles = get_objects_of_category(\"VEHICLE\")\nleft_of_vehicles = has_objects_in_relative_direction(vehicles, vehicles, \"left\", within_distance=25)\noutput_scenario(left_of_vehicles)\n```",
+  "code": "vehicles = get_objects_of_category(\"VEHICLE\")\nleft_of_vehicles = has_objects_in_relative_direction(vehicles, vehicles, \"left\", within_distance=25)\noutput_scenario(left_of_vehicles)",
+  "done_reason": "stop",
+  "tokens": 58,
+  "secs": 25.34675621986389
+ },
+ "Q092": {
+  "text": "A vehicle is to the right of another vehicle.",
+  "from_laddms": "Q092",
+  "raw": "```python\ndescription = 'vehicle to the right of another vehicle'\nvehicles = get_objects_of_category(\"VEHICLE\")\n# Find vehicles that are to the right of another vehicle\nright_of_vehicles = scenario_and([\n    has_objects_in_relative_direction(vehicles, vehicles, \"right\", within_distance=25),\n    scenario_not(turning(vehicles, \"left\"), vehicles)\n])\noutput_scenario(right_of_vehicles)\n```",
+  "code": "vehicles = get_objects_of_category(\"VEHICLE\")\n# Find vehicles that are to the right of another vehicle\nright_of_vehicles = scenario_and([\n    has_objects_in_relative_direction(vehicles, vehicles, \"right\", within_distance=25),\n    scenario_not(turning(vehicles, \"left\"), vehicles)\n])\noutput_scenario(right_of_vehicles)",
+  "done_reason": "stop",
+  "tokens": 88,
+  "secs": 27.047435998916626
+ },
+ "Q10": {
+  "text": "A car is behind another car.",
+  "from_laddms": "Q10",
+  "raw": "```python\ndescription = 'a car is behind another car'\nvehicles = get_objects_of_category(\"VEHICLE\")\nfront_vehicles = has_velocity(vehicles, min_velocity=0.5)\nback_vehicles = scenario_not(has_objects_in_relative_direction(front_vehicles, vehicles, \"forward\", within_distance=10), front_vehicles)\noutput_scenario(back_vehicles)\n```",
+  "code": "vehicles = get_objects_of_category(\"VEHICLE\")\nfront_vehicles = has_velocity(vehicles, min_velocity=0.5)\nback_vehicles = scenario_not(has_objects_in_relative_direction(front_vehicles, vehicles, \"forward\", within_distance=10), front_vehicles)\noutput_scenario(back_vehicles)",
+  "done_reason": "stop",
+  "tokens": 78,
+  "secs": 27.256123781204224
+ },
+ "Q103": {
+  "text": "Two vehicles approach each other.",
+  "from_laddms": "Q103",
+  "raw": "```python\ndescription = 'two vehicles approaching each other'\nvehicles = get_objects_of_category(\"VEHICLE\")\nmoving_vehicles = has_velocity(vehicles, min_velocity=2)\n# Find vehicles that are moving towards each other\napproaching_vehicles = scenario_and([has_objects_in_relative_direction(moving_vehicles, moving_vehicles, \"forward\", within_distance=25), has_objects_in_relative_direction(moving_vehicles, moving_vehicles, \"backward\", within_distance=25)])\noutput_scenario(approaching_vehicles)\n```",
+  "code": "vehicles = get_objects_of_category(\"VEHICLE\")\nmoving_vehicles = has_velocity(vehicles, min_velocity=2)\n# Find vehicles that are moving towards each other\napproaching_vehicles = scenario_and([has_objects_in_relative_direction(moving_vehicles, moving_vehicles, \"forward\", within_distance=25), has_objects_in_relative_direction(moving_vehicles, moving_vehicles, \"backward\", within_distance=25)])\noutput_scenario(approaching_vehicles)",
+  "done_reason": "stop",
+  "tokens": 111,
+  "secs": 26.79054284095764
+ },
+ "Q108": {
+  "text": "A vehicle is within 7 meters of another vehicle.",
+  "from_laddms": "Q108",
+  "raw": "```python\ndescription = 'vehicle within 7 meters of another vehicle'\nvehicles = get_objects_of_category(\"VEHICLE\")\nvehicles_within_7m = near_objects(vehicles, vehicles, distance_thresh=7)\noutput_scenario(vehicles_within_7m)\n```",
+  "code": "vehicles = get_objects_of_category(\"VEHICLE\")\nvehicles_within_7m = near_objects(vehicles, vehicles, distance_thresh=7)\noutput_scenario(vehicles_within_7m)",
+  "done_reason": "stop",
+  "tokens": 55,
+  "secs": 24.129271745681763
+ },
+ "Q112": {
+  "text": "Two vehicles are within 15 meters.",
+  "from_laddms": "Q112",
+  "raw": "```python\ndescription = 'two vehicles within 15 meters of each other'\nvehicles = get_objects_of_category(\"VEHICLE\")\nvehicles_within_15m = near_objects(vehicles, vehicles, distance_thresh=15)\noutput_scenario(vehicles_within_15m)\n```",
+  "code": "vehicles = get_objects_of_category(\"VEHICLE\")\nvehicles_within_15m = near_objects(vehicles, vehicles, distance_thresh=15)\noutput_scenario(vehicles_within_15m)",
+  "done_reason": "stop",
+  "tokens": 60,
+  "secs": 26.101885080337524
+ },
+ "Q120": {
+  "text": "A vehicle closely follows another vehicle.",
+  "from_laddms": "Q120",
+  "raw": "```python\ndescription = 'vehicle closely follows another vehicle'\nvehicles = get_objects_of_category(\"VEHICLE\")\n# Find vehicles that are moving\nmoving_vehicles = has_velocity(vehicles, min_velocity=0.5)\n# Find vehicles that are stationary\nstopped_vehicles = stationary(vehicles)\n# Find vehicles that are following a stationary vehicle\nfollowing_vehicles = following(moving_vehicles, stopped_vehicles)\noutput_scenario(following_vehicles)\n```",
+  "code": "vehicles = get_objects_of_category(\"VEHICLE\")\n# Find vehicles that are moving\nmoving_vehicles = has_velocity(vehicles, min_velocity=0.5)\n# Find vehicles that are stationary\nstopped_vehicles = stationary(vehicles)\n# Find vehicles that are following a stationary vehicle\nfollowing_vehicles = following(moving_vehicles, stopped_vehicles)\noutput_scenario(following_vehicles)",
+  "done_reason": "stop",
+  "tokens": 95,
+  "secs": 26.7045738697052
+ },
+ "Q121": {
+  "text": "A near miss between two vehicles.",
+  "from_laddms": "Q121",
+  "raw": "```python\ndescription = 'near miss between two vehicles'\nvehicles = get_objects_of_category(\"VEHICLE\")\nmoving_vehicles = has_velocity(vehicles, min_velocity=0.5)\n# Find vehicles that are closing in on each other quickly\nclosing_vehicles = heading_toward(moving_vehicles, moving_vehicles, min_closing_speed=2.0)\n# Filter out cases where both vehicles are moving in the same direction\nopposite_direction_vehicles = scenario_not(turning(closing_vehicles, \"left\"), closing_vehicles)\nopposite_direction_vehicles = scenario_not(turning(opposite_direction_vehicles, \"right\"), opposite_direction_vehicles)\n# Ensure vehicles are close enough to be considered a near miss\nnear_miss_vehicles = has_low_time_to_collision(opposite_direction_vehicles, opposite_direction_vehicles, max_ttc=2.0, max_distance=10.0)\noutput_scenario(near_miss_vehicles)\n```",
+  "code": "vehicles = get_objects_of_category(\"VEHICLE\")\nmoving_vehicles = has_velocity(vehicles, min_velocity=0.5)\n# Find vehicles that are closing in on each other quickly\nclosing_vehicles = heading_toward(moving_vehicles, moving_vehicles, min_closing_speed=2.0)\n# Filter out cases where both vehicles are moving in the same direction\nopposite_direction_vehicles = scenario_not(turning(closing_vehicles, \"left\"), closing_vehicles)\nopposite_direction_vehicles = scenario_not(turning(opposite_direction_vehicles, \"right\"), opposite_direction_vehicles)\n# Ensure vehicles are close enough to be considered a near miss\nnear_miss_vehicles = has_low_time_to_collision(opposite_direction_vehicles, opposite_direction_vehicles, max_ttc=2.0, max_distance=10.0)\noutput_scenario(near_miss_vehicles)",
+  "done_reason": "stop",
+  "tokens": 196,
+  "secs": 32.99449276924133
+ },
+ "Q125": {
+  "text": "Two vehicles have a low time-to-collision.",
+  "from_laddms": "Q125",
+  "raw": "```python\ndescription = 'Two vehicles have a low time-to-collision.'\nvehicles = get_objects_of_category(\"VEHICLE\")\nmoving_vehicles = has_velocity(vehicles, min_velocity=0.5)\n# Find vehicles that are closing in on each other quickly\napproached_vehicles = has_low_time_to_collision(moving_vehicles, moving_vehicles, max_ttc=2.0, max_distance=3.0)\noutput_scenario(approached_vehicles)\n```",
+  "code": "vehicles = get_objects_of_category(\"VEHICLE\")\nmoving_vehicles = has_velocity(vehicles, min_velocity=0.5)\n# Find vehicles that are closing in on each other quickly\napproached_vehicles = has_low_time_to_collision(moving_vehicles, moving_vehicles, max_ttc=2.0, max_distance=3.0)\noutput_scenario(approached_vehicles)",
+  "done_reason": "stop",
+  "tokens": 99,
+  "secs": 28.124850034713745
+ },
+ "Q126": {
+  "text": "A vehicle brakes hard near another vehicle.",
+  "from_laddms": "Q126",
+  "raw": "```python\ndescription = 'vehicle brakes hard near another vehicle'\nvehicles = get_objects_of_category(\"VEHICLE\")\nhard_braking_vehicles = accelerating(vehicles, min_accel=-math.inf, max_accel=-2.5)\nnearby_vehicles = near_objects(hard_braking_vehicles, vehicles, distance_thresh=10)\noutput_scenario(nearby_vehicles)\n```",
+  "code": "vehicles = get_objects_of_category(\"VEHICLE\")\nhard_braking_vehicles = accelerating(vehicles, min_accel=-math.inf, max_accel=-2.5)\nnearby_vehicles = near_objects(hard_braking_vehicles, vehicles, distance_thresh=10)\noutput_scenario(nearby_vehicles)",
+  "done_reason": "stop",
+  "tokens": 79,
+  "secs": 27.03053903579712
+ },
+ "Q13": {
+  "text": "Two vehicles enter a low-TTC conflict.",
+  "from_laddms": "Q13",
+  "raw": "```python\ndescription = 'Two vehicles enter a low-TTC conflict'\nvehicles = get_objects_of_category(\"VEHICLE\")\nmoving_vehicles = has_velocity(vehicles, min_velocity=0.5)\n# Define a threshold for low time-to-collision\nlow_ttc_threshold = 1.5\nconflicts = has_low_time_to_collision(moving_vehicles, moving_vehicles, max_ttc=low_ttc_threshold, max_distance=3.0)\noutput_scenario(conflicts)\n```",
+  "code": "vehicles = get_objects_of_category(\"VEHICLE\")\nmoving_vehicles = has_velocity(vehicles, min_velocity=0.5)\n# Define a threshold for low time-to-collision\nlow_ttc_threshold = 1.5\nconflicts = has_low_time_to_collision(moving_vehicles, moving_vehicles, max_ttc=low_ttc_threshold, max_distance=3.0)\noutput_scenario(conflicts)",
+  "done_reason": "stop",
+  "tokens": 103,
+  "secs": 27.653274059295654
+ },
+ "Q133": {
+  "text": "Two vehicles come within 2 meters of each other.",
+  "from_laddms": "Q133",
+  "raw": "```python\ndescription = 'two vehicles coming within 2 meters of each other'\nvehicles = get_objects_of_category(\"VEHICLE\")\nmoving_vehicles = has_velocity(vehicles, min_velocity=0.5)\nvehicles_close_to_each_other = near_objects(moving_vehicles, moving_vehicles, distance_thresh=2)\noutput_scenario(vehicles_close_to_each_other)\n```",
+  "code": "vehicles = get_objects_of_category(\"VEHICLE\")\nmoving_vehicles = has_velocity(vehicles, min_velocity=0.5)\nvehicles_close_to_each_other = near_objects(moving_vehicles, moving_vehicles, distance_thresh=2)\noutput_scenario(vehicles_close_to_each_other)",
+  "done_reason": "stop",
+  "tokens": 77,
+  "secs": 27.88859510421753
+ },
+ "Q134": {
+  "text": "A vehicle approaches another vehicle at high speed.",
+  "from_laddms": "Q134",
+  "raw": "```python\ndescription = 'vehicle approaching another vehicle at high speed'\nvehicles = get_objects_of_category(\"VEHICLE\")\nfast_vehicles = has_velocity(vehicles, min_velocity=10)\napproaching_vehicles = scenario_and([fast_vehicles, has_objects_in_relative_direction(fast_vehicles, fast_vehicles, \"forward\", within_distance=25)])\noutput_scenario(approaching_vehicles)\n```",
+  "code": "vehicles = get_objects_of_category(\"VEHICLE\")\nfast_vehicles = has_velocity(vehicles, min_velocity=10)\napproaching_vehicles = scenario_and([fast_vehicles, has_objects_in_relative_direction(fast_vehicles, fast_vehicles, \"forward\", within_distance=25)])\noutput_scenario(approaching_vehicles)",
+  "done_reason": "stop",
+  "tokens": 85,
+  "secs": 28.305167198181152
+ },
+ "Q135": {
+  "text": "A vehicle is dangerously close to any agent.",
+  "from_laddms": "Q135",
+  "raw": "```python\ndescription = 'vehicle dangerously close to any agent'\nvehicles = get_objects_of_category(\"VEHICLE\")\nagents = get_objects_of_category(\"ANY\")\n# Define a threshold for what constitutes \"dangerously close\"\ndangerous_distance = 3.0\n# Find vehicles that are close to any agent\nclose_vehicles = near_objects(vehicles, agents, distance_thresh=dangerous_distance)\n# Ensure the vehicles are moving to avoid false positives\nmoving_close_vehicles = scenario_and([close_vehicles, has_velocity(vehicles, min_velocity=0.5)])\noutput_scenario(moving_close_vehicles)\n```",
+  "code": "vehicles = get_objects_of_category(\"VEHICLE\")\nagents = get_objects_of_category(\"ANY\")\n# Define a threshold for what constitutes \"dangerously close\"\ndangerous_distance = 3.0\n# Find vehicles that are close to any agent\nclose_vehicles = near_objects(vehicles, agents, distance_thresh=dangerous_distance)\n# Ensure the vehicles are moving to avoid false positives\nmoving_close_vehicles = scenario_and([close_vehicles, has_velocity(vehicles, min_velocity=0.5)])\noutput_scenario(moving_close_vehicles)",
+  "done_reason": "stop",
+  "tokens": 127,
+  "secs": 29.20642375946045
+ },
+ "Q139": {
+  "text": "Two agents come dangerously close.",
+  "from_laddms": "Q139",
+  "raw": "```python\n# Define the scenario for \"Two agents come dangerously close\"\nvehicles = get_objects_of_category(\"VEHICLE\")\npeds = get_objects_of_category(\"PEDESTRIAN\")\ncyclists = get_objects_of_category(\"CYCLIST\")\n\n# Find vehicles that are closing in on pedestrians quickly\npedestrians_in_close_proximity = has_low_time_to_collision(peds, vehicles, max_ttc=2.0, max_distance=5.0)\noutput_scenario(pedestrians_in_close_proximity)\n\n# Find cyclists that are closing in on vehicles quickly\nvehicles_in_close_proximity = has_low_time_to_collision(vehicles, cyclists, max_ttc=2.0, max_distance=5.0)\noutput_scenario(vehicles_in_close_proximity)\n\n# Find any vehicle or pedestrian that is closing in on any other vehicle or pedestrian quickly\nany_agents = get_objects_of_category(\"ANY\")\nconflicts = has_low_time_to_collision(any_agents, any_agents, max_ttc=2.0, max_distance=5.0)\noutput_scenario(conflicts)\n```",
+  "code": "# Define the scenario for \"Two agents come dangerously close\"\nvehicles = get_objects_of_category(\"VEHICLE\")\npeds = get_objects_of_category(\"PEDESTRIAN\")\ncyclists = get_objects_of_category(\"CYCLIST\")\n\n# Find vehicles that are closing in on pedestrians quickly\npedestrians_in_close_proximity = has_low_time_to_collision(peds, vehicles, max_ttc=2.0, max_distance=5.0)\noutput_scenario(pedestrians_in_close_proximity)\n\n# Find cyclists that are closing in on vehicles quickly\nvehicles_in_close_proximity = has_low_time_to_collision(vehicles, cyclists, max_ttc=2.0, max_distance=5.0)\noutput_scenario(vehicles_in_close_proximity)\n\n# Find any vehicle or pedestrian that is closing in on any other vehicle or pedestrian quickly\nany_agents = get_objects_of_category(\"ANY\")\nconflicts = has_low_time_to_collision(any_agents, any_agents, max_ttc=2.0, max_distance=5.0)\noutput_scenario(conflicts)",
+  "done_reason": "stop",
+  "tokens": 221,
+  "secs": 34.33924198150635
+ },
+ "Q142": {
+  "text": "A vehicle has a near miss with another vehicle.",
+  "from_laddms": "Q142",
+  "raw": "```python\ndescription = 'vehicle has a near miss with another vehicle'\nvehicles = get_objects_of_category(\"VEHICLE\")\nmoving_vehicles = has_velocity(vehicles, min_velocity=0.5)\nstopped_vehicles = stationary(vehicles)\nnear_miss_vehicles = near_objects(moving_vehicles, stopped_vehicles, distance_thresh=5.0)\noutput_scenario(near_miss_vehicles)\n```",
+  "code": "vehicles = get_objects_of_category(\"VEHICLE\")\nmoving_vehicles = has_velocity(vehicles, min_velocity=0.5)\nstopped_vehicles = stationary(vehicles)\nnear_miss_vehicles = near_objects(moving_vehicles, stopped_vehicles, distance_thresh=5.0)\noutput_scenario(near_miss_vehicles)",
+  "done_reason": "stop",
+  "tokens": 83,
+  "secs": 26.796084880828857
+ },
+ "Q147": {
+  "text": "Multiple vehicles are in close proximity.",
+  "from_laddms": "Q147",
+  "raw": "```python\ndescription = 'multiple vehicles in close proximity'\nvehicles = get_objects_of_category(\"VEHICLE\")\nclose_vehicles = has_objects_in_relative_direction(vehicles, vehicles, \"forward\", within_distance=5)\noutput_scenario(close_vehicles)\n```",
+  "code": "vehicles = get_objects_of_category(\"VEHICLE\")\nclose_vehicles = has_objects_in_relative_direction(vehicles, vehicles, \"forward\", within_distance=5)\noutput_scenario(close_vehicles)",
+  "done_reason": "stop",
+  "tokens": 53,
+  "secs": 24.166671991348267
+ },
+ "Q148": {
+  "text": "A vehicle makes an abrupt stop near any agent.",
+  "from_laddms": "Q148",
+  "raw": "```python\ndescription = 'vehicle makes an abrupt stop near any agent'\nvehicles = get_objects_of_category(\"VEHICLE\")\nabrupt_stops = accelerating(vehicles, min_accel=-math.inf, max_accel=0.0)\nnear_agents = near_objects(abrupt_stops, get_objects_of_category(\"ANY\"), distance_thresh=5.0)\noutput_scenario(near_agents)\n```",
+  "code": "vehicles = get_objects_of_category(\"VEHICLE\")\nabrupt_stops = accelerating(vehicles, min_accel=-math.inf, max_accel=0.0)\nnear_agents = near_objects(abrupt_stops, get_objects_of_category(\"ANY\"), distance_thresh=5.0)\noutput_scenario(near_agents)",
+  "done_reason": "stop",
+  "tokens": 80,
+  "secs": 27.605780124664307
+ },
+ "Q154": {
+  "text": "Two vehicles are on a collision course.",
+  "from_laddms": "Q154",
+  "raw": "```python\ndescription = 'Two vehicles are on a collision course'\nvehicles = get_objects_of_category(\"VEHICLE\")\n# Find vehicles that are moving\nmoving_vehicles = has_velocity(vehicles, min_velocity=0.5)\n# Find vehicles that are turning\nturning_vehicles = turning(vehicles)\n# Find vehicles that are braking\nbraking_vehicles = accelerating(vehicles, min_accel=-math.inf, max_accel=-1.0)\n# Combine vehicles that are moving and not turning or braking\nmoving_straight_vehicles = scenario_and([moving_vehicles, scenario_not(turning_vehicles, vehicles), scenario_not(braking_vehicles, vehicles)])\n# Find vehicles that are close to each other\nvehicles_close_to_each_other = near_objects(moving_straight_vehicles, moving_straight_vehicles, distance_thresh=10)\n# Output the scenario\noutput_scenario(vehicles_close_to_each_other)\n```",
+  "code": "vehicles = get_objects_of_category(\"VEHICLE\")\n# Find vehicles that are moving\nmoving_vehicles = has_velocity(vehicles, min_velocity=0.5)\n# Find vehicles that are turning\nturning_vehicles = turning(vehicles)\n# Find vehicles that are braking\nbraking_vehicles = accelerating(vehicles, min_accel=-math.inf, max_accel=-1.0)\n# Combine vehicles that are moving and not turning or braking\nmoving_straight_vehicles = scenario_and([moving_vehicles, scenario_not(turning_vehicles, vehicles), scenario_not(braking_vehicles, vehicles)])\n# Find vehicles that are close to each other\nvehicles_close_to_each_other = near_objects(moving_straight_vehicles, moving_straight_vehicles, distance_thresh=10)\n# Output the scenario\noutput_scenario(vehicles_close_to_each_other)",
+  "done_reason": "stop",
+  "tokens": 189,
+  "secs": 32.26814794540405
+ },
+ "Q155": {
+  "text": "A fast vehicle is near a slow vehicle.",
+  "from_laddms": "Q155",
+  "raw": "```python\ndescription = 'fast vehicle near a slow vehicle'\nvehicles = get_objects_of_category(\"VEHICLE\")\nfast_vehicles = has_velocity(vehicles, min_velocity=10)\nslow_vehicles = has_velocity(vehicles, min_velocity=0.5, max_velocity=3)\noutput_scenario(near_objects(fast_vehicles, slow_vehicles, distance_thresh=10))\n```",
+  "code": "vehicles = get_objects_of_category(\"VEHICLE\")\nfast_vehicles = has_velocity(vehicles, min_velocity=10)\nslow_vehicles = has_velocity(vehicles, min_velocity=0.5, max_velocity=3)\noutput_scenario(near_objects(fast_vehicles, slow_vehicles, distance_thresh=10))",
+  "done_reason": "stop",
+  "tokens": 82,
+  "secs": 25.62617802619934
+ },
+ "Q16": {
+  "text": "A vehicle turns left and then stops.",
+  "from_laddms": "Q16",
+  "raw": "```python\ndescription = 'vehicle turning left and then stopping'\n\n# Get all vehicle objects\nvehicles = get_objects_of_category(\"VEHICLE\")\n\n# Identify vehicles that are turning left\nturning_left_vehicles = turning(vehicles, \"left\")\n\n# Identify vehicles that are stationary after turning\nstopped_after_turning = scenario_and([scenario_not(has_velocity(turning_left_vehicles, min_velocity=0.5), turning_left_vehicles), stationary(turning_left_vehicles)])\n\n# Output the final scenario\noutput_scenario(stopped_after_turning)\n```",
+  "code": "\n# Get all vehicle objects\nvehicles = get_objects_of_category(\"VEHICLE\")\n\n# Identify vehicles that are turning left\nturning_left_vehicles = turning(vehicles, \"left\")\n\n# Identify vehicles that are stationary after turning\nstopped_after_turning = scenario_and([scenario_not(has_velocity(turning_left_vehicles, min_velocity=0.5), turning_left_vehicles), stationary(turning_left_vehicles)])\n\n# Output the final scenario\noutput_scenario(stopped_after_turning)",
+  "done_reason": "stop",
+  "tokens": 113,
+  "secs": 32.59330487251282
+ },
+ "Q161": {
+  "text": "Any two agents have a low TTC.",
+  "from_laddms": "Q161",
+  "raw": "```python\n# Define the scenario where any two agents have a low Time-to-Collision (TTC)\n# First, get all vehicles and pedestrians\nvehicles = get_objects_of_category(\"VEHICLE\")\npeds = get_objects_of_category(\"PEDESTRIAN\")\n\n# Get stationary vehicles and pedestrians\nstationary_vehicles = stationary(vehicles)\nstationary_peds = stationary(peds)\n\n# Get vehicles and pedestrians with low TTC\nlow_ttc_vehicles = has_low_time_to_collision(stationary_vehicles, peds)\nlow_ttc_peds = has_low_time_to_collision(stationary_peds, vehicles)\n\n# Combine the scenarios where vehicles and pedestrians have low TTC\noutput_scenario(scenario_or([low_ttc_vehicles, low_ttc_peds]))\n```",
+  "code": "# Define the scenario where any two agents have a low Time-to-Collision (TTC)\n# First, get all vehicles and pedestrians\nvehicles = get_objects_of_category(\"VEHICLE\")\npeds = get_objects_of_category(\"PEDESTRIAN\")\n\n# Get stationary vehicles and pedestrians\nstationary_vehicles = stationary(vehicles)\nstationary_peds = stationary(peds)\n\n# Get vehicles and pedestrians with low TTC\nlow_ttc_vehicles = has_low_time_to_collision(stationary_vehicles, peds)\nlow_ttc_peds = has_low_time_to_collision(stationary_peds, vehicles)\n\n# Combine the scenarios where vehicles and pedestrians have low TTC\noutput_scenario(scenario_or([low_ttc_vehicles, low_ttc_peds]))",
+  "done_reason": "stop",
+  "tokens": 158,
+  "secs": 31.91325306892395
+ },
+ "Q162": {
+  "text": "A vehicle brakes while another vehicle is behind it.",
+  "from_laddms": "Q162",
+  "raw": "```python\ndescription = 'vehicle brakes while another vehicle is behind it'\nvehicles = get_objects_of_category(\"VEHICLE\")\nfront_vehicles = has_objects_in_relative_direction(vehicles, vehicles, \"forward\", within_distance=25)\nbraking_vehicles = accelerating(vehicles, min_accel=-math.inf, max_accel=-1.0)\noutput_scenario(scenario_and([braking_vehicles, front_vehicles]))\n```",
+  "code": "vehicles = get_objects_of_category(\"VEHICLE\")\nfront_vehicles = has_objects_in_relative_direction(vehicles, vehicles, \"forward\", within_distance=25)\nbraking_vehicles = accelerating(vehicles, min_accel=-math.inf, max_accel=-1.0)\noutput_scenario(scenario_and([braking_vehicles, front_vehicles]))",
+  "done_reason": "stop",
+  "tokens": 88,
+  "secs": 27.24318790435791
+ },
+ "Q164": {
+  "text": "A vehicle hard-brakes while following another vehicle.",
+  "from_laddms": "Q164",
+  "raw": "```python\ndescription = 'vehicle hard-braking while following another vehicle'\nvehicles = get_objects_of_category(\"VEHICLE\")\nfollowing_vehicles = following(vehicles, vehicles)\nhard_braking_vehicles = accelerating(following_vehicles, min_accel=-2.5)\noutput_scenario(hard_braking_vehicles)\n```",
+  "code": "vehicles = get_objects_of_category(\"VEHICLE\")\nfollowing_vehicles = following(vehicles, vehicles)\nhard_braking_vehicles = accelerating(following_vehicles, min_accel=-2.5)\noutput_scenario(hard_braking_vehicles)",
+  "done_reason": "stop",
+  "tokens": 67,
+  "secs": 26.079045057296753
+ },
+ "Q166": {
+  "text": "A vehicle stops then starts moving.",
+  "from_laddms": "Q166",
+  "raw": "```python\ndescription = 'vehicle stops then starts moving'\nvehicles = get_objects_of_category(\"VEHICLE\")\nstopped_vehicles = stationary(vehicles)\nmoving_vehicles = has_velocity(vehicles, min_velocity=0.5)\noutput_scenario(scenario_and([stopped_vehicles, moving_vehicles]))\n```",
+  "code": "vehicles = get_objects_of_category(\"VEHICLE\")\nstopped_vehicles = stationary(vehicles)\nmoving_vehicles = has_velocity(vehicles, min_velocity=0.5)\noutput_scenario(scenario_and([stopped_vehicles, moving_vehicles]))",
+  "done_reason": "stop",
+  "tokens": 63,
+  "secs": 25.98970079421997
+ },
+ "Q167": {
+  "text": "A vehicle accelerates then decelerates.",
+  "from_laddms": "Q167",
+  "raw": "```python\ndescription = 'vehicle that accelerates then decelerates'\nvehicles = get_objects_of_category(\"VEHICLE\")\naccelerating_vehicles = accelerating(vehicles)\ndecelerating_vehicles = scenario_not(has_velocity(accelerating_vehicles, min_velocity=0.5), accelerating_vehicles)\noutput_scenario(scenario_and([accelerating_vehicles, decelerating_vehicles]))\n```",
+  "code": "vehicles = get_objects_of_category(\"VEHICLE\")\naccelerating_vehicles = accelerating(vehicles)\ndecelerating_vehicles = scenario_not(has_velocity(accelerating_vehicles, min_velocity=0.5), accelerating_vehicles)\noutput_scenario(scenario_and([accelerating_vehicles, decelerating_vehicles]))",
+  "done_reason": "stop",
+  "tokens": 85,
+  "secs": 27.28338932991028
+ },
+ "Q168": {
+  "text": "A vehicle turns right then stops.",
+  "from_laddms": "Q168",
+  "raw": "```python\ndescription = 'vehicle turning right then stopping'\nvehicles = get_objects_of_category(\"VEHICLE\")\n# First, find vehicles that are turning right\nright_turning_vehicles = turning(vehicles, \"right\")\n\n# Then, find vehicles that are stationary after the turn\nstopped_vehicles = stationary(vehicles)\n\n# Combine the two conditions to find vehicles that are turning right and then stopping\nright_turning_then_stopping_vehicles = scenario_and([right_turning_vehicles, stopped_vehicles])\n\noutput_scenario(right_turning_then_stopping_vehicles)\n```",
+  "code": "vehicles = get_objects_of_category(\"VEHICLE\")\n# First, find vehicles that are turning right\nright_turning_vehicles = turning(vehicles, \"right\")\n\n# Then, find vehicles that are stationary after the turn\nstopped_vehicles = stationary(vehicles)\n\n# Combine the two conditions to find vehicles that are turning right and then stopping\nright_turning_then_stopping_vehicles = scenario_and([right_turning_vehicles, stopped_vehicles])\n\noutput_scenario(right_turning_then_stopping_vehicles)",
+  "done_reason": "stop",
+  "tokens": 117,
+  "secs": 29.203206062316895
+ },
+ "Q17": {
+  "text": "A car moves, then brakes hard.",
+  "from_laddms": "Q17",
+  "raw": "```python\ndescription = 'A car moves, then brakes hard.'\nvehicles = get_objects_of_category(\"VEHICLE\")\nmoving_vehicles = has_velocity(vehicles, min_velocity=0.5)\nbraking_vehicles = accelerating(moving_vehicles, min_accel=-math.inf, max_accel=-2.0)\noutput_scenario(braking_vehicles)\n```",
+  "code": "vehicles = get_objects_of_category(\"VEHICLE\")\nmoving_vehicles = has_velocity(vehicles, min_velocity=0.5)\nbraking_vehicles = accelerating(moving_vehicles, min_accel=-math.inf, max_accel=-2.0)\noutput_scenario(braking_vehicles)",
+  "done_reason": "stop",
+  "tokens": 74,
+  "secs": 27.217847108840942
+ },
+ "Q174": {
+  "text": "A vehicle stops for at least 4 seconds.",
+  "from_laddms": "Q174",
+  "raw": "```python\ndescription = 'vehicle stops for at least 4 seconds'\nvehicles = get_objects_of_category(\"VEHICLE\")\nstopped_vehicles = stationary(vehicles)\n# Define a threshold for the duration of stopping\nstopped_vehicles_4_seconds = scenario_and([stopped_vehicles, has_low_time_to_collision(stopped_vehicles, stopped_vehicles, max_ttc=4.0, max_distance=inf)])\noutput_scenario(stopped_vehicles_4_seconds)\n```",
+  "code": "vehicles = get_objects_of_category(\"VEHICLE\")\nstopped_vehicles = stationary(vehicles)\n# Define a threshold for the duration of stopping\nstopped_vehicles_4_seconds = scenario_and([stopped_vehicles, has_low_time_to_collision(stopped_vehicles, stopped_vehicles, max_ttc=4.0, max_distance=inf)])\noutput_scenario(stopped_vehicles_4_seconds)",
+  "done_reason": "stop",
+  "tokens": 97,
+  "secs": 27.52263307571411
+ },
+ "Q175": {
+  "text": "A vehicle moves, stops, then moves again.",
+  "from_laddms": "Q175",
+  "raw": "```python\ndescription = 'vehicle that moves, stops, then moves again'\nvehicles = get_objects_of_category(\"VEHICLE\")\nmoving_vehicles = has_velocity(vehicles, min_velocity=0.5)\nstopped_vehicles = stationary(vehicles)\n# Find vehicles that move, stop, then move again\nfirst_stop = scenario_and([moving_vehicles, stationary(vehicles)])\nsecond_move = scenario_and([stopped_vehicles, has_velocity(vehicles, min_velocity=0.5)])\noutput_scenario(scenario_or([first_stop, second_move]))\n```",
+  "code": "vehicles = get_objects_of_category(\"VEHICLE\")\nmoving_vehicles = has_velocity(vehicles, min_velocity=0.5)\nstopped_vehicles = stationary(vehicles)\n# Find vehicles that move, stop, then move again\nfirst_stop = scenario_and([moving_vehicles, stationary(vehicles)])\nsecond_move = scenario_and([stopped_vehicles, has_velocity(vehicles, min_velocity=0.5)])\noutput_scenario(scenario_or([first_stop, second_move]))",
+  "done_reason": "stop",
+  "tokens": 113,
+  "secs": 28.532979011535645
+ },
+ "Q177": {
+  "text": "A vehicle brakes hard then accelerates.",
+  "from_laddms": "Q177",
+  "raw": "```python\ndescription = 'A vehicle brakes hard then accelerates'\nvehicles = get_objects_of_category(\"VEHICLE\")\nhard_braking_vehicles = accelerating(vehicles, min_accel=-2.5)\naccelerating_vehicles = has_velocity(vehicles, min_velocity=2.0)\noutput_scenario(scenario_and([hard_braking_vehicles, accelerating_vehicles]))\n```",
+  "code": "vehicles = get_objects_of_category(\"VEHICLE\")\nhard_braking_vehicles = accelerating(vehicles, min_accel=-2.5)\naccelerating_vehicles = has_velocity(vehicles, min_velocity=2.0)\noutput_scenario(scenario_and([hard_braking_vehicles, accelerating_vehicles]))",
+  "done_reason": "stop",
+  "tokens": 78,
+  "secs": 26.602641105651855
+ },
+ "Q180": {
+  "text": "A vehicle turns left while decelerating.",
+  "from_laddms": "Q180",
+  "raw": "```python\ndescription = 'vehicle turning left while decelerating'\nvehicles = get_objects_of_category(\"VEHICLE\")\nleft_turning_vehicles = turning(vehicles, \"left\")\ndecelerating_vehicles = accelerating(vehicles, min_accel=-1.0, max_accel=-0.5)\nturning_and_decelerating_vehicles = scenario_and([left_turning_vehicles, decelerating_vehicles])\noutput_scenario(turning_and_decelerating_vehicles)\n```",
+  "code": "vehicles = get_objects_of_category(\"VEHICLE\")\nleft_turning_vehicles = turning(vehicles, \"left\")\ndecelerating_vehicles = accelerating(vehicles, min_accel=-1.0, max_accel=-0.5)\nturning_and_decelerating_vehicles = scenario_and([left_turning_vehicles, decelerating_vehicles])\noutput_scenario(turning_and_decelerating_vehicles)",
+  "done_reason": "stop",
+  "tokens": 102,
+  "secs": 30.532496213912964
+ },
+ "Q182": {
+  "text": "A vehicle decelerates for several seconds.",
+  "from_laddms": "Q182",
+  "raw": "```python\ndescription = 'vehicle decelerating for several seconds'\nvehicles = get_objects_of_category(\"VEHICLE\")\ndecelerating_vehicles = accelerating(vehicles, min_accel=-1.0, max_accel=-0.5)\noutput_scenario(decelerating_vehicles)\n```",
+  "code": "vehicles = get_objects_of_category(\"VEHICLE\")\ndecelerating_vehicles = accelerating(vehicles, min_accel=-1.0, max_accel=-0.5)\noutput_scenario(decelerating_vehicles)",
+  "done_reason": "stop",
+  "tokens": 61,
+  "secs": 25.334442138671875
+ },
+ "Q183": {
+  "text": "Two vehicles stop one after the other.",
+  "from_laddms": "Q183",
+  "raw": "```python\ndescription = 'two vehicles stop one after the other'\nvehicles = get_objects_of_category(\"VEHICLE\")\nfirst_vehicle = vehicles\nsecond_vehicle = scenario_not(first_vehicle, vehicles)\n\n# Find the timestamps where the first vehicle is stationary\nfirst_vehicle_stopped = stationary(first_vehicle)\n\n# Find the timestamps where the second vehicle is stationary and close to the first vehicle\nsecond_vehicle_stopped = scenario_and([stationary(second_vehicle), near_objects(second_vehicle, first_vehicle_stopped, distance_thresh=5.0)])\n\noutput_scenario(second_vehicle_stopped)\n```",
+  "code": "vehicles = get_objects_of_category(\"VEHICLE\")\nfirst_vehicle = vehicles\nsecond_vehicle = scenario_not(first_vehicle, vehicles)\n\n# Find the timestamps where the first vehicle is stationary\nfirst_vehicle_stopped = stationary(first_vehicle)\n\n# Find the timestamps where the second vehicle is stationary and close to the first vehicle\nsecond_vehicle_stopped = scenario_and([stationary(second_vehicle), near_objects(second_vehicle, first_vehicle_stopped, distance_thresh=5.0)])\n\noutput_scenario(second_vehicle_stopped)",
+  "done_reason": "stop",
+  "tokens": 116,
+  "secs": 30.28920578956604
+ },
+ "Q185": {
+  "text": "A vehicle turns right while decelerating.",
+  "from_laddms": "Q185",
+  "raw": "```python\ndescription = 'vehicle turning right while decelerating'\nvehicles = get_objects_of_category(\"VEHICLE\")\nright_turning_vehicles = turning(vehicles, \"right\")\ndecelerating_vehicles = accelerating(vehicles, min_accel=-1.0, max_accel=-0.5)\nturning_and_decelerating_vehicles = scenario_and([right_turning_vehicles, decelerating_vehicles])\noutput_scenario(turning_and_decelerating_vehicles)\n```",
+  "code": "vehicles = get_objects_of_category(\"VEHICLE\")\nright_turning_vehicles = turning(vehicles, \"right\")\ndecelerating_vehicles = accelerating(vehicles, min_accel=-1.0, max_accel=-0.5)\nturning_and_decelerating_vehicles = scenario_and([right_turning_vehicles, decelerating_vehicles])\noutput_scenario(turning_and_decelerating_vehicles)",
+  "done_reason": "stop",
+  "tokens": 102,
+  "secs": 29.694002866744995
+ },
+ "Q188": {
+  "text": "A vehicle brakes twice in the same scene.",
+  "from_laddms": "Q188",
+  "raw": "```python\ndescription = 'vehicle brakes twice in the same scene'\nvehicles = get_objects_of_category(\"VEHICLE\")\nbraking_vehicles = accelerating(vehicles, min_accel=-math.inf, max_accel=-1.0)\n# To find a vehicle that brakes twice, we need to find overlapping timestamps\n# where the vehicle is braking. This can be done by finding the intersection\n# of the braking timestamps with itself, which is a bit tricky with the given\n# functions. We can simulate this by finding braking vehicles and then\n# checking for overlapping braking periods.\nbraking_periods = braking_vehicles\n# Assuming we have a function to find overlapping periods, we can use it here.\n# For simplicity, we'll just output the braking periods as a placeholder.\noutput_scenario(braking_periods)\n```",
+  "code": "vehicles = get_objects_of_category(\"VEHICLE\")\nbraking_vehicles = accelerating(vehicles, min_accel=-math.inf, max_accel=-1.0)\n# To find a vehicle that brakes twice, we need to find overlapping timestamps\n# where the vehicle is braking. This can be done by finding the intersection\n# of the braking timestamps with itself, which is a bit tricky with the given\n# functions. We can simulate this by finding braking vehicles and then\n# checking for overlapping braking periods.\nbraking_periods = braking_vehicles\n# Assuming we have a function to find overlapping periods, we can use it here.\n# For simplicity, we'll just output the braking periods as a placeholder.\noutput_scenario(braking_periods)",
+  "done_reason": "stop",
+  "tokens": 165,
+  "secs": 33.43280601501465
+ },
+ "Q19": {
+  "text": "A vehicle remains stopped for several seconds.",
+  "from_laddms": "Q19",
+  "raw": "```python\ndescription = 'vehicle remains stopped for several seconds'\nvehicles = get_objects_of_category(\"VEHICLE\")\nstopped_vehicles = stationary(vehicles)\noutput_scenario(stopped_vehicles)\n```",
+  "code": "vehicles = get_objects_of_category(\"VEHICLE\")\nstopped_vehicles = stationary(vehicles)\noutput_scenario(stopped_vehicles)",
+  "done_reason": "stop",
+  "tokens": 41,
+  "secs": 26.055393934249878
+ },
+ "Q191": {
+  "text": "A vehicle brakes hard then turns.",
+  "from_laddms": "Q191",
+  "raw": "```python\ndescription = 'A vehicle brakes hard then turns'\nvehicles = get_objects_of_category(\"VEHICLE\")\nhard_braking_vehicles = accelerating(vehicles, min_accel=-math.inf, max_accel=-2.5)\nturning_vehicles = turning(vehicles)\noutput_scenario(scenario_and([hard_braking_vehicles, turning_vehicles]))\n```",
+  "code": "vehicles = get_objects_of_category(\"VEHICLE\")\nhard_braking_vehicles = accelerating(vehicles, min_accel=-math.inf, max_accel=-2.5)\nturning_vehicles = turning(vehicles)\noutput_scenario(scenario_and([hard_braking_vehicles, turning_vehicles]))",
+  "done_reason": "stop",
+  "tokens": 74,
+  "secs": 26.284399032592773
+ },
+ "Q195": {
+  "text": "A vehicle stops for several seconds then turns.",
+  "from_laddms": "Q195",
+  "raw": "```python\ndescription = 'vehicle stops for several seconds then turns'\nvehicles = get_objects_of_category(\"VEHICLE\")\nstopped_vehicles = stationary(vehicles)\nturning_vehicles = turning(vehicles)\n# Find vehicles that are both stopped and then turning\nstopped_then_turning = scenario_and([stopped_vehicles, turning_vehicles])\noutput_scenario(stopped_then_turning)\n```",
+  "code": "vehicles = get_objects_of_category(\"VEHICLE\")\nstopped_vehicles = stationary(vehicles)\nturning_vehicles = turning(vehicles)\n# Find vehicles that are both stopped and then turning\nstopped_then_turning = scenario_and([stopped_vehicles, turning_vehicles])\noutput_scenario(stopped_then_turning)",
+  "done_reason": "stop",
+  "tokens": 79,
+  "secs": 28.116023778915405
+ },
+ "Q197": {
+  "text": "A vehicle turns then brakes hard.",
+  "from_laddms": "Q197",
+  "raw": "```python\ndescription = 'vehicle that turns then brakes hard'\nvehicles = get_objects_of_category(\"VEHICLE\")\nturned_vehicles = turning(vehicles)\nbraking_vehicles = accelerating(vehicles, min_accel=-math.inf, max_accel=-2.5)\n# Find vehicles that both turned and then braked hard\nhard_braking_after_turning = scenario_and([turned_vehicles, braking_vehicles])\noutput_scenario(hard_braking_after_turning)\n```",
+  "code": "vehicles = get_objects_of_category(\"VEHICLE\")\nturned_vehicles = turning(vehicles)\nbraking_vehicles = accelerating(vehicles, min_accel=-math.inf, max_accel=-2.5)\n# Find vehicles that both turned and then braked hard\nhard_braking_after_turning = scenario_and([turned_vehicles, braking_vehicles])\noutput_scenario(hard_braking_after_turning)",
+  "done_reason": "stop",
+  "tokens": 96,
+  "secs": 28.29405117034912
+ },
+ "Q198": {
+  "text": "A vehicle is moving for at least 8 seconds.",
+  "from_laddms": "Q198",
+  "raw": "```python\ndescription = 'vehicle moving for at least 8 seconds'\nvehicles = get_objects_of_category(\"VEHICLE\")\nmoving_vehicles = has_velocity(vehicles, min_velocity=0.5)\n# Define a function to check if a vehicle is moving for at least 8 seconds\ndef moving_for_8_seconds(track_candidates: 'dict') -> 'dict':\n    # This is a placeholder function. In a real scenario, you would implement logic to check the duration.\n    # For this example, we assume that the function returns the timestamps where the vehicle has been moving for at least 8 seconds.\n    return {timestamp: track for timestamp, track in track_candidates.items() if track['duration'] >= 8}\n\n# Use the function to get the scenario\nmoving_for_8_seconds_vehicles = moving_for_8_seconds(moving_vehicles)\noutput_scenario(moving_for_8_seconds_vehicles)\n```",
+  "code": "vehicles = get_objects_of_category(\"VEHICLE\")\nmoving_vehicles = has_velocity(vehicles, min_velocity=0.5)\n# Define a function to check if a vehicle is moving for at least 8 seconds\ndef moving_for_8_seconds(track_candidates: 'dict') -> 'dict':\n    # This is a placeholder function. In a real scenario, you would implement logic to check the duration.\n    # For this example, we assume that the function returns the timestamps where the vehicle has been moving for at least 8 seconds.\n    return {timestamp: track for timestamp, track in track_candidates.items() if track['duration'] >= 8}\n\n# Use the function to get the scenario\nmoving_for_8_seconds_vehicles = moving_for_8_seconds(moving_vehicles)\noutput_scenario(moving_for_8_seconds_vehicles)",
+  "done_reason": "stop",
+  "tokens": 189,
+  "secs": 33.8742561340332,
+  "repair_raw": "```python\nvehicles = get_objects_of_category(\"VEHICLE\")\nmoving_vehicles = has_velocity(vehicles, min_velocity=0.5)\n\n# Define a function to check if a vehicle is moving for at least 8 seconds\ndef moving_for_8_seconds(track_candidates: 'dict') -> 'dict':\n    # This function filters the timestamps where the vehicle has been moving for at least 8 seconds.\n    # For this example, we assume that each track candidate has a 'timestamps' key with a list of timestamps.\n    # We filter the timestamps based on the duration.\n    return {timestamp: track for timestamp, track in track_candidates.items() if track['timestamps'][-1] - track['timestamps'][0] >= 8}\n\n# Use the function to get the scenario\nmoving_for_8_seconds_vehicles = moving_for_8_seconds(moving_vehicles)\noutput_scenario(moving_for_8_seconds_vehicles)\n```",
+  "repair_code": "vehicles = get_objects_of_category(\"VEHICLE\")\nmoving_vehicles = has_velocity(vehicles, min_velocity=0.5)\n\n# Define a function to check if a vehicle is moving for at least 8 seconds\ndef moving_for_8_seconds(track_candidates: 'dict') -> 'dict':\n    # This function filters the timestamps where the vehicle has been moving for at least 8 seconds.\n    # For this example, we assume that each track candidate has a 'timestamps' key with a list of timestamps.\n    # We filter the timestamps based on the duration.\n    return {timestamp: track for timestamp, track in track_candidates.items() if track['timestamps'][-1] - track['timestamps'][0] >= 8}\n\n# Use the function to get the scenario\nmoving_for_8_seconds_vehicles = moving_for_8_seconds(moving_vehicles)\noutput_scenario(moving_for_8_seconds_vehicles)",
+  "repair_done_reason": "stop",
+  "repair_tokens": 193,
+  "repair_secs": 54.33167505264282
+ },
+ "Q199": {
+  "text": "Two vehicles brake at approximately the same time.",
+  "from_laddms": "Q199",
+  "raw": "```python\ndescription = 'Two vehicles brake at approximately the same time'\nvehicles = get_objects_of_category(\"VEHICLE\")\nbraking_vehicles = accelerating(vehicles, min_accel=-1.0, max_accel=-0.5)\noutput_scenario(braking_vehicles)\n```",
+  "code": "vehicles = get_objects_of_category(\"VEHICLE\")\nbraking_vehicles = accelerating(vehicles, min_accel=-1.0, max_accel=-0.5)\noutput_scenario(braking_vehicles)",
+  "done_reason": "stop",
+  "tokens": 58,
+  "secs": 25.273848056793213
+ },
+ "Q201": {
+  "text": "A vehicle decelerates while turning left.",
+  "from_laddms": "Q201",
+  "raw": "```python\ndescription = 'vehicle decelerating while turning left'\nvehicles = get_objects_of_category(\"VEHICLE\")\nleft_turning_vehicles = turning(vehicles, \"left\")\ndecelerating_vehicles = accelerating(vehicles, min_accel=-1.0, max_accel=-0.5)\noutput_scenario(scenario_and([left_turning_vehicles, decelerating_vehicles]))\n```",
+  "code": "vehicles = get_objects_of_category(\"VEHICLE\")\nleft_turning_vehicles = turning(vehicles, \"left\")\ndecelerating_vehicles = accelerating(vehicles, min_accel=-1.0, max_accel=-0.5)\noutput_scenario(scenario_and([left_turning_vehicles, decelerating_vehicles]))",
+  "done_reason": "stop",
+  "tokens": 83,
+  "secs": 29.154356956481934
+ },
+ "Q203": {
+  "text": "A vehicle is stopped while another vehicle approaches.",
+  "from_laddms": "Q203",
+  "raw": "```python\ndescription = 'vehicle is stopped while another vehicle approaches'\nvehicles = get_objects_of_category(\"VEHICLE\")\napproaching_vehicles = has_velocity(vehicles, min_velocity=0.5)\nstopped_vehicles = stationary(vehicles)\n# Find vehicles that are stopped and have approaching vehicles nearby\nconflicts = scenario_and([stopped_vehicles, near_objects(stopped_vehicles, approaching_vehicles, distance_thresh=10)])\noutput_scenario(conflicts)\n```",
+  "code": "vehicles = get_objects_of_category(\"VEHICLE\")\napproaching_vehicles = has_velocity(vehicles, min_velocity=0.5)\nstopped_vehicles = stationary(vehicles)\n# Find vehicles that are stopped and have approaching vehicles nearby\nconflicts = scenario_and([stopped_vehicles, near_objects(stopped_vehicles, approaching_vehicles, distance_thresh=10)])\noutput_scenario(conflicts)",
+  "done_reason": "stop",
+  "tokens": 96,
+  "secs": 27.46894121170044
+ },
+ "Q206": {
+  "text": "A vehicle accelerates after stopping.",
+  "from_laddms": "Q206",
+  "raw": "```python\ndescription = 'vehicle that accelerates after stopping'\nvehicles = get_objects_of_category(\"VEHICLE\")\nstopped_vehicles = stationary(vehicles)\naccelerating_vehicles = accelerating(stopped_vehicles)\noutput_scenario(accelerating_vehicles)\n```",
+  "code": "vehicles = get_objects_of_category(\"VEHICLE\")\nstopped_vehicles = stationary(vehicles)\naccelerating_vehicles = accelerating(stopped_vehicles)\noutput_scenario(accelerating_vehicles)",
+  "done_reason": "stop",
+  "tokens": 55,
+  "secs": 25.659980058670044
+ },
+ "Q208": {
+  "text": "A vehicle waits for at least 7 seconds.",
+  "from_laddms": "Q208",
+  "raw": "```python\ndescription = 'vehicle waiting for at least 7 seconds'\nvehicles = get_objects_of_category(\"VEHICLE\")\nwaiting_vehicles = stationary(vehicles)\n# Define a threshold for the waiting time in seconds\nwaiting_threshold = 7\n# Find timestamps where the vehicle has been stationary for at least 7 seconds\nwaiting_vehicles_for_7_seconds = scenario_and([\n    waiting_vehicles,\n    has_low_time_to_collision(waiting_vehicles, waiting_vehicles, max_ttc=waiting_threshold)\n])\noutput_scenario(waiting_vehicles_for_7_seconds)\n```",
+  "code": "vehicles = get_objects_of_category(\"VEHICLE\")\nwaiting_vehicles = stationary(vehicles)\n# Define a threshold for the waiting time in seconds\nwaiting_threshold = 7\n# Find timestamps where the vehicle has been stationary for at least 7 seconds\nwaiting_vehicles_for_7_seconds = scenario_and([\n    waiting_vehicles,\n    has_low_time_to_collision(waiting_vehicles, waiting_vehicles, max_ttc=waiting_threshold)\n])\noutput_scenario(waiting_vehicles_for_7_seconds)",
+  "done_reason": "stop",
+  "tokens": 120,
+  "secs": 32.37594485282898
+ },
+ "Q209": {
+  "text": "A vehicle turns while another vehicle is nearby.",
+  "from_laddms": "Q209",
+  "raw": "```python\ndescription = 'vehicle turning while another vehicle is nearby'\nvehicles = get_objects_of_category(\"VEHICLE\")\nturning_vehicles = turning(vehicles)\nnearby_vehicles = near_objects(turning_vehicles, vehicles, distance_thresh=10)\noutput_scenario(scenario_and([turning_vehicles, nearby_vehicles]))\n```",
+  "code": "vehicles = get_objects_of_category(\"VEHICLE\")\nturning_vehicles = turning(vehicles)\nnearby_vehicles = near_objects(turning_vehicles, vehicles, distance_thresh=10)\noutput_scenario(scenario_and([turning_vehicles, nearby_vehicles]))",
+  "done_reason": "stop",
+  "tokens": 71,
+  "secs": 27.656502962112427
+ }
+}

@@ -1,0 +1,12 @@
+# environments and caches
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.DS_Store
+# trajectory data, scratch outputs and API keys are never part of this repository
+data/
+work/
+*.env

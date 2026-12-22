@@ -1,0 +1,3164 @@
+{
+ "Q01": {
+  "success": false,
+  "query": null,
+  "latency_ms": 53697.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q02": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "car1",
+     "type": "Vehicle"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "car1",
+     "right": "car1"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "hard_brake",
+    "args": [
+     "car1"
+    ]
+   }
+  },
+  "latency_ms": 3290.0,
+  "errors": []
+ },
+ "Q03": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "vehicle1",
+     "type": "Vehicle"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "vehicle1",
+     "right": "vehicle1"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "turn_left",
+    "args": [
+     "vehicle1"
+    ]
+   }
+  },
+  "latency_ms": 3372.0,
+  "errors": []
+ },
+ "Q031": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "vehicle1",
+     "type": "Vehicle"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "vehicle1",
+     "right": "vehicle1"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "turn_right",
+    "args": [
+     "vehicle1"
+    ]
+   }
+  },
+  "latency_ms": 3463.0,
+  "errors": []
+ },
+ "Q032": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "v",
+     "right": "v"
+    }
+   ],
+   "body": {
+    "kind": "And",
+    "items": [
+     {
+      "kind": "EventAtom",
+      "name": "accelerating",
+      "args": [
+       "v"
+      ]
+     }
+    ]
+   }
+  },
+  "latency_ms": 3578.0,
+  "errors": []
+ },
+ "Q033": {
+  "success": false,
+  "query": null,
+  "latency_ms": 3995.0,
+  "errors": [
+   "Deserialization: 'left'"
+  ]
+ },
+ "Q034": {
+  "success": false,
+  "query": null,
+  "latency_ms": 2252.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q035": {
+  "success": false,
+  "query": null,
+  "latency_ms": 41020.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q036": {
+  "success": false,
+  "query": null,
+  "latency_ms": 3487.0,
+  "errors": [
+   "Unknown event macro: 'make_u_turn'"
+  ]
+ },
+ "Q037": {
+  "success": false,
+  "query": null,
+  "latency_ms": 2347.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q038": {
+  "success": false,
+  "query": null,
+  "latency_ms": 2856.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q039": {
+  "success": false,
+  "query": null,
+  "latency_ms": 3122.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q04": {
+  "success": false,
+  "query": null,
+  "latency_ms": 3960.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q040": {
+  "success": false,
+  "query": null,
+  "latency_ms": 4141.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q041": {
+  "success": false,
+  "query": null,
+  "latency_ms": 3569.0,
+  "errors": [
+   "Deserialization: 'left'"
+  ]
+ },
+ "Q042": {
+  "success": false,
+  "query": null,
+  "latency_ms": 3587.0,
+  "errors": [
+   "Deserialization: 'left'"
+  ]
+ },
+ "Q043": {
+  "success": false,
+  "query": null,
+  "latency_ms": 3783.0,
+  "errors": [
+   "Deserialization: 'left'"
+  ]
+ },
+ "Q044": {
+  "success": false,
+  "query": null,
+  "latency_ms": 2425.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q045": {
+  "success": false,
+  "query": null,
+  "latency_ms": 2809.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q046": {
+  "success": false,
+  "query": null,
+  "latency_ms": 3101.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q047": {
+  "success": false,
+  "query": null,
+  "latency_ms": 3027.0,
+  "errors": [
+   "Deserialization: 'left'"
+  ]
+ },
+ "Q048": {
+  "success": false,
+  "query": null,
+  "latency_ms": 3768.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q049": {
+  "success": false,
+  "query": null,
+  "latency_ms": 3141.0,
+  "errors": [
+   "Deserialization: 'left'"
+  ]
+ },
+ "Q05": {
+  "success": false,
+  "query": null,
+  "latency_ms": 3280.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q050": {
+  "success": false,
+  "query": null,
+  "latency_ms": 2920.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q051": {
+  "success": false,
+  "query": null,
+  "latency_ms": 3340.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q052": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "v",
+     "right": "v"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "hard_brake",
+    "args": [
+     "v"
+    ]
+   }
+  },
+  "latency_ms": 3978.0,
+  "errors": []
+ },
+ "Q053": {
+  "success": false,
+  "query": null,
+  "latency_ms": 2395.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q054": {
+  "success": false,
+  "query": null,
+  "latency_ms": 3180.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q055": {
+  "success": false,
+  "query": null,
+  "latency_ms": 4734.0,
+  "errors": [
+   "Deserialization: 'left'"
+  ]
+ },
+ "Q056": {
+  "success": false,
+  "query": null,
+  "latency_ms": 3472.0,
+  "errors": [
+   "Deserialization: 'left'"
+  ]
+ },
+ "Q057": {
+  "success": false,
+  "query": null,
+  "latency_ms": 3882.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q058": {
+  "success": false,
+  "query": null,
+  "latency_ms": 8270.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q059": {
+  "success": false,
+  "query": null,
+  "latency_ms": 3030.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q06": {
+  "success": false,
+  "query": null,
+  "latency_ms": 2885.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q060": {
+  "success": false,
+  "query": null,
+  "latency_ms": 4523.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q061": {
+  "success": false,
+  "query": null,
+  "latency_ms": 4145.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q062": {
+  "success": false,
+  "query": null,
+  "latency_ms": 5285.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q063": {
+  "success": false,
+  "query": null,
+  "latency_ms": 2625.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q064": {
+  "success": false,
+  "query": null,
+  "latency_ms": 3754.0,
+  "errors": [
+   "Deserialization: 'left'"
+  ]
+ },
+ "Q065": {
+  "success": false,
+  "query": null,
+  "latency_ms": 40554.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q066": {
+  "success": false,
+  "query": null,
+  "latency_ms": 2931.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q067": {
+  "success": false,
+  "query": null,
+  "latency_ms": 2660.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q068": {
+  "success": false,
+  "query": null,
+  "latency_ms": 2828.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q069": {
+  "success": false,
+  "query": null,
+  "latency_ms": 2927.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q07": {
+  "success": false,
+  "query": null,
+  "latency_ms": 3329.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q070": {
+  "success": false,
+  "query": null,
+  "latency_ms": 3348.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q071": {
+  "success": false,
+  "query": null,
+  "latency_ms": 2610.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q072": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "vehicle1",
+     "type": "Vehicle"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "vehicle1",
+     "right": "vehicle1"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "turn_left",
+    "args": [
+     "vehicle1"
+    ]
+   }
+  },
+  "latency_ms": 3671.0,
+  "errors": []
+ },
+ "Q073": {
+  "success": false,
+  "query": null,
+  "latency_ms": 4313.0,
+  "errors": [
+   "Deserialization: 'left'"
+  ]
+ },
+ "Q074": {
+  "success": false,
+  "query": null,
+  "latency_ms": 4148.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q075": {
+  "success": false,
+  "query": null,
+  "latency_ms": 2716.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q076": {
+  "success": false,
+  "query": null,
+  "latency_ms": 3136.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q077": {
+  "success": false,
+  "query": null,
+  "latency_ms": 3328.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q078": {
+  "success": false,
+  "query": null,
+  "latency_ms": 4082.0,
+  "errors": [
+   "Deserialization: Unknown formula kind: ''"
+  ]
+ },
+ "Q079": {
+  "success": false,
+  "query": null,
+  "latency_ms": 3429.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q08": {
+  "success": false,
+  "query": null,
+  "latency_ms": 3424.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q080": {
+  "success": false,
+  "query": null,
+  "latency_ms": 3434.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q081": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "vehicle1",
+     "type": "Vehicle"
+    },
+    {
+     "name": "vehicle2",
+     "type": "Vehicle"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "vehicle1",
+     "right": "vehicle2"
+    }
+   ],
+   "body": {
+    "kind": "And",
+    "items": [
+     {
+      "kind": "RelationalAtom",
+      "predicate": "ahead_of",
+      "args": [
+       "vehicle1",
+       "vehicle2"
+      ]
+     }
+    ]
+   }
+  },
+  "latency_ms": 4180.0,
+  "errors": []
+ },
+ "Q082": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "c1",
+     "type": "Cyclist"
+    },
+    {
+     "name": "v1",
+     "type": "Vehicle"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "c1",
+     "right": "v1"
+    }
+   ],
+   "body": {
+    "kind": "And",
+    "items": [
+     {
+      "kind": "RelationalAtom",
+      "predicate": "ahead_of",
+      "args": [
+       "c1",
+       "v1"
+      ]
+     }
+    ]
+   }
+  },
+  "latency_ms": 5306.0,
+  "errors": []
+ },
+ "Q083": {
+  "success": false,
+  "query": null,
+  "latency_ms": 5127.0,
+  "errors": [
+   "Deserialization: Unknown formula kind: 'Follow'"
+  ]
+ },
+ "Q084": {
+  "success": false,
+  "query": null,
+  "latency_ms": 4166.0,
+  "errors": [
+   "Deserialization: Unknown formula kind: ''"
+  ]
+ },
+ "Q085": {
+  "success": false,
+  "query": null,
+  "latency_ms": 7714.0,
+  "errors": [
+   "Deserialization: 'signal'"
+  ]
+ },
+ "Q086": {
+  "success": false,
+  "query": null,
+  "latency_ms": 3088.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q087": {
+  "success": false,
+  "query": null,
+  "latency_ms": 3053.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q088": {
+  "success": false,
+  "query": null,
+  "latency_ms": 3124.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q089": {
+  "success": false,
+  "query": null,
+  "latency_ms": 3588.0,
+  "errors": [
+   "Deserialization: 'left'"
+  ]
+ },
+ "Q09": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "c1",
+     "type": "Cyclist"
+    },
+    {
+     "name": "v1",
+     "type": "Vehicle"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "c1",
+     "right": "v1"
+    }
+   ],
+   "body": {
+    "kind": "And",
+    "items": [
+     {
+      "kind": "RelationalAtom",
+      "predicate": "ahead_of",
+      "args": [
+       "c1",
+       "v1"
+      ]
+     },
+     {
+      "kind": "RelationalAtom",
+      "predicate": "follow",
+      "args": [
+       "v1",
+       "c1"
+      ]
+     }
+    ]
+   }
+  },
+  "latency_ms": 5636.0,
+  "errors": []
+ },
+ "Q090": {
+  "success": false,
+  "query": null,
+  "latency_ms": 6404.0,
+  "errors": [
+   "Deserialization: Unknown formula kind: 'Follow'"
+  ]
+ },
+ "Q091": {
+  "success": false,
+  "query": null,
+  "latency_ms": 2650.0,
+  "errors": [
+   "Deserialization: 'left'"
+  ]
+ },
+ "Q092": {
+  "success": false,
+  "query": null,
+  "latency_ms": 2509.0,
+  "errors": [
+   "Deserialization: 'left'"
+  ]
+ },
+ "Q093": {
+  "success": false,
+  "query": null,
+  "latency_ms": 2845.0,
+  "errors": [
+   "Deserialization: 'left'"
+  ]
+ },
+ "Q094": {
+  "success": false,
+  "query": null,
+  "latency_ms": 3819.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q095": {
+  "success": false,
+  "query": null,
+  "latency_ms": 44436.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q096": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "vehicle",
+     "type": "Vehicle"
+    },
+    {
+     "name": "pedestrian",
+     "type": "Vehicle"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "vehicle",
+     "right": "pedestrian"
+    }
+   ],
+   "body": {
+    "kind": "And",
+    "items": [
+     {
+      "kind": "RelationalAtom",
+      "predicate": "ahead_of",
+      "args": [
+       "vehicle",
+       "pedestrian"
+      ]
+     }
+    ]
+   }
+  },
+  "latency_ms": 4259.0,
+  "errors": []
+ },
+ "Q097": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "cyclist1",
+     "type": "Vehicle"
+    },
+    {
+     "name": "cyclist2",
+     "type": "Vehicle"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "cyclist1",
+     "right": "cyclist2"
+    }
+   ],
+   "body": {
+    "kind": "And",
+    "items": [
+     {
+      "kind": "RelationalAtom",
+      "predicate": "near",
+      "args": [
+       "cyclist1",
+       "cyclist2"
+      ]
+     }
+    ]
+   }
+  },
+  "latency_ms": 4280.0,
+  "errors": []
+ },
+ "Q098": {
+  "success": false,
+  "query": null,
+  "latency_ms": 3504.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q099": {
+  "success": false,
+  "query": null,
+  "latency_ms": 4285.0,
+  "errors": [
+   "Deserialization: Unknown formula kind: 'AheadOf'"
+  ]
+ },
+ "Q10": {
+  "success": false,
+  "query": null,
+  "latency_ms": 3233.0,
+  "errors": [
+   "Deserialization: 'left'"
+  ]
+ },
+ "Q100": {
+  "success": false,
+  "query": null,
+  "latency_ms": 3761.0,
+  "errors": [
+   "Deserialization: 'left'"
+  ]
+ },
+ "Q101": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "cyc1",
+     "type": "Vehicle"
+    },
+    {
+     "name": "ped1",
+     "type": "Vehicle"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "cyc1",
+     "right": "ped1"
+    }
+   ],
+   "body": {
+    "kind": "And",
+    "items": [
+     {
+      "kind": "RelationalAtom",
+      "predicate": "ahead_of",
+      "args": [
+       "cyc1",
+       "ped1"
+      ]
+     }
+    ]
+   }
+  },
+  "latency_ms": 3988.0,
+  "errors": []
+ },
+ "Q102": {
+  "success": false,
+  "query": null,
+  "latency_ms": 4290.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q103": {
+  "success": false,
+  "query": null,
+  "latency_ms": 3939.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q104": {
+  "success": false,
+  "query": null,
+  "latency_ms": 3033.0,
+  "errors": [
+   "Deserialization: 'left'"
+  ]
+ },
+ "Q105": {
+  "success": false,
+  "query": null,
+  "latency_ms": 4827.0,
+  "errors": [
+   "Deserialization: 'right'"
+  ]
+ },
+ "Q106": {
+  "success": false,
+  "query": null,
+  "latency_ms": 3795.0,
+  "errors": [
+   "Deserialization: 'left'"
+  ]
+ },
+ "Q107": {
+  "success": false,
+  "query": null,
+  "latency_ms": 3386.0,
+  "errors": [
+   "Deserialization: 'left'"
+  ]
+ },
+ "Q108": {
+  "success": false,
+  "query": null,
+  "latency_ms": 2991.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q109": {
+  "success": false,
+  "query": null,
+  "latency_ms": 39179.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q11": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    },
+    {
+     "name": "p",
+     "type": "Vehicle"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "v",
+     "right": "p"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "near_miss",
+    "args": [
+     "v",
+     "p"
+    ]
+   }
+  },
+  "latency_ms": 3672.0,
+  "errors": []
+ },
+ "Q110": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "pedestrian",
+     "type": "Pedestrian"
+    },
+    {
+     "name": "vehicle",
+     "type": "Vehicle"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "pedestrian",
+     "right": "vehicle"
+    }
+   ],
+   "body": {
+    "kind": "And",
+    "items": [
+     {
+      "kind": "RelationalAtom",
+      "predicate": "ahead_of",
+      "args": [
+       "pedestrian",
+       "vehicle"
+      ]
+     }
+    ]
+   }
+  },
+  "latency_ms": 4804.0,
+  "errors": []
+ },
+ "Q111": {
+  "success": false,
+  "query": null,
+  "latency_ms": 4134.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q112": {
+  "success": false,
+  "query": null,
+  "latency_ms": 4601.0,
+  "errors": [
+   "Deserialization: Unknown formula kind: ''"
+  ]
+ },
+ "Q113": {
+  "success": false,
+  "query": null,
+  "latency_ms": 4005.0,
+  "errors": [
+   "Deserialization: Unknown formula kind: ''"
+  ]
+ },
+ "Q114": {
+  "success": false,
+  "query": null,
+  "latency_ms": 3820.0,
+  "errors": [
+   "Deserialization: Unknown formula kind: 'Follow'"
+  ]
+ },
+ "Q115": {
+  "success": false,
+  "query": null,
+  "latency_ms": 3446.0,
+  "errors": [
+   "Deserialization: 'left'"
+  ]
+ },
+ "Q116": {
+  "success": false,
+  "query": null,
+  "latency_ms": 2582.0,
+  "errors": [
+   "Deserialization: 'left'"
+  ]
+ },
+ "Q117": {
+  "success": false,
+  "query": null,
+  "latency_ms": 3630.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q118": {
+  "success": false,
+  "query": null,
+  "latency_ms": 4688.0,
+  "errors": [
+   "Deserialization: 'left'"
+  ]
+ },
+ "Q119": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "cyc",
+     "type": "Cyclist"
+    },
+    {
+     "name": "veh",
+     "type": "Vehicle"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "cyc",
+     "right": "veh"
+    }
+   ],
+   "body": {
+    "kind": "And",
+    "items": [
+     {
+      "kind": "RelationalAtom",
+      "predicate": "ahead_of",
+      "args": [
+       "cyc",
+       "veh"
+      ]
+     }
+    ]
+   }
+  },
+  "latency_ms": 4388.0,
+  "errors": []
+ },
+ "Q12": {
+  "success": false,
+  "query": null,
+  "latency_ms": 3323.0,
+  "errors": [
+   "Deserialization: 'left'"
+  ]
+ },
+ "Q120": {
+  "success": false,
+  "query": null,
+  "latency_ms": 2620.0,
+  "errors": [
+   "Deserialization: 'left'"
+  ]
+ },
+ "Q121": {
+  "success": false,
+  "query": null,
+  "latency_ms": 4047.0,
+  "errors": [
+   "Deserialization: Unknown formula kind: 'near_miss'"
+  ]
+ },
+ "Q122": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "c1",
+     "type": "Cyclist"
+    },
+    {
+     "name": "p1",
+     "type": "Pedestrian"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "c1",
+     "right": "p1"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "near_miss",
+    "args": [
+     "c1",
+     "p1"
+    ]
+   }
+  },
+  "latency_ms": 4575.0,
+  "errors": []
+ },
+ "Q123": {
+  "success": false,
+  "query": null,
+  "latency_ms": 6116.0,
+  "errors": [
+   "Unknown event macro: 'collision'",
+   "Unknown event macro: 'collision'"
+  ]
+ },
+ "Q124": {
+  "success": false,
+  "query": null,
+  "latency_ms": 4893.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q125": {
+  "success": false,
+  "query": null,
+  "latency_ms": 3711.0,
+  "errors": [
+   "Deserialization: 'left'"
+  ]
+ },
+ "Q126": {
+  "success": false,
+  "query": null,
+  "latency_ms": 5025.0,
+  "errors": [
+   "Deserialization: 'left'"
+  ]
+ },
+ "Q127": {
+  "success": false,
+  "query": null,
+  "latency_ms": 4454.0,
+  "errors": [
+   "Deserialization: 'left'"
+  ]
+ },
+ "Q128": {
+  "success": false,
+  "query": null,
+  "latency_ms": 4806.0,
+  "errors": [
+   "Deserialization: Unknown formula kind: 'conflict_proximity'"
+  ]
+ },
+ "Q129": {
+  "success": false,
+  "query": null,
+  "latency_ms": 5338.0,
+  "errors": [
+   "Deserialization: 'left'"
+  ]
+ },
+ "Q13": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v1",
+     "type": "Vehicle"
+    },
+    {
+     "name": "v2",
+     "type": "Vehicle"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "v1",
+     "right": "v2"
+    }
+   ],
+   "body": {
+    "kind": "And",
+    "items": [
+     {
+      "kind": "Eventually",
+      "interval": [
+       0,
+       30
+      ],
+      "child": {
+       "kind": "EventAtom",
+       "name": "near_miss",
+       "args": [
+        "v1",
+        "v2"
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "latency_ms": 5057.0,
+  "errors": []
+ },
+ "Q130": {
+  "success": false,
+  "query": null,
+  "latency_ms": 7798.0,
+  "errors": [
+   "Unknown event macro: 'collision'"
+  ]
+ },
+ "Q131": {
+  "success": false,
+  "query": null,
+  "latency_ms": 3848.0,
+  "errors": [
+   "Deserialization: 'left'"
+  ]
+ },
+ "Q132": {
+  "success": false,
+  "query": null,
+  "latency_ms": 4591.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q133": {
+  "success": false,
+  "query": null,
+  "latency_ms": 4982.0,
+  "errors": [
+   "Deserialization: 'left'"
+  ]
+ },
+ "Q134": {
+  "success": false,
+  "query": null,
+  "latency_ms": 2884.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q135": {
+  "success": false,
+  "query": null,
+  "latency_ms": 3291.0,
+  "errors": [
+   "Deserialization: 'left'"
+  ]
+ },
+ "Q136": {
+  "success": false,
+  "query": null,
+  "latency_ms": 3760.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q137": {
+  "success": false,
+  "query": null,
+  "latency_ms": 4872.0,
+  "errors": [
+   "Deserialization: 'left'"
+  ]
+ },
+ "Q138": {
+  "success": false,
+  "query": null,
+  "latency_ms": 5983.0,
+  "errors": [
+   "Deserialization: Unknown formula kind: ''"
+  ]
+ },
+ "Q139": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "agent1",
+     "type": "Vehicle"
+    },
+    {
+     "name": "agent2",
+     "type": "Vehicle"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "agent1",
+     "right": "agent2"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30
+    ],
+    "child": {
+     "kind": "RelationalAtom",
+     "predicate": "approaching",
+     "args": [
+      "agent1",
+      "agent2"
+     ]
+    }
+   }
+  },
+  "latency_ms": 4603.0,
+  "errors": []
+ },
+ "Q14": {
+  "success": false,
+  "query": null,
+  "latency_ms": 6792.0,
+  "errors": [
+   "Deserialization: Unknown formula kind: ''"
+  ]
+ },
+ "Q140": {
+  "success": false,
+  "query": null,
+  "latency_ms": 4748.0,
+  "errors": [
+   "Deserialization: 'left'"
+  ]
+ },
+ "Q141": {
+  "success": false,
+  "query": null,
+  "latency_ms": 6640.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q142": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v1",
+     "type": "Vehicle"
+    },
+    {
+     "name": "v2",
+     "type": "Vehicle"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "v1",
+     "right": "v2"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "near_miss",
+    "args": [
+     "v1",
+     "v2"
+    ]
+   }
+  },
+  "latency_ms": 3403.0,
+  "errors": []
+ },
+ "Q143": {
+  "success": false,
+  "query": null,
+  "latency_ms": 2680.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q144": {
+  "success": false,
+  "query": null,
+  "latency_ms": 4107.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q145": {
+  "success": false,
+  "query": null,
+  "latency_ms": 3309.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q146": {
+  "success": false,
+  "query": null,
+  "latency_ms": 4121.0,
+  "errors": [
+   "Deserialization: 'left'"
+  ]
+ },
+ "Q147": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "vehicle1",
+     "type": "Vehicle"
+    },
+    {
+     "name": "vehicle2",
+     "type": "Vehicle"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "vehicle1",
+     "right": "vehicle2"
+    }
+   ],
+   "body": {
+    "kind": "And",
+    "items": [
+     {
+      "kind": "RelationalAtom",
+      "predicate": "near",
+      "args": [
+       "vehicle1",
+       "vehicle2"
+      ]
+     }
+    ]
+   }
+  },
+  "latency_ms": 4888.0,
+  "errors": []
+ },
+ "Q148": {
+  "success": false,
+  "query": null,
+  "latency_ms": 4285.0,
+  "errors": [
+   "Deserialization: 'left'"
+  ]
+ },
+ "Q149": {
+  "success": false,
+  "query": null,
+  "latency_ms": 3743.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q15": {
+  "success": false,
+  "query": null,
+  "latency_ms": 5171.0,
+  "errors": [
+   "Deserialization: 'left'"
+  ]
+ },
+ "Q150": {
+  "success": false,
+  "query": null,
+  "latency_ms": 4728.0,
+  "errors": [
+   "Unknown event macro: 'conflict_proximity'"
+  ]
+ },
+ "Q151": {
+  "success": false,
+  "query": null,
+  "latency_ms": 7823.0,
+  "errors": [
+   "Deserialization: 'left'"
+  ]
+ },
+ "Q152": {
+  "success": false,
+  "query": null,
+  "latency_ms": 3746.0,
+  "errors": [
+   "Deserialization: 'left'"
+  ]
+ },
+ "Q153": {
+  "success": false,
+  "query": null,
+  "latency_ms": 3245.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q154": {
+  "success": false,
+  "query": null,
+  "latency_ms": 4716.0,
+  "errors": [
+   "Deserialization: Unknown formula kind: 'approaching'"
+  ]
+ },
+ "Q155": {
+  "success": false,
+  "query": null,
+  "latency_ms": 2597.0,
+  "errors": [
+   "Deserialization: 'left'"
+  ]
+ },
+ "Q156": {
+  "success": false,
+  "query": null,
+  "latency_ms": 5394.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q157": {
+  "success": false,
+  "query": null,
+  "latency_ms": 3674.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q158": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "pedestrian",
+     "type": "Pedestrian"
+    },
+    {
+     "name": "vehicle",
+     "type": "Vehicle"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "pedestrian",
+     "right": "vehicle"
+    }
+   ],
+   "body": {
+    "kind": "And",
+    "items": [
+     {
+      "kind": "EventAtom",
+      "name": "near_miss",
+      "args": [
+       "pedestrian",
+       "vehicle"
+      ]
+     }
+    ]
+   }
+  },
+  "latency_ms": 4403.0,
+  "errors": []
+ },
+ "Q159": {
+  "success": false,
+  "query": null,
+  "latency_ms": 38403.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q16": {
+  "success": false,
+  "query": null,
+  "latency_ms": 3816.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q160": {
+  "success": false,
+  "query": null,
+  "latency_ms": 4101.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q161": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "agent1",
+     "type": "Vehicle"
+    },
+    {
+     "name": "agent2",
+     "type": "Vehicle"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "agent1",
+     "right": "agent2"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30
+    ],
+    "child": {
+     "kind": "RelationalAtom",
+     "predicate": "approaching",
+     "args": [
+      "agent1",
+      "agent2"
+     ]
+    }
+   }
+  },
+  "latency_ms": 4691.0,
+  "errors": []
+ },
+ "Q162": {
+  "success": false,
+  "query": null,
+  "latency_ms": 3412.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q163": {
+  "success": false,
+  "query": null,
+  "latency_ms": 4159.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q164": {
+  "success": false,
+  "query": null,
+  "latency_ms": 3515.0,
+  "errors": [
+   "Deserialization: 'left'"
+  ]
+ },
+ "Q165": {
+  "success": false,
+  "query": null,
+  "latency_ms": 3100.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q166": {
+  "success": false,
+  "query": null,
+  "latency_ms": 4972.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q167": {
+  "success": false,
+  "query": null,
+  "latency_ms": 12253.0,
+  "errors": [
+   "Deserialization: 'left'"
+  ]
+ },
+ "Q168": {
+  "success": false,
+  "query": null,
+  "latency_ms": 2846.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q169": {
+  "success": false,
+  "query": null,
+  "latency_ms": 3569.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q17": {
+  "success": false,
+  "query": null,
+  "latency_ms": 6389.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q170": {
+  "success": false,
+  "query": null,
+  "latency_ms": 5517.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q171": {
+  "success": false,
+  "query": null,
+  "latency_ms": 6662.0,
+  "errors": [
+   "Deserialization: 'left'"
+  ]
+ },
+ "Q172": {
+  "success": false,
+  "query": null,
+  "latency_ms": 3246.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q173": {
+  "success": false,
+  "query": null,
+  "latency_ms": 6317.0,
+  "errors": [
+   "Deserialization: 'left'"
+  ]
+ },
+ "Q174": {
+  "success": false,
+  "query": null,
+  "latency_ms": 2177.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q175": {
+  "success": false,
+  "query": null,
+  "latency_ms": 4783.0,
+  "errors": [
+   "Deserialization: 'left'"
+  ]
+ },
+ "Q176": {
+  "success": false,
+  "query": null,
+  "latency_ms": 41000.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q177": {
+  "success": false,
+  "query": null,
+  "latency_ms": 7764.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q178": {
+  "success": false,
+  "query": null,
+  "latency_ms": 3334.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q179": {
+  "success": false,
+  "query": null,
+  "latency_ms": 4446.0,
+  "errors": [
+   "Deserialization: 'left'"
+  ]
+ },
+ "Q18": {
+  "success": false,
+  "query": null,
+  "latency_ms": 3769.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q180": {
+  "success": false,
+  "query": null,
+  "latency_ms": 39960.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q181": {
+  "success": false,
+  "query": null,
+  "latency_ms": 4566.0,
+  "errors": [
+   "Deserialization: 'left'"
+  ]
+ },
+ "Q182": {
+  "success": false,
+  "query": null,
+  "latency_ms": 39319.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q183": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "vehicle1",
+     "type": "Vehicle"
+    },
+    {
+     "name": "vehicle2",
+     "type": "Vehicle"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "vehicle1",
+     "right": "vehicle2"
+    }
+   ],
+   "body": {
+    "kind": "And",
+    "items": [
+     {
+      "kind": "EventAtom",
+      "name": "stop_at_stopbar",
+      "args": [
+       "vehicle1"
+      ]
+     },
+     {
+      "kind": "EventAtom",
+      "name": "stop_at_stopbar",
+      "args": [
+       "vehicle2"
+      ]
+     }
+    ]
+   }
+  },
+  "latency_ms": 5763.0,
+  "errors": []
+ },
+ "Q184": {
+  "success": false,
+  "query": null,
+  "latency_ms": 4562.0,
+  "errors": [
+   "Deserialization: 'left'"
+  ]
+ },
+ "Q185": {
+  "success": false,
+  "query": null,
+  "latency_ms": 40009.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q186": {
+  "success": false,
+  "query": null,
+  "latency_ms": 4917.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q187": {
+  "success": false,
+  "query": null,
+  "latency_ms": 3074.0,
+  "errors": [
+   "Deserialization: 'left'"
+  ]
+ },
+ "Q188": {
+  "success": false,
+  "query": null,
+  "latency_ms": 2954.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q189": {
+  "success": false,
+  "query": null,
+  "latency_ms": 3233.0,
+  "errors": [
+   "Deserialization: 'left'"
+  ]
+ },
+ "Q19": {
+  "success": false,
+  "query": null,
+  "latency_ms": 3214.0,
+  "errors": [
+   "Deserialization: 'left'"
+  ]
+ },
+ "Q190": {
+  "success": false,
+  "query": null,
+  "latency_ms": 6047.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q191": {
+  "success": false,
+  "query": null,
+  "latency_ms": 3489.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q192": {
+  "success": false,
+  "query": null,
+  "latency_ms": 5482.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q193": {
+  "success": false,
+  "query": null,
+  "latency_ms": 4244.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q194": {
+  "success": false,
+  "query": null,
+  "latency_ms": 3801.0,
+  "errors": [
+   "Deserialization: 'left'"
+  ]
+ },
+ "Q195": {
+  "success": false,
+  "query": null,
+  "latency_ms": 4029.0,
+  "errors": [
+   "Deserialization: 'left'"
+  ]
+ },
+ "Q196": {
+  "success": false,
+  "query": null,
+  "latency_ms": 2944.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q197": {
+  "success": false,
+  "query": null,
+  "latency_ms": 3268.0,
+  "errors": [
+   "Deserialization: 'left'"
+  ]
+ },
+ "Q198": {
+  "success": false,
+  "query": null,
+  "latency_ms": 2583.0,
+  "errors": [
+   "Deserialization: 'left'"
+  ]
+ },
+ "Q199": {
+  "success": false,
+  "query": null,
+  "latency_ms": 3225.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q20": {
+  "success": false,
+  "query": null,
+  "latency_ms": 7566.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q200": {
+  "success": false,
+  "query": null,
+  "latency_ms": 4750.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q201": {
+  "success": false,
+  "query": null,
+  "latency_ms": 4476.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q202": {
+  "success": false,
+  "query": null,
+  "latency_ms": 6973.0,
+  "errors": [
+   "Deserialization: 'left'"
+  ]
+ },
+ "Q203": {
+  "success": false,
+  "query": null,
+  "latency_ms": 5381.0,
+  "errors": [
+   "Deserialization: 'left'"
+  ]
+ },
+ "Q204": {
+  "success": false,
+  "query": null,
+  "latency_ms": 5586.0,
+  "errors": [
+   "Deserialization: 'left'"
+  ]
+ },
+ "Q205": {
+  "success": false,
+  "query": null,
+  "latency_ms": 3246.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q206": {
+  "success": false,
+  "query": null,
+  "latency_ms": 5238.0,
+  "errors": [
+   "Deserialization: 'left'"
+  ]
+ },
+ "Q207": {
+  "success": false,
+  "query": null,
+  "latency_ms": 3993.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q208": {
+  "success": false,
+  "query": null,
+  "latency_ms": 2522.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q209": {
+  "success": false,
+  "query": null,
+  "latency_ms": 2544.0,
+  "errors": [
+   "Deserialization: 'left'"
+  ]
+ },
+ "Q21": {
+  "success": false,
+  "query": null,
+  "latency_ms": 2820.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q210": {
+  "success": false,
+  "query": null,
+  "latency_ms": 2614.0,
+  "errors": [
+   "Deserialization: 'left'"
+  ]
+ },
+ "Q211": {
+  "success": false,
+  "query": null,
+  "latency_ms": 2984.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q212": {
+  "success": false,
+  "query": null,
+  "latency_ms": 2443.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q213": {
+  "success": false,
+  "query": null,
+  "latency_ms": 2958.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q214": {
+  "success": false,
+  "query": null,
+  "latency_ms": 3014.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q215": {
+  "success": false,
+  "query": null,
+  "latency_ms": 2805.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q216": {
+  "success": false,
+  "query": null,
+  "latency_ms": 2666.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q217": {
+  "success": false,
+  "query": null,
+  "latency_ms": 3143.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q218": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    },
+    {
+     "name": "p",
+     "type": "Vehicle"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "v",
+     "right": "p"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "stop_at_stopbar",
+    "args": [
+     "v"
+    ]
+   }
+  },
+  "latency_ms": 3857.0,
+  "errors": []
+ },
+ "Q219": {
+  "success": false,
+  "query": null,
+  "latency_ms": 3652.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q22": {
+  "success": false,
+  "query": null,
+  "latency_ms": 2697.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q220": {
+  "success": false,
+  "query": null,
+  "latency_ms": 2798.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q221": {
+  "success": false,
+  "query": null,
+  "latency_ms": 3039.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q222": {
+  "success": false,
+  "query": null,
+  "latency_ms": 2705.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q223": {
+  "success": false,
+  "query": null,
+  "latency_ms": 3168.0,
+  "errors": [
+   "Deserialization: 'left'"
+  ]
+ },
+ "Q224": {
+  "success": false,
+  "query": null,
+  "latency_ms": 2841.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q225": {
+  "success": false,
+  "query": null,
+  "latency_ms": 6111.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q226": {
+  "success": false,
+  "query": null,
+  "latency_ms": 2724.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q227": {
+  "success": false,
+  "query": null,
+  "latency_ms": 2766.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q228": {
+  "success": false,
+  "query": null,
+  "latency_ms": 3107.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q229": {
+  "success": false,
+  "query": null,
+  "latency_ms": 2469.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q23": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    },
+    {
+     "name": "p",
+     "type": "Vehicle"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "v",
+     "right": "p"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "stop_at_stopbar",
+    "args": [
+     "v"
+    ]
+   }
+  },
+  "latency_ms": 3627.0,
+  "errors": []
+ },
+ "Q230": {
+  "success": false,
+  "query": null,
+  "latency_ms": 2545.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q231": {
+  "success": false,
+  "query": null,
+  "latency_ms": 40473.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q232": {
+  "success": false,
+  "query": null,
+  "latency_ms": 4221.0,
+  "errors": [
+   "Deserialization: 'left'"
+  ]
+ },
+ "Q233": {
+  "success": false,
+  "query": null,
+  "latency_ms": 2713.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q234": {
+  "success": false,
+  "query": null,
+  "latency_ms": 4570.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q235": {
+  "success": false,
+  "query": null,
+  "latency_ms": 4038.0,
+  "errors": [
+   "Normalize/repair error: 'str' object has no attribute 'get'"
+  ]
+ },
+ "Q236": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "agent1",
+     "type": "Vehicle"
+    },
+    {
+     "name": "agent2",
+     "type": "Vehicle"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "agent1",
+     "right": "agent2"
+    }
+   ],
+   "body": {
+    "kind": "MapAtom",
+    "predicate": "in_crosswalk",
+    "args": [
+     "agent1"
+    ]
+   }
+  },
+  "latency_ms": 3256.0,
+  "errors": []
+ },
+ "Q237": {
+  "success": false,
+  "query": null,
+  "latency_ms": 2680.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q238": {
+  "success": false,
+  "query": null,
+  "latency_ms": 4067.0,
+  "errors": [
+   "Deserialization: 'left'"
+  ]
+ },
+ "Q239": {
+  "success": false,
+  "query": null,
+  "latency_ms": 2877.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q24": {
+  "success": false,
+  "query": null,
+  "latency_ms": 2782.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q240": {
+  "success": false,
+  "query": null,
+  "latency_ms": 2484.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q241": {
+  "success": false,
+  "query": null,
+  "latency_ms": 3172.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q242": {
+  "success": false,
+  "query": null,
+  "latency_ms": 3055.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q243": {
+  "success": false,
+  "query": null,
+  "latency_ms": 5090.0,
+  "errors": [
+   "Deserialization: 'left'"
+  ]
+ },
+ "Q244": {
+  "success": false,
+  "query": null,
+  "latency_ms": 2719.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q245": {
+  "success": false,
+  "query": null,
+  "latency_ms": 2874.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q246": {
+  "success": false,
+  "query": null,
+  "latency_ms": 2278.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q247": {
+  "success": false,
+  "query": null,
+  "latency_ms": 2781.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q248": {
+  "success": false,
+  "query": null,
+  "latency_ms": 4639.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q249": {
+  "success": false,
+  "query": null,
+  "latency_ms": 4533.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q25": {
+  "success": false,
+  "query": null,
+  "latency_ms": 4140.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q250": {
+  "success": false,
+  "query": null,
+  "latency_ms": 3259.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q251": {
+  "success": false,
+  "query": null,
+  "latency_ms": 2884.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q252": {
+  "success": false,
+  "query": null,
+  "latency_ms": 4759.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q253": {
+  "success": false,
+  "query": null,
+  "latency_ms": 5984.0,
+  "errors": [
+   "Deserialization: 'left'"
+  ]
+ },
+ "Q254": {
+  "success": false,
+  "query": null,
+  "latency_ms": 4225.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q255": {
+  "success": false,
+  "query": null,
+  "latency_ms": 3240.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q256": {
+  "success": false,
+  "query": null,
+  "latency_ms": 4384.0,
+  "errors": [
+   "Deserialization: 'left'"
+  ]
+ },
+ "Q257": {
+  "success": false,
+  "query": null,
+  "latency_ms": 4417.0,
+  "errors": [
+   "Deserialization: 'left'"
+  ]
+ },
+ "Q258": {
+  "success": false,
+  "query": null,
+  "latency_ms": 7414.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q259": {
+  "success": false,
+  "query": null,
+  "latency_ms": 6208.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q26": {
+  "success": false,
+  "query": null,
+  "latency_ms": 4142.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q260": {
+  "success": false,
+  "query": null,
+  "latency_ms": 4682.0,
+  "errors": [
+   "Deserialization: 'left'"
+  ]
+ },
+ "Q261": {
+  "success": false,
+  "query": null,
+  "latency_ms": 4820.0,
+  "errors": [
+   "Deserialization: 'left'"
+  ]
+ },
+ "Q262": {
+  "success": false,
+  "query": null,
+  "latency_ms": 4354.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q263": {
+  "success": false,
+  "query": null,
+  "latency_ms": 5103.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q264": {
+  "success": false,
+  "query": null,
+  "latency_ms": 6677.0,
+  "errors": [
+   "Deserialization: 'left'"
+  ]
+ },
+ "Q265": {
+  "success": false,
+  "query": null,
+  "latency_ms": 8159.0,
+  "errors": [
+   "Deserialization: 'left'"
+  ]
+ },
+ "Q266": {
+  "success": false,
+  "query": null,
+  "latency_ms": 5034.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q267": {
+  "success": false,
+  "query": null,
+  "latency_ms": 5656.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q268": {
+  "success": false,
+  "query": null,
+  "latency_ms": 6619.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q269": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "vehicle1",
+     "type": "Vehicle"
+    },
+    {
+     "name": "pedestrian1",
+     "type": "Pedestrian"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "vehicle1",
+     "right": "pedestrian1"
+    }
+   ],
+   "body": {
+    "kind": "And",
+    "items": [
+     {
+      "kind": "EventAtom",
+      "name": "turn_left",
+      "args": [
+       "vehicle1"
+      ]
+     },
+     {
+      "kind": "MapAtom",
+      "predicate": "in_crosswalk",
+      "args": [
+       "pedestrian1"
+      ]
+     }
+    ]
+   }
+  },
+  "latency_ms": 8250.0,
+  "errors": []
+ },
+ "Q27": {
+  "success": false,
+  "query": null,
+  "latency_ms": 4080.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q270": {
+  "success": false,
+  "query": null,
+  "latency_ms": 6426.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q271": {
+  "success": false,
+  "query": null,
+  "latency_ms": 4751.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q272": {
+  "success": false,
+  "query": null,
+  "latency_ms": 5455.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q273": {
+  "success": false,
+  "query": null,
+  "latency_ms": 5373.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q274": {
+  "success": false,
+  "query": null,
+  "latency_ms": 5532.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q275": {
+  "success": false,
+  "query": null,
+  "latency_ms": 7627.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q276": {
+  "success": false,
+  "query": null,
+  "latency_ms": 5763.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q277": {
+  "success": false,
+  "query": null,
+  "latency_ms": 7726.0,
+  "errors": [
+   "Normalize/repair error: 'list' object has no attribute 'get'"
+  ]
+ },
+ "Q278": {
+  "success": false,
+  "query": null,
+  "latency_ms": 4830.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q279": {
+  "success": false,
+  "query": null,
+  "latency_ms": 6410.0,
+  "errors": [
+   "Deserialization: 'left'"
+  ]
+ },
+ "Q28": {
+  "success": false,
+  "query": null,
+  "latency_ms": 8383.0,
+  "errors": [
+   "Deserialization: 'left'"
+  ]
+ },
+ "Q280": {
+  "success": false,
+  "query": null,
+  "latency_ms": 6890.0,
+  "errors": [
+   "Deserialization: 'left'"
+  ]
+ },
+ "Q281": {
+  "success": false,
+  "query": null,
+  "latency_ms": 6375.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q282": {
+  "success": false,
+  "query": null,
+  "latency_ms": 7058.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q283": {
+  "success": false,
+  "query": null,
+  "latency_ms": 7450.0,
+  "errors": [
+   "Deserialization: 'left'"
+  ]
+ },
+ "Q284": {
+  "success": false,
+  "query": null,
+  "latency_ms": 6623.0,
+  "errors": [
+   "Deserialization: 'left'"
+  ]
+ },
+ "Q285": {
+  "success": false,
+  "query": null,
+  "latency_ms": 7855.0,
+  "errors": [
+   "Deserialization: 'left'"
+  ]
+ },
+ "Q286": {
+  "success": false,
+  "query": null,
+  "latency_ms": 5377.0,
+  "errors": [
+   "Deserialization: 'left'"
+  ]
+ },
+ "Q287": {
+  "success": false,
+  "query": null,
+  "latency_ms": 4193.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q288": {
+  "success": false,
+  "query": null,
+  "latency_ms": 8069.0,
+  "errors": [
+   "Deserialization: 'left'"
+  ]
+ },
+ "Q289": {
+  "success": false,
+  "query": null,
+  "latency_ms": 5342.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q29": {
+  "success": false,
+  "query": null,
+  "latency_ms": 5830.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q290": {
+  "success": false,
+  "query": null,
+  "latency_ms": 5531.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q291": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "pedestrian1",
+     "type": "Pedestrian"
+    },
+    {
+     "name": "vehicle1",
+     "type": "Vehicle"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "pedestrian1",
+     "right": "vehicle1"
+    }
+   ],
+   "body": {
+    "kind": "And",
+    "items": [
+     {
+      "kind": "EventAtom",
+      "name": "turn_left",
+      "args": [
+       "vehicle1"
+      ]
+     },
+     {
+      "kind": "EventAtom",
+      "name": "cross_from_sidewalk",
+      "args": [
+       "pedestrian1"
+      ]
+     }
+    ]
+   }
+  },
+  "latency_ms": 9294.0,
+  "errors": []
+ },
+ "Q292": {
+  "success": false,
+  "query": null,
+  "latency_ms": 4933.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q293": {
+  "success": false,
+  "query": null,
+  "latency_ms": 5887.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q294": {
+  "success": false,
+  "query": null,
+  "latency_ms": 6715.0,
+  "errors": [
+   "Deserialization: 'left'"
+  ]
+ },
+ "Q295": {
+  "success": false,
+  "query": null,
+  "latency_ms": 7173.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q296": {
+  "success": false,
+  "query": null,
+  "latency_ms": 8253.0,
+  "errors": [
+   "No valid JSON in response"
+  ]
+ },
+ "Q297": {
+  "success": false,
+  "query": null,
+  "latency_ms": 9810.0,
+  "errors": [
+   "Deserialization: Unknown formula kind: ''"
+  ]
+ },
+ "Q298": {
+  "success": false,
+  "query": null,
+  "latency_ms": 7740.0,
+  "errors": [
+   "Deserialization: 'left'"
+  ]
+ },
+ "Q299": {
+  "success": false,
+  "query": null,
+  "latency_ms": 6901.0,
+  "errors": [
+   "Deserialization: 'left'"
+  ]
+ },
+ "Q30": {
+  "success": false,
+  "query": null,
+  "latency_ms": 8882.0,
+  "errors": [
+   "Deserialization: Unknown formula kind: ''"
+  ]
+ },
+ "Q300": {
+  "success": false,
+  "query": null,
+  "latency_ms": 7866.0,
+  "errors": [
+   "Normalize/repair error: 'list' object has no attribute 'get'"
+  ]
+ }
+}

@@ -1,0 +1,5609 @@
+{
+ "Q01": {
+  "success": false,
+  "query": null,
+  "latency_ms": 129076.0,
+  "errors": [
+   "No valid JSON after GCD"
+  ]
+ },
+ "Q02": {
+  "success": false,
+  "query": null,
+  "latency_ms": 14238.0,
+  "errors": [
+   "Event macro 'approach_stopbar' expects 1 args, got 2",
+   "Event macro 'approach_stopbar' expects 1 args, got 2"
+  ]
+ },
+ "Q03": {
+  "success": false,
+  "query": null,
+  "latency_ms": 8278.0,
+  "errors": [
+   "Event macro 'turn_left' expects 1 args, got 3"
+  ]
+ },
+ "Q031": {
+  "success": false,
+  "query": null,
+  "latency_ms": 5848.0,
+  "errors": [
+   "Event macro 'turn_right' expects 1 args, got 2"
+  ]
+ },
+ "Q032": {
+  "success": false,
+  "query": null,
+  "latency_ms": 18806.0,
+  "errors": [
+   "Event macro 'accelerating' expects 1 args, got 2"
+  ]
+ },
+ "Q033": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "V1",
+     "type": "Vehicle"
+    },
+    {
+     "name": "V2",
+     "type": "Vehicle"
+    },
+    {
+     "name": "P1",
+     "type": "Pedestrian"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "near_miss",
+    "args": [
+     "V1",
+     "P1"
+    ]
+   }
+  },
+  "latency_ms": 11630.0,
+  "errors": []
+ },
+ "Q034": {
+  "success": false,
+  "query": null,
+  "latency_ms": 11502.0,
+  "errors": [
+   "Event macro 'moving' expects 1 args, got 2"
+  ]
+ },
+ "Q035": {
+  "success": false,
+  "query": null,
+  "latency_ms": 20267.0,
+  "errors": [
+   "Event macro 'decelerating' expects 1 args, got 3"
+  ]
+ },
+ "Q036": {
+  "success": false,
+  "query": null,
+  "latency_ms": 18916.0,
+  "errors": [
+   "Event macro 'turn_right' expects 1 args, got 2"
+  ]
+ },
+ "Q037": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "P1",
+     "type": "Pedestrian"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "moving",
+    "args": [
+     "P1"
+    ]
+   }
+  },
+  "latency_ms": 4281.0,
+  "errors": []
+ },
+ "Q038": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "P1",
+     "type": "Pedestrian"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "stop",
+    "args": [
+     "P1"
+    ]
+   }
+  },
+  "latency_ms": 4159.0,
+  "errors": []
+ },
+ "Q039": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "C1",
+     "type": "Cyclist"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "moving",
+    "args": [
+     "C1"
+    ]
+   }
+  },
+  "latency_ms": 3908.0,
+  "errors": []
+ },
+ "Q04": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "V1",
+     "type": "Vehicle"
+    },
+    {
+     "name": "V2",
+     "type": "Vehicle"
+    },
+    {
+     "name": "P1",
+     "type": "Pedestrian"
+    }
+   ],
+   "body": {
+    "kind": "Until",
+    "interval": [
+     0.0,
+     30.0
+    ],
+    "left": {
+     "kind": "EventAtom",
+     "name": "moving",
+     "args": [
+      "V1"
+     ]
+    },
+    "right": {
+     "kind": "EventAtom",
+     "name": "stop",
+     "args": [
+      "V1"
+     ]
+    }
+   }
+  },
+  "latency_ms": 17807.0,
+  "errors": []
+ },
+ "Q040": {
+  "success": false,
+  "query": null,
+  "latency_ms": 3716.0,
+  "errors": [
+   "Event macro 'hard_brake' expects 1 args, got 2"
+  ]
+ },
+ "Q041": {
+  "success": false,
+  "query": null,
+  "latency_ms": 206790.0,
+  "errors": [
+   "No valid JSON after GCD"
+  ]
+ },
+ "Q042": {
+  "success": false,
+  "query": null,
+  "latency_ms": 7863.0,
+  "errors": [
+   "Event macro 'moving' expects 1 args, got 2"
+  ]
+ },
+ "Q043": {
+  "success": false,
+  "query": null,
+  "latency_ms": 7865.0,
+  "errors": [
+   "Event macro 'moving' expects 1 args, got 2"
+  ]
+ },
+ "Q044": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "V1",
+     "type": "Vehicle"
+    },
+    {
+     "name": "P1",
+     "type": "Pedestrian"
+    },
+    {
+     "name": "C1",
+     "type": "Cyclist"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "V1",
+     "right": "P1"
+    }
+   ],
+   "body": {
+    "kind": "Until",
+    "interval": [
+     0.0,
+     5.0
+    ],
+    "left": {
+     "kind": "EventAtom",
+     "name": "near_miss",
+     "args": [
+      "V1",
+      "P1"
+     ]
+    },
+    "right": {
+     "kind": "EventAtom",
+     "name": "stop",
+     "args": [
+      "V1"
+     ]
+    }
+   }
+  },
+  "latency_ms": 25507.0,
+  "errors": []
+ },
+ "Q045": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "V1",
+     "type": "Vehicle"
+    },
+    {
+     "name": "P1",
+     "type": "Pedestrian"
+    },
+    {
+     "name": "C1",
+     "type": "Cyclist"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "V1",
+     "right": "P1"
+    }
+   ],
+   "body": {
+    "kind": "Until",
+    "interval": [
+     0.1,
+     10.0
+    ],
+    "left": {
+     "kind": "EventAtom",
+     "name": "near_miss",
+     "args": [
+      "V1",
+      "P1"
+     ]
+    },
+    "right": {
+     "kind": "EventAtom",
+     "name": "stop",
+     "args": [
+      "V1"
+     ]
+    }
+   }
+  },
+  "latency_ms": 25678.0,
+  "errors": []
+ },
+ "Q046": {
+  "success": false,
+  "query": null,
+  "latency_ms": 132107.0,
+  "errors": [
+   "No valid JSON after GCD"
+  ]
+ },
+ "Q047": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "V1",
+     "type": "Vehicle"
+    },
+    {
+     "name": "V2",
+     "type": "Vehicle"
+    },
+    {
+     "name": "P1",
+     "type": "Pedestrian"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "V1",
+     "right": "V2"
+    }
+   ],
+   "body": {
+    "kind": "Until",
+    "interval": [
+     0.0,
+     30.0
+    ],
+    "left": {
+     "kind": "EventAtom",
+     "name": "moving",
+     "args": [
+      "V1"
+     ]
+    },
+    "right": {
+     "kind": "EventAtom",
+     "name": "stop",
+     "args": [
+      "V1"
+     ]
+    }
+   }
+  },
+  "latency_ms": 26517.0,
+  "errors": []
+ },
+ "Q048": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "V1",
+     "type": "Vehicle"
+    },
+    {
+     "name": "P1",
+     "type": "Pedestrian"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "V1",
+     "right": "P1"
+    }
+   ],
+   "body": {
+    "kind": "Until",
+    "interval": [
+     0.0,
+     30.0
+    ],
+    "left": {
+     "kind": "EventAtom",
+     "name": "moving",
+     "args": [
+      "V1"
+     ]
+    },
+    "right": {
+     "kind": "EventAtom",
+     "name": "moving",
+     "args": [
+      "P1"
+     ]
+    }
+   }
+  },
+  "latency_ms": 13430.0,
+  "errors": []
+ },
+ "Q049": {
+  "success": false,
+  "query": null,
+  "latency_ms": 129381.0,
+  "errors": [
+   "No valid JSON after GCD"
+  ]
+ },
+ "Q05": {
+  "success": false,
+  "query": null,
+  "latency_ms": 23156.0,
+  "errors": [
+   "Event macro 'decelerating' expects 1 args, got 3"
+  ]
+ },
+ "Q050": {
+  "success": false,
+  "query": null,
+  "latency_ms": 77428.0,
+  "errors": [
+   "Constraint references undeclared variable: 'V1'",
+   "Event macro 'near_miss' expects 2 args, got 1"
+  ]
+ },
+ "Q051": {
+  "success": false,
+  "query": null,
+  "latency_ms": 9417.0,
+  "errors": [
+   "Event macro 'accelerating' expects 1 args, got 2"
+  ]
+ },
+ "Q052": {
+  "success": false,
+  "query": null,
+  "latency_ms": 18559.0,
+  "errors": [
+   "Unknown event macro: 'emergency_stop'"
+  ]
+ },
+ "Q053": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "C1",
+     "type": "Cyclist"
+    },
+    {
+     "name": "C2",
+     "type": "Cyclist"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "turn_left",
+    "args": [
+     "C1"
+    ]
+   }
+  },
+  "latency_ms": 39471.0,
+  "errors": []
+ },
+ "Q054": {
+  "success": false,
+  "query": null,
+  "latency_ms": 41257.0,
+  "errors": [
+   "Event macro 'turn_right' expects 1 args, got 2"
+  ]
+ },
+ "Q055": {
+  "success": false,
+  "query": null,
+  "latency_ms": 218281.0,
+  "errors": [
+   "No valid JSON after GCD"
+  ]
+ },
+ "Q056": {
+  "success": false,
+  "query": null,
+  "latency_ms": 5568.0,
+  "errors": [
+   "Event macro 'accelerating' expects 1 args, got 2"
+  ]
+ },
+ "Q057": {
+  "success": false,
+  "query": null,
+  "latency_ms": 4223.0,
+  "errors": [
+   "Event macro 'moving' expects 1 args, got 2"
+  ]
+ },
+ "Q058": {
+  "success": false,
+  "query": null,
+  "latency_ms": 17002.0,
+  "errors": [
+   "Event macro 'accelerating' expects 1 args, got 2"
+  ]
+ },
+ "Q059": {
+  "success": false,
+  "query": null,
+  "latency_ms": 127250.0,
+  "errors": [
+   "No valid JSON after GCD"
+  ]
+ },
+ "Q06": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "V1",
+     "type": "Vehicle"
+    },
+    {
+     "name": "P1",
+     "type": "Pedestrian"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "near_miss",
+    "args": [
+     "V1",
+     "P1"
+    ]
+   }
+  },
+  "latency_ms": 14352.0,
+  "errors": []
+ },
+ "Q060": {
+  "success": false,
+  "query": null,
+  "latency_ms": 8814.0,
+  "errors": [
+   "Event macro 'decelerating' expects 1 args, got 2"
+  ]
+ },
+ "Q061": {
+  "success": false,
+  "query": null,
+  "latency_ms": 13001.0,
+  "errors": [
+   "Event macro 'turn_left' expects 1 args, got 2"
+  ]
+ },
+ "Q062": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "V1",
+     "type": "Vehicle"
+    },
+    {
+     "name": "P1",
+     "type": "Pedestrian"
+    },
+    {
+     "name": "P2",
+     "type": "Pedestrian"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "near_miss",
+    "args": [
+     "V1",
+     "P1"
+    ]
+   }
+  },
+  "latency_ms": 4106.0,
+  "errors": []
+ },
+ "Q063": {
+  "success": false,
+  "query": null,
+  "latency_ms": 52982.0,
+  "errors": [
+   "Event macro 'accelerating' expects 1 args, got 2"
+  ]
+ },
+ "Q064": {
+  "success": false,
+  "query": null,
+  "latency_ms": 44014.0,
+  "errors": [
+   "Event macro 'moving' expects 1 args, got 2"
+  ]
+ },
+ "Q065": {
+  "success": false,
+  "query": null,
+  "latency_ms": 15188.0,
+  "errors": [
+   "Event macro 'accelerating' expects 1 args, got 2"
+  ]
+ },
+ "Q066": {
+  "success": false,
+  "query": null,
+  "latency_ms": 4041.0,
+  "errors": [
+   "Event macro 'approach_stopbar' expects 1 args, got 3"
+  ]
+ },
+ "Q067": {
+  "success": false,
+  "query": null,
+  "latency_ms": 126203.0,
+  "errors": [
+   "No valid JSON after GCD"
+  ]
+ },
+ "Q068": {
+  "success": false,
+  "query": null,
+  "latency_ms": 5711.0,
+  "errors": [
+   "Event macro 'near_miss' expects 2 args, got 1"
+  ]
+ },
+ "Q069": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "C1",
+     "type": "Cyclist"
+    },
+    {
+     "name": "C2",
+     "type": "Cyclist"
+    }
+   ],
+   "body": {
+    "kind": "Until",
+    "interval": [
+     0.0,
+     30.0
+    ],
+    "left": {
+     "kind": "EventAtom",
+     "name": "stop",
+     "args": [
+      "C1"
+     ]
+    },
+    "right": {
+     "kind": "EventAtom",
+     "name": "stop",
+     "args": [
+      "C2"
+     ]
+    }
+   }
+  },
+  "latency_ms": 24721.0,
+  "errors": []
+ },
+ "Q07": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "P1",
+     "type": "Pedestrian"
+    },
+    {
+     "name": "V1",
+     "type": "Vehicle"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "near_miss",
+    "args": [
+     "P1",
+     "V1"
+    ]
+   }
+  },
+  "latency_ms": 5459.0,
+  "errors": []
+ },
+ "Q070": {
+  "success": false,
+  "query": null,
+  "latency_ms": 40063.0,
+  "errors": [
+   "Event macro 'decelerating' expects 1 args, got 3"
+  ]
+ },
+ "Q071": {
+  "success": false,
+  "query": null,
+  "latency_ms": 100512.0,
+  "errors": [
+   "Constraint references undeclared variable: 'V1'",
+   "Event macro 'near_miss' expects 2 args, got 1"
+  ]
+ },
+ "Q072": {
+  "success": false,
+  "query": null,
+  "latency_ms": 5107.0,
+  "errors": [
+   "Event macro 'turn_right' expects 1 args, got 2"
+  ]
+ },
+ "Q073": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "V1",
+     "type": "Vehicle"
+    },
+    {
+     "name": "C1",
+     "type": "Cyclist"
+    },
+    {
+     "name": "V2",
+     "type": "Vehicle"
+    }
+   ],
+   "body": {
+    "kind": "Until",
+    "interval": [
+     0.0,
+     30.0
+    ],
+    "left": {
+     "kind": "EventAtom",
+     "name": "moving",
+     "args": [
+      "V1"
+     ]
+    },
+    "right": {
+     "kind": "EventAtom",
+     "name": "stop",
+     "args": [
+      "V2"
+     ]
+    }
+   }
+  },
+  "latency_ms": 11977.0,
+  "errors": []
+ },
+ "Q074": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "V1",
+     "type": "Vehicle"
+    },
+    {
+     "name": "P1",
+     "type": "Pedestrian"
+    },
+    {
+     "name": "P2",
+     "type": "Pedestrian"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "V1",
+     "right": "P1"
+    },
+    {
+     "kind": "distinct",
+     "left": "P1",
+     "right": "P2"
+    },
+    {
+     "kind": "distinct",
+     "left": "P2",
+     "right": "V1"
+    }
+   ],
+   "body": {
+    "kind": "Until",
+    "interval": [
+     0.0,
+     30.0
+    ],
+    "left": {
+     "kind": "EventAtom",
+     "name": "stop",
+     "args": [
+      "V1"
+     ]
+    },
+    "right": {
+     "kind": "EventAtom",
+     "name": "stop",
+     "args": [
+      "P1"
+     ]
+    }
+   }
+  },
+  "latency_ms": 7016.0,
+  "errors": []
+ },
+ "Q075": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "P1",
+     "type": "Pedestrian"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "stop",
+    "args": [
+     "P1"
+    ]
+   }
+  },
+  "latency_ms": 3340.0,
+  "errors": []
+ },
+ "Q076": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "V1",
+     "type": "Vehicle"
+    },
+    {
+     "name": "C1",
+     "type": "Cyclist"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "near_miss",
+    "args": [
+     "V1",
+     "C1"
+    ]
+   }
+  },
+  "latency_ms": 18189.0,
+  "errors": []
+ },
+ "Q077": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "P1",
+     "type": "Pedestrian"
+    },
+    {
+     "name": "C1",
+     "type": "Cyclist"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "near_miss",
+    "args": [
+     "P1",
+     "C1"
+    ]
+   }
+  },
+  "latency_ms": 13787.0,
+  "errors": []
+ },
+ "Q078": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "V1",
+     "type": "Vehicle"
+    },
+    {
+     "name": "V2",
+     "type": "Vehicle"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "near_miss",
+    "args": [
+     "V1",
+     "V2"
+    ]
+   }
+  },
+  "latency_ms": 18626.0,
+  "errors": []
+ },
+ "Q079": {
+  "success": false,
+  "query": null,
+  "latency_ms": 14662.0,
+  "errors": [
+   "Deserialization: Unknown formula kind: 'Approach_stopbar'"
+  ]
+ },
+ "Q08": {
+  "success": false,
+  "query": null,
+  "latency_ms": 15047.0,
+  "errors": [
+   "Deserialization: Unknown formula kind: 'Approach_stopbar'"
+  ]
+ },
+ "Q080": {
+  "success": false,
+  "query": null,
+  "latency_ms": 16277.0,
+  "errors": [
+   "Deserialization: Unknown formula kind: 'Approach_stopbar'"
+  ]
+ },
+ "Q081": {
+  "success": false,
+  "query": null,
+  "latency_ms": 29392.0,
+  "errors": [
+   "Deserialization: Unknown formula kind: 'Ahead_of'"
+  ]
+ },
+ "Q082": {
+  "success": false,
+  "query": null,
+  "latency_ms": 4603.0,
+  "errors": [
+   "Event macro 'approach_stopbar' expects 1 args, got 2"
+  ]
+ },
+ "Q083": {
+  "success": false,
+  "query": null,
+  "latency_ms": 32111.0,
+  "errors": [
+   "Normalize error: unhashable type: 'dict'"
+  ]
+ },
+ "Q084": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "V1",
+     "type": "Vehicle"
+    },
+    {
+     "name": "P1",
+     "type": "Pedestrian"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "near_miss",
+    "args": [
+     "V1",
+     "P1"
+    ]
+   }
+  },
+  "latency_ms": 8035.0,
+  "errors": []
+ },
+ "Q085": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "V1",
+     "type": "Vehicle"
+    },
+    {
+     "name": "V2",
+     "type": "Vehicle"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "near_miss",
+    "args": [
+     "V1",
+     "V2"
+    ]
+   }
+  },
+  "latency_ms": 50291.0,
+  "errors": []
+ },
+ "Q086": {
+  "success": false,
+  "query": null,
+  "latency_ms": 96727.0,
+  "errors": [
+   "Deserialization: Unknown formula kind: 'Approach_stopbar'"
+  ]
+ },
+ "Q087": {
+  "success": false,
+  "query": null,
+  "latency_ms": 17665.0,
+  "errors": [
+   "Deserialization: Unknown formula kind: 'Approach_stopbar'"
+  ]
+ },
+ "Q088": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "P1",
+     "type": "Pedestrian"
+    },
+    {
+     "name": "P2",
+     "type": "Pedestrian"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "near_miss",
+    "args": [
+     "P1",
+     "P2"
+    ]
+   }
+  },
+  "latency_ms": 127202.0,
+  "errors": []
+ },
+ "Q089": {
+  "success": false,
+  "query": null,
+  "latency_ms": 59656.0,
+  "errors": [
+   "Deserialization: Unknown formula kind: 'Behind'"
+  ]
+ },
+ "Q09": {
+  "success": false,
+  "query": null,
+  "latency_ms": 9690.0,
+  "errors": [
+   "Event macro 'approach_stopbar' expects 1 args, got 2"
+  ]
+ },
+ "Q090": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "V1",
+     "type": "Vehicle"
+    },
+    {
+     "name": "C1",
+     "type": "Cyclist"
+    },
+    {
+     "name": "V2",
+     "type": "Vehicle"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "follow_geom",
+    "args": [
+     "V1",
+     "V2"
+    ]
+   }
+  },
+  "latency_ms": 16793.0,
+  "errors": []
+ },
+ "Q091": {
+  "success": false,
+  "query": null,
+  "latency_ms": 16645.0,
+  "errors": [
+   "Unknown event macro: 'a'"
+  ]
+ },
+ "Q092": {
+  "success": false,
+  "query": null,
+  "latency_ms": 22591.0,
+  "errors": [
+   "Event macro 'turn_right' expects 1 args, got 0"
+  ]
+ },
+ "Q093": {
+  "success": false,
+  "query": null,
+  "latency_ms": 17035.0,
+  "errors": [
+   "Unknown event macro: 'behind'"
+  ]
+ },
+ "Q094": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "V1",
+     "type": "Vehicle"
+    },
+    {
+     "name": "C1",
+     "type": "Cyclist"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "near_miss",
+    "args": [
+     "V1",
+     "C1"
+    ]
+   }
+  },
+  "latency_ms": 15231.0,
+  "errors": []
+ },
+ "Q095": {
+  "success": false,
+  "query": null,
+  "latency_ms": 24623.0,
+  "errors": [
+   "Normalize error: unhashable type: 'dict'"
+  ]
+ },
+ "Q096": {
+  "success": false,
+  "query": null,
+  "latency_ms": 32003.0,
+  "errors": [
+   "Deserialization: Unknown formula kind: 'Ahead_of'"
+  ]
+ },
+ "Q097": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "C1",
+     "type": "Cyclist"
+    },
+    {
+     "name": "C2",
+     "type": "Cyclist"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "near_miss",
+    "args": [
+     "C1",
+     "C2"
+    ]
+   }
+  },
+  "latency_ms": 16981.0,
+  "errors": []
+ },
+ "Q098": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "V1",
+     "type": "Vehicle"
+    },
+    {
+     "name": "P1",
+     "type": "Pedestrian"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "near_miss",
+    "args": [
+     "V1",
+     "P1"
+    ]
+   }
+  },
+  "latency_ms": 7812.0,
+  "errors": []
+ },
+ "Q099": {
+  "success": false,
+  "query": null,
+  "latency_ms": 125742.0,
+  "errors": [
+   "No valid JSON after GCD"
+  ]
+ },
+ "Q10": {
+  "success": false,
+  "query": null,
+  "latency_ms": 22654.0,
+  "errors": [
+   "Deserialization: Unknown formula kind: 'Behind'"
+  ]
+ },
+ "Q100": {
+  "success": false,
+  "query": null,
+  "latency_ms": 19461.0,
+  "errors": [
+   "Unknown event macro: 'behind'"
+  ]
+ },
+ "Q101": {
+  "success": false,
+  "query": null,
+  "latency_ms": 19123.0,
+  "errors": [
+   "Unknown event macro: 'ahead_of'"
+  ]
+ },
+ "Q102": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "V1",
+     "type": "Vehicle"
+    },
+    {
+     "name": "P1",
+     "type": "Pedestrian"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "near_miss",
+    "args": [
+     "V1",
+     "P1"
+    ]
+   }
+  },
+  "latency_ms": 14867.0,
+  "errors": []
+ },
+ "Q103": {
+  "success": false,
+  "query": null,
+  "latency_ms": 16008.0,
+  "errors": [
+   "Deserialization: Unknown formula kind: 'Approach_stopbar'"
+  ]
+ },
+ "Q104": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "P1",
+     "type": "Pedestrian"
+    },
+    {
+     "name": "V1",
+     "type": "Vehicle"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "near_miss",
+    "args": [
+     "P1",
+     "V1"
+    ]
+   }
+  },
+  "latency_ms": 4172.0,
+  "errors": []
+ },
+ "Q105": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "C1",
+     "type": "Cyclist"
+    },
+    {
+     "name": "P1",
+     "type": "Pedestrian"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "near_miss",
+    "args": [
+     "C1",
+     "P1"
+    ]
+   }
+  },
+  "latency_ms": 128847.0,
+  "errors": []
+ },
+ "Q106": {
+  "success": false,
+  "query": null,
+  "latency_ms": 126966.0,
+  "errors": [
+   "Deserialization: Unknown formula kind: 'Approach_stopbar'"
+  ]
+ },
+ "Q107": {
+  "success": false,
+  "query": null,
+  "latency_ms": 122520.0,
+  "errors": [
+   "Unknown event macro: 'behind'"
+  ]
+ },
+ "Q108": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "V1",
+     "type": "Vehicle"
+    },
+    {
+     "name": "V2",
+     "type": "Vehicle"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "near_miss",
+    "args": [
+     "V1",
+     "V2"
+    ]
+   }
+  },
+  "latency_ms": 53105.0,
+  "errors": []
+ },
+ "Q109": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "V1",
+     "type": "Vehicle"
+    },
+    {
+     "name": "P1",
+     "type": "Pedestrian"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "follow_geom",
+    "args": [
+     "V1",
+     "P1"
+    ]
+   }
+  },
+  "latency_ms": 62805.0,
+  "errors": []
+ },
+ "Q11": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "V1",
+     "type": "Vehicle"
+    },
+    {
+     "name": "P1",
+     "type": "Pedestrian"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "near_miss",
+    "args": [
+     "V1",
+     "P1"
+    ]
+   }
+  },
+  "latency_ms": 39265.0,
+  "errors": []
+ },
+ "Q110": {
+  "success": false,
+  "query": null,
+  "latency_ms": 90617.0,
+  "errors": [
+   "Event macro 'turn_right' expects 1 args, got 0"
+  ]
+ },
+ "Q111": {
+  "success": false,
+  "query": null,
+  "latency_ms": 136625.0,
+  "errors": [
+   "No valid JSON after GCD"
+  ]
+ },
+ "Q112": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "V1",
+     "type": "Vehicle"
+    },
+    {
+     "name": "V2",
+     "type": "Vehicle"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "near_miss",
+    "args": [
+     "V1",
+     "V2"
+    ]
+   }
+  },
+  "latency_ms": 48818.0,
+  "errors": []
+ },
+ "Q113": {
+  "success": false,
+  "query": null,
+  "latency_ms": 11904.0,
+  "errors": [
+   "Event macro 'approach_stopbar' expects 1 args, got 2"
+  ]
+ },
+ "Q114": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "P1",
+     "type": "Pedestrian"
+    },
+    {
+     "name": "C1",
+     "type": "Cyclist"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "follow_geom",
+    "args": [
+     "P1",
+     "C1"
+    ]
+   }
+  },
+  "latency_ms": 15471.0,
+  "errors": []
+ },
+ "Q115": {
+  "success": false,
+  "query": null,
+  "latency_ms": 103034.0,
+  "errors": [
+   "Deserialization: Unknown formula kind: 'Behind'"
+  ]
+ },
+ "Q116": {
+  "success": false,
+  "query": null,
+  "latency_ms": 87784.0,
+  "errors": [
+   "Event macro 'near_miss' expects 2 args, got 1"
+  ]
+ },
+ "Q117": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "C1",
+     "type": "Cyclist"
+    },
+    {
+     "name": "V1",
+     "type": "Vehicle"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "near_miss",
+    "args": [
+     "C1",
+     "V1"
+    ]
+   }
+  },
+  "latency_ms": 48497.0,
+  "errors": []
+ },
+ "Q118": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "V1",
+     "type": "Vehicle"
+    },
+    {
+     "name": "P1",
+     "type": "Pedestrian"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "near_miss",
+    "args": [
+     "V1",
+     "P1"
+    ]
+   }
+  },
+  "latency_ms": 12405.0,
+  "errors": []
+ },
+ "Q119": {
+  "success": false,
+  "query": null,
+  "latency_ms": 22960.0,
+  "errors": [
+   "Unknown event macro: 'ahead_of'"
+  ]
+ },
+ "Q12": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "V1",
+     "type": "Vehicle"
+    },
+    {
+     "name": "C1",
+     "type": "Cyclist"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "near_miss",
+    "args": [
+     "V1",
+     "C1"
+    ]
+   }
+  },
+  "latency_ms": 43140.0,
+  "errors": []
+ },
+ "Q120": {
+  "success": false,
+  "query": null,
+  "latency_ms": 108144.0,
+  "errors": [
+   "Deserialization: Unknown formula kind: 'Follow_geom'"
+  ]
+ },
+ "Q121": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "V1",
+     "type": "Vehicle"
+    },
+    {
+     "name": "V2",
+     "type": "Vehicle"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "near_miss",
+    "args": [
+     "V1",
+     "V2"
+    ]
+   }
+  },
+  "latency_ms": 45448.0,
+  "errors": []
+ },
+ "Q122": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "C1",
+     "type": "Cyclist"
+    },
+    {
+     "name": "P1",
+     "type": "Pedestrian"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "near_miss",
+    "args": [
+     "C1",
+     "P1"
+    ]
+   }
+  },
+  "latency_ms": 3905.0,
+  "errors": []
+ },
+ "Q123": {
+  "success": false,
+  "query": null,
+  "latency_ms": 52900.0,
+  "errors": [
+   "Unknown event macro: 'collision'"
+  ]
+ },
+ "Q124": {
+  "success": false,
+  "query": null,
+  "latency_ms": 6163.0,
+  "errors": [
+   "Event macro 'hard_brake' expects 1 args, got 3"
+  ]
+ },
+ "Q125": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "V1",
+     "type": "Vehicle"
+    },
+    {
+     "name": "V2",
+     "type": "Vehicle"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "V1",
+     "right": "V2"
+    },
+    {
+     "kind": "distinct",
+     "left": "V2",
+     "right": "V1"
+    }
+   ],
+   "body": {
+    "kind": "Until",
+    "interval": [
+     0.0,
+     30.0
+    ],
+    "left": {
+     "kind": "EventAtom",
+     "name": "near_miss",
+     "args": [
+      "V1",
+      "V2"
+     ]
+    },
+    "right": {
+     "kind": "EventAtom",
+     "name": "near_miss",
+     "args": [
+      "V2",
+      "V1"
+     ]
+    }
+   }
+  },
+  "latency_ms": 6167.0,
+  "errors": []
+ },
+ "Q126": {
+  "success": false,
+  "query": null,
+  "latency_ms": 109099.0,
+  "errors": [
+   "Normalize error: 'name'"
+  ]
+ },
+ "Q127": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "P1",
+     "type": "Pedestrian"
+    },
+    {
+     "name": "V1",
+     "type": "Vehicle"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "near_miss",
+    "args": [
+     "P1",
+     "V1"
+    ]
+   }
+  },
+  "latency_ms": 12647.0,
+  "errors": []
+ },
+ "Q128": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "V1",
+     "type": "Vehicle"
+    },
+    {
+     "name": "P1",
+     "type": "Pedestrian"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "near_miss",
+    "args": [
+     "V1",
+     "P1"
+    ]
+   }
+  },
+  "latency_ms": 5566.0,
+  "errors": []
+ },
+ "Q129": {
+  "success": false,
+  "query": null,
+  "latency_ms": 205964.0,
+  "errors": [
+   "No valid JSON after GCD"
+  ]
+ },
+ "Q13": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "V1",
+     "type": "Vehicle"
+    },
+    {
+     "name": "V2",
+     "type": "Vehicle"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "near_miss",
+    "args": [
+     "V1",
+     "V2"
+    ]
+   }
+  },
+  "latency_ms": 48437.0,
+  "errors": []
+ },
+ "Q130": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "P1",
+     "type": "Pedestrian"
+    },
+    {
+     "name": "C1",
+     "type": "Cyclist"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "near_miss",
+    "args": [
+     "P1",
+     "C1"
+    ]
+   }
+  },
+  "latency_ms": 6987.0,
+  "errors": []
+ },
+ "Q131": {
+  "success": false,
+  "query": null,
+  "latency_ms": 68859.0,
+  "errors": [
+   "Deserialization: Unknown formula kind: 'Approach_stopbar'"
+  ]
+ },
+ "Q132": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "V1",
+     "type": "Vehicle"
+    },
+    {
+     "name": "P1",
+     "type": "Pedestrian"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "near_miss",
+    "args": [
+     "V1",
+     "P1"
+    ]
+   }
+  },
+  "latency_ms": 11439.0,
+  "errors": []
+ },
+ "Q133": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "V1",
+     "type": "Vehicle"
+    },
+    {
+     "name": "V2",
+     "type": "Vehicle"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "near_miss",
+    "args": [
+     "V1",
+     "V2"
+    ]
+   }
+  },
+  "latency_ms": 27454.0,
+  "errors": []
+ },
+ "Q134": {
+  "success": false,
+  "query": null,
+  "latency_ms": 131516.0,
+  "errors": [
+   "Deserialization: Unknown formula kind: 'Approach_stopbar'"
+  ]
+ },
+ "Q135": {
+  "success": false,
+  "query": null,
+  "latency_ms": 6104.0,
+  "errors": [
+   "Event macro 'near_miss' expects 2 args, got 3"
+  ]
+ },
+ "Q136": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "V1",
+     "type": "Vehicle"
+    },
+    {
+     "name": "P1",
+     "type": "Pedestrian"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "near_miss",
+    "args": [
+     "V1",
+     "P1"
+    ]
+   }
+  },
+  "latency_ms": 3401.0,
+  "errors": []
+ },
+ "Q137": {
+  "success": false,
+  "query": null,
+  "latency_ms": 6458.0,
+  "errors": [
+   "Event macro 'accelerating' expects 1 args, got 3"
+  ]
+ },
+ "Q138": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "P1",
+     "type": "Pedestrian"
+    },
+    {
+     "name": "V1",
+     "type": "Vehicle"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "near_miss",
+    "args": [
+     "P1",
+     "V1"
+    ]
+   }
+  },
+  "latency_ms": 4136.0,
+  "errors": []
+ },
+ "Q139": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "V1",
+     "type": "Vehicle"
+    },
+    {
+     "name": "V2",
+     "type": "Vehicle"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "near_miss",
+    "args": [
+     "V1",
+     "V2"
+    ]
+   }
+  },
+  "latency_ms": 4119.0,
+  "errors": []
+ },
+ "Q14": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "P1",
+     "type": "Pedestrian"
+    },
+    {
+     "name": "V1",
+     "type": "Vehicle"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "near_miss",
+    "args": [
+     "P1",
+     "V1"
+    ]
+   }
+  },
+  "latency_ms": 3581.0,
+  "errors": []
+ },
+ "Q140": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "V1",
+     "type": "Vehicle"
+    },
+    {
+     "name": "P1",
+     "type": "Pedestrian"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "near_miss",
+    "args": [
+     "V1",
+     "P1"
+    ]
+   }
+  },
+  "latency_ms": 26751.0,
+  "errors": []
+ },
+ "Q141": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "V1",
+     "type": "Vehicle"
+    },
+    {
+     "name": "P1",
+     "type": "Pedestrian"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "V1",
+     "right": "P1"
+    }
+   ],
+   "body": {
+    "kind": "Until",
+    "interval": [
+     0.0,
+     5.0
+    ],
+    "left": {
+     "kind": "EventAtom",
+     "name": "near_miss",
+     "args": [
+      "V1",
+      "P1"
+     ]
+    },
+    "right": {
+     "kind": "EventAtom",
+     "name": "moving",
+     "args": [
+      "V1"
+     ]
+    }
+   }
+  },
+  "latency_ms": 31285.0,
+  "errors": []
+ },
+ "Q142": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "V1",
+     "type": "Vehicle"
+    },
+    {
+     "name": "V2",
+     "type": "Vehicle"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "near_miss",
+    "args": [
+     "V1",
+     "V2"
+    ]
+   }
+  },
+  "latency_ms": 4201.0,
+  "errors": []
+ },
+ "Q143": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "V1",
+     "type": "Vehicle"
+    },
+    {
+     "name": "P1",
+     "type": "Pedestrian"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "near_miss",
+    "args": [
+     "V1",
+     "P1"
+    ]
+   }
+  },
+  "latency_ms": 6312.0,
+  "errors": []
+ },
+ "Q144": {
+  "success": false,
+  "query": null,
+  "latency_ms": 28883.0,
+  "errors": [
+   "Deserialization: Unknown formula kind: 'Approach_stopbar'"
+  ]
+ },
+ "Q145": {
+  "success": false,
+  "query": null,
+  "latency_ms": 5259.0,
+  "errors": [
+   "Event macro 'cross_from_sidewalk' expects 1 args, got 2"
+  ]
+ },
+ "Q146": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "V1",
+     "type": "Vehicle"
+    },
+    {
+     "name": "C1",
+     "type": "Cyclist"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "V1",
+     "right": "C1"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "near_miss",
+    "args": [
+     "V1",
+     "C1"
+    ]
+   }
+  },
+  "latency_ms": 10396.0,
+  "errors": []
+ },
+ "Q147": {
+  "success": false,
+  "query": null,
+  "latency_ms": 44110.0,
+  "errors": [
+   "Event macro 'near_miss' expects 2 args, got 3"
+  ]
+ },
+ "Q148": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "V1",
+     "type": "Vehicle"
+    },
+    {
+     "name": "P1",
+     "type": "Pedestrian"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "V1",
+     "right": "P1"
+    }
+   ],
+   "body": {
+    "kind": "Until",
+    "interval": [
+     0.0,
+     30.0
+    ],
+    "left": {
+     "kind": "EventAtom",
+     "name": "near_miss",
+     "args": [
+      "V1",
+      "P1"
+     ]
+    },
+    "right": {
+     "kind": "EventAtom",
+     "name": "stop",
+     "args": [
+      "V1"
+     ]
+    }
+   }
+  },
+  "latency_ms": 94725.0,
+  "errors": []
+ },
+ "Q149": {
+  "success": false,
+  "query": null,
+  "latency_ms": 91097.0,
+  "errors": [
+   "Deserialization: Unknown formula kind: 'Approach_stopbar'"
+  ]
+ },
+ "Q15": {
+  "success": false,
+  "query": null,
+  "latency_ms": 40774.0,
+  "errors": [
+   "Event macro 'hard_brake' expects 1 args, got 2"
+  ]
+ },
+ "Q150": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "C1",
+     "type": "Cyclist"
+    },
+    {
+     "name": "C2",
+     "type": "Cyclist"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "near_miss",
+    "args": [
+     "C1",
+     "C2"
+    ]
+   }
+  },
+  "latency_ms": 4945.0,
+  "errors": []
+ },
+ "Q151": {
+  "success": false,
+  "query": null,
+  "latency_ms": 4448.0,
+  "errors": [
+   "Event macro 'accelerating' expects 1 args, got 2"
+  ]
+ },
+ "Q152": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "P1",
+     "type": "Pedestrian"
+    },
+    {
+     "name": "V1",
+     "type": "Vehicle"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "near_miss",
+    "args": [
+     "P1",
+     "V1"
+    ]
+   }
+  },
+  "latency_ms": 8750.0,
+  "errors": []
+ },
+ "Q153": {
+  "success": false,
+  "query": null,
+  "latency_ms": 47014.0,
+  "errors": [
+   "Event macro 'enter_crosswalk' expects 1 args, got 2"
+  ]
+ },
+ "Q154": {
+  "success": false,
+  "query": null,
+  "latency_ms": 90364.0,
+  "errors": [
+   "Unknown event macro: 'collision'"
+  ]
+ },
+ "Q155": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "V1",
+     "type": "Vehicle"
+    },
+    {
+     "name": "V2",
+     "type": "Vehicle"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "near_miss",
+    "args": [
+     "V1",
+     "V2"
+    ]
+   }
+  },
+  "latency_ms": 52175.0,
+  "errors": []
+ },
+ "Q156": {
+  "success": false,
+  "query": null,
+  "latency_ms": 124848.0,
+  "errors": [
+   "Normalize error: 'name'"
+  ]
+ },
+ "Q157": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "V1",
+     "type": "Vehicle"
+    },
+    {
+     "name": "C1",
+     "type": "Cyclist"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "near_miss",
+    "args": [
+     "V1",
+     "C1"
+    ]
+   }
+  },
+  "latency_ms": 38541.0,
+  "errors": []
+ },
+ "Q158": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "P1",
+     "type": "Pedestrian"
+    },
+    {
+     "name": "V1",
+     "type": "Vehicle"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "near_miss",
+    "args": [
+     "P1",
+     "V1"
+    ]
+   }
+  },
+  "latency_ms": 4355.0,
+  "errors": []
+ },
+ "Q159": {
+  "success": false,
+  "query": null,
+  "latency_ms": 45118.0,
+  "errors": [
+   "Event macro 'decelerating' expects 1 args, got 2"
+  ]
+ },
+ "Q16": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "V1",
+     "type": "Vehicle"
+    },
+    {
+     "name": "V2",
+     "type": "Vehicle"
+    },
+    {
+     "name": "P1",
+     "type": "Pedestrian"
+    }
+   ],
+   "body": {
+    "kind": "Until",
+    "interval": [
+     0.0,
+     30.0
+    ],
+    "left": {
+     "kind": "EventAtom",
+     "name": "turn_left",
+     "args": [
+      "V1"
+     ]
+    },
+    "right": {
+     "kind": "EventAtom",
+     "name": "stop",
+     "args": [
+      "V1"
+     ]
+    }
+   }
+  },
+  "latency_ms": 89154.0,
+  "errors": []
+ },
+ "Q160": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "V1",
+     "type": "Vehicle"
+    },
+    {
+     "name": "P1",
+     "type": "Pedestrian"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "near_miss",
+    "args": [
+     "V1",
+     "P1"
+    ]
+   }
+  },
+  "latency_ms": 3547.0,
+  "errors": []
+ },
+ "Q161": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "V1",
+     "type": "Vehicle"
+    },
+    {
+     "name": "V2",
+     "type": "Vehicle"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "V1",
+     "right": "V2"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "near_miss",
+    "args": [
+     "V1",
+     "V2"
+    ]
+   }
+  },
+  "latency_ms": 10754.0,
+  "errors": []
+ },
+ "Q162": {
+  "success": false,
+  "query": null,
+  "latency_ms": 3918.0,
+  "errors": [
+   "Event macro 'approach_stopbar' expects 1 args, got 2"
+  ]
+ },
+ "Q163": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "P1",
+     "type": "Pedestrian"
+    },
+    {
+     "name": "C1",
+     "type": "Cyclist"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "near_miss",
+    "args": [
+     "P1",
+     "C1"
+    ]
+   }
+  },
+  "latency_ms": 3546.0,
+  "errors": []
+ },
+ "Q164": {
+  "success": false,
+  "query": null,
+  "latency_ms": 131061.0,
+  "errors": [
+   "No valid JSON after GCD"
+  ]
+ },
+ "Q165": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "V1",
+     "type": "Vehicle"
+    },
+    {
+     "name": "P1",
+     "type": "Pedestrian"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "near_miss",
+    "args": [
+     "V1",
+     "P1"
+    ]
+   }
+  },
+  "latency_ms": 40405.0,
+  "errors": []
+ },
+ "Q166": {
+  "success": false,
+  "query": null,
+  "latency_ms": 206302.0,
+  "errors": [
+   "No valid JSON after GCD"
+  ]
+ },
+ "Q167": {
+  "success": false,
+  "query": null,
+  "latency_ms": 161854.0,
+  "errors": [
+   "No valid JSON after GCD"
+  ]
+ },
+ "Q168": {
+  "success": false,
+  "query": null,
+  "latency_ms": 12786.0,
+  "errors": [
+   "Event macro 'turn_right' expects 1 args, got 2"
+  ]
+ },
+ "Q169": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "P1",
+     "type": "Pedestrian"
+    },
+    {
+     "name": "V1",
+     "type": "Vehicle"
+    },
+    {
+     "name": "P2",
+     "type": "Pedestrian"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "P1",
+     "right": "P2"
+    },
+    {
+     "kind": "distinct",
+     "left": "V1",
+     "right": "P1"
+    },
+    {
+     "kind": "distinct",
+     "left": "V1",
+     "right": "P2"
+    }
+   ],
+   "body": {
+    "kind": "Until",
+    "interval": [
+     0.0,
+     30.0
+    ],
+    "left": {
+     "kind": "EventAtom",
+     "name": "near_miss",
+     "args": [
+      "P1",
+      "P2"
+     ]
+    },
+    "right": {
+     "kind": "EventAtom",
+     "name": "moving",
+     "args": [
+      "P1"
+     ]
+    }
+   }
+  },
+  "latency_ms": 83681.0,
+  "errors": []
+ },
+ "Q17": {
+  "success": false,
+  "query": null,
+  "latency_ms": 173852.0,
+  "errors": [
+   "No valid JSON after GCD"
+  ]
+ },
+ "Q170": {
+  "success": false,
+  "query": null,
+  "latency_ms": 86728.0,
+  "errors": [
+   "Event macro 'approach_stopbar' expects 1 args, got 2"
+  ]
+ },
+ "Q171": {
+  "success": false,
+  "query": null,
+  "latency_ms": 40732.0,
+  "errors": [
+   "Event macro 'hard_brake' expects 1 args, got 2"
+  ]
+ },
+ "Q172": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "P1",
+     "type": "Pedestrian"
+    },
+    {
+     "name": "V1",
+     "type": "Vehicle"
+    },
+    {
+     "name": "P2",
+     "type": "Pedestrian"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "P1",
+     "right": "P2"
+    },
+    {
+     "kind": "distinct",
+     "left": "V1",
+     "right": "P1"
+    },
+    {
+     "kind": "distinct",
+     "left": "V1",
+     "right": "P2"
+    }
+   ],
+   "body": {
+    "kind": "Until",
+    "interval": [
+     0.0,
+     30.0
+    ],
+    "left": {
+     "kind": "EventAtom",
+     "name": "moving",
+     "args": [
+      "P1"
+     ]
+    },
+    "right": {
+     "kind": "EventAtom",
+     "name": "stop",
+     "args": [
+      "P1"
+     ]
+    }
+   }
+  },
+  "latency_ms": 14377.0,
+  "errors": []
+ },
+ "Q173": {
+  "success": false,
+  "query": null,
+  "latency_ms": 3163.0,
+  "errors": [
+   "Event macro 'decelerating' expects 1 args, got 2"
+  ]
+ },
+ "Q174": {
+  "success": false,
+  "query": null,
+  "latency_ms": 4626.0,
+  "errors": [
+   "Event macro 'near_miss' expects 2 args, got 1"
+  ]
+ },
+ "Q175": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "V1",
+     "type": "Vehicle"
+    },
+    {
+     "name": "V2",
+     "type": "Vehicle"
+    },
+    {
+     "name": "P1",
+     "type": "Pedestrian"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "V1",
+     "right": "P1"
+    },
+    {
+     "kind": "distinct",
+     "left": "V2",
+     "right": "P1"
+    }
+   ],
+   "body": {
+    "kind": "Until",
+    "interval": [
+     0.0,
+     30.0
+    ],
+    "left": {
+     "kind": "EventAtom",
+     "name": "moving",
+     "args": [
+      "V1"
+     ]
+    },
+    "right": {
+     "kind": "EventAtom",
+     "name": "stop",
+     "args": [
+      "V1"
+     ]
+    }
+   }
+  },
+  "latency_ms": 44091.0,
+  "errors": []
+ },
+ "Q176": {
+  "success": false,
+  "query": null,
+  "latency_ms": 9225.0,
+  "errors": [
+   "Event macro 'decelerating' expects 1 args, got 2"
+  ]
+ },
+ "Q177": {
+  "success": false,
+  "query": null,
+  "latency_ms": 24409.0,
+  "errors": [
+   "Event macro 'accelerating' expects 1 args, got 2"
+  ]
+ },
+ "Q178": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "P1",
+     "type": "Pedestrian"
+    },
+    {
+     "name": "V1",
+     "type": "Vehicle"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "P1",
+     "right": "V1"
+    }
+   ],
+   "body": {
+    "kind": "Until",
+    "interval": [
+     0.0,
+     30.0
+    ],
+    "left": {
+     "kind": "EventAtom",
+     "name": "near_miss",
+     "args": [
+      "P1",
+      "V1"
+     ]
+    },
+    "right": {
+     "kind": "EventAtom",
+     "name": "stop",
+     "args": [
+      "V1"
+     ]
+    }
+   }
+  },
+  "latency_ms": 5938.0,
+  "errors": []
+ },
+ "Q179": {
+  "success": false,
+  "query": null,
+  "latency_ms": 134663.0,
+  "errors": [
+   "Deserialization: Unknown formula kind: 'Approach_stopbar'"
+  ]
+ },
+ "Q18": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "V1",
+     "type": "Vehicle"
+    },
+    {
+     "name": "P1",
+     "type": "Pedestrian"
+    }
+   ],
+   "body": {
+    "kind": "Until",
+    "interval": [
+     0.0,
+     30.0
+    ],
+    "left": {
+     "kind": "EventAtom",
+     "name": "approach_stopbar",
+     "args": [
+      "V1"
+     ]
+    },
+    "right": {
+     "kind": "EventAtom",
+     "name": "stop",
+     "args": [
+      "V1"
+     ]
+    }
+   }
+  },
+  "latency_ms": 60003.0,
+  "errors": []
+ },
+ "Q180": {
+  "success": false,
+  "query": null,
+  "latency_ms": 198683.0,
+  "errors": [
+   "No valid JSON after GCD"
+  ]
+ },
+ "Q181": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "P1",
+     "type": "Pedestrian"
+    },
+    {
+     "name": "V1",
+     "type": "Vehicle"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "P1",
+     "right": "V1"
+    }
+   ],
+   "body": {
+    "kind": "Until",
+    "interval": [
+     0.0,
+     30.0
+    ],
+    "left": {
+     "kind": "EventAtom",
+     "name": "moving",
+     "args": [
+      "P1"
+     ]
+    },
+    "right": {
+     "kind": "EventAtom",
+     "name": "stop",
+     "args": [
+      "V1"
+     ]
+    }
+   }
+  },
+  "latency_ms": 5465.0,
+  "errors": []
+ },
+ "Q182": {
+  "success": false,
+  "query": null,
+  "latency_ms": 18538.0,
+  "errors": [
+   "Event macro 'decelerating' expects 1 args, got 3"
+  ]
+ },
+ "Q183": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "V1",
+     "type": "Vehicle"
+    },
+    {
+     "name": "V2",
+     "type": "Vehicle"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "V1",
+     "right": "V2"
+    }
+   ],
+   "body": {
+    "kind": "Until",
+    "interval": [
+     0.0,
+     30.0
+    ],
+    "left": {
+     "kind": "EventAtom",
+     "name": "stop",
+     "args": [
+      "V1"
+     ]
+    },
+    "right": {
+     "kind": "EventAtom",
+     "name": "stop",
+     "args": [
+      "V2"
+     ]
+    }
+   }
+  },
+  "latency_ms": 7075.0,
+  "errors": []
+ },
+ "Q184": {
+  "success": false,
+  "query": null,
+  "latency_ms": 168152.0,
+  "errors": [
+   "No valid JSON after GCD"
+  ]
+ },
+ "Q185": {
+  "success": false,
+  "query": null,
+  "latency_ms": 22598.0,
+  "errors": [
+   "Event macro 'turn_right' expects 1 args, got 2"
+  ]
+ },
+ "Q186": {
+  "success": false,
+  "query": null,
+  "latency_ms": 119321.0,
+  "errors": [
+   "Deserialization: Unknown formula kind: 'Approach_stopbar'"
+  ]
+ },
+ "Q187": {
+  "success": false,
+  "query": null,
+  "latency_ms": 80337.0,
+  "errors": [
+   "Event macro 'stop_at_stopbar' expects 1 args, got 3"
+  ]
+ },
+ "Q188": {
+  "success": false,
+  "query": null,
+  "latency_ms": 50028.0,
+  "errors": [
+   "Event macro 'accelerating' expects 1 args, got 3"
+  ]
+ },
+ "Q189": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "P1",
+     "type": "Pedestrian"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "P1",
+     "right": "P1"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "near_miss",
+    "args": [
+     "P1",
+     "P1"
+    ]
+   }
+  },
+  "latency_ms": 139181.0,
+  "errors": []
+ },
+ "Q19": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "V1",
+     "type": "Vehicle"
+    },
+    {
+     "name": "P1",
+     "type": "Pedestrian"
+    },
+    {
+     "name": "P2",
+     "type": "Pedestrian"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "V1",
+     "right": "P1"
+    },
+    {
+     "kind": "distinct",
+     "left": "V1",
+     "right": "P2"
+    }
+   ],
+   "body": {
+    "kind": "Until",
+    "interval": [
+     0.0,
+     30.0
+    ],
+    "left": {
+     "kind": "EventAtom",
+     "name": "near_miss",
+     "args": [
+      "V1",
+      "P1"
+     ]
+    },
+    "right": {
+     "kind": "EventAtom",
+     "name": "near_miss",
+     "args": [
+      "V1",
+      "P2"
+     ]
+    }
+   }
+  },
+  "latency_ms": 40413.0,
+  "errors": []
+ },
+ "Q190": {
+  "success": false,
+  "query": null,
+  "latency_ms": 97125.0,
+  "errors": [
+   "Unknown event macro: 'walked'"
+  ]
+ },
+ "Q191": {
+  "success": false,
+  "query": null,
+  "latency_ms": 152680.0,
+  "errors": [
+   "No valid JSON after GCD"
+  ]
+ },
+ "Q192": {
+  "success": false,
+  "query": null,
+  "latency_ms": 130623.0,
+  "errors": [
+   "Unknown event macro: 'resume_riding'"
+  ]
+ },
+ "Q193": {
+  "success": false,
+  "query": null,
+  "latency_ms": 43997.0,
+  "errors": [
+   "Event macro 'approach_stopbar' expects 1 args, got 2",
+   "Event macro 'stop' expects 1 args, got 2"
+  ]
+ },
+ "Q194": {
+  "success": false,
+  "query": null,
+  "latency_ms": 93329.0,
+  "errors": [
+   "Normalize error: 'name'"
+  ]
+ },
+ "Q195": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "V1",
+     "type": "Vehicle"
+    },
+    {
+     "name": "P1",
+     "type": "Pedestrian"
+    },
+    {
+     "name": "P2",
+     "type": "Pedestrian"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "V1",
+     "right": "P1"
+    },
+    {
+     "kind": "distinct",
+     "left": "V1",
+     "right": "P2"
+    }
+   ],
+   "body": {
+    "kind": "Until",
+    "interval": [
+     0.0,
+     30.0
+    ],
+    "left": {
+     "kind": "EventAtom",
+     "name": "stop",
+     "args": [
+      "V1"
+     ]
+    },
+    "right": {
+     "kind": "EventAtom",
+     "name": "turn_left",
+     "args": [
+      "V1"
+     ]
+    }
+   }
+  },
+  "latency_ms": 7263.0,
+  "errors": []
+ },
+ "Q196": {
+  "success": false,
+  "query": null,
+  "latency_ms": 5278.0,
+  "errors": [
+   "Event macro 'approach_stopbar' expects 1 args, got 2"
+  ]
+ },
+ "Q197": {
+  "success": false,
+  "query": null,
+  "latency_ms": 140643.0,
+  "errors": [
+   "No valid JSON after GCD"
+  ]
+ },
+ "Q198": {
+  "success": false,
+  "query": null,
+  "latency_ms": 8101.0,
+  "errors": [
+   "Event macro 'near_miss' expects 2 args, got 1"
+  ]
+ },
+ "Q199": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "V1",
+     "type": "Vehicle"
+    },
+    {
+     "name": "V2",
+     "type": "Vehicle"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "V1",
+     "right": "V2"
+    }
+   ],
+   "body": {
+    "kind": "Until",
+    "interval": [
+     0.0,
+     30.0
+    ],
+    "left": {
+     "kind": "EventAtom",
+     "name": "approach_stopbar",
+     "args": [
+      "V1"
+     ]
+    },
+    "right": {
+     "kind": "EventAtom",
+     "name": "approach_stopbar",
+     "args": [
+      "V2"
+     ]
+    }
+   }
+  },
+  "latency_ms": 13145.0,
+  "errors": []
+ },
+ "Q20": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "P1",
+     "type": "Pedestrian"
+    },
+    {
+     "name": "V1",
+     "type": "Vehicle"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "near_miss",
+    "args": [
+     "P1",
+     "V1"
+    ]
+   }
+  },
+  "latency_ms": 3764.0,
+  "errors": []
+ },
+ "Q200": {
+  "success": false,
+  "query": null,
+  "latency_ms": 130619.0,
+  "errors": [
+   "Deserialization: Unknown formula kind: 'Approach_stopbar'"
+  ]
+ },
+ "Q201": {
+  "success": false,
+  "query": null,
+  "latency_ms": 15134.0,
+  "errors": [
+   "Event macro 'decelerating' expects 1 args, got 2"
+  ]
+ },
+ "Q202": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "P1",
+     "type": "Pedestrian"
+    },
+    {
+     "name": "V1",
+     "type": "Vehicle"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "P1",
+     "right": "V1"
+    }
+   ],
+   "body": {
+    "kind": "Until",
+    "interval": [
+     0.0,
+     30.0
+    ],
+    "left": {
+     "kind": "EventAtom",
+     "name": "near_miss",
+     "args": [
+      "P1",
+      "V1"
+     ]
+    },
+    "right": {
+     "kind": "EventAtom",
+     "name": "moving",
+     "args": [
+      "V1"
+     ]
+    }
+   }
+  },
+  "latency_ms": 8122.0,
+  "errors": []
+ },
+ "Q203": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "V1",
+     "type": "Vehicle"
+    },
+    {
+     "name": "V2",
+     "type": "Vehicle"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "V1",
+     "right": "V2"
+    }
+   ],
+   "body": {
+    "kind": "Until",
+    "interval": [
+     0.0,
+     30.0
+    ],
+    "left": {
+     "kind": "EventAtom",
+     "name": "approach_stopbar",
+     "args": [
+      "V1"
+     ]
+    },
+    "right": {
+     "kind": "EventAtom",
+     "name": "approach_stopbar",
+     "args": [
+      "V2"
+     ]
+    }
+   }
+  },
+  "latency_ms": 40562.0,
+  "errors": []
+ },
+ "Q204": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "V1",
+     "type": "Vehicle"
+    },
+    {
+     "name": "C1",
+     "type": "Cyclist"
+    },
+    {
+     "name": "V2",
+     "type": "Vehicle"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "turn_left",
+    "args": [
+     "V1"
+    ]
+   }
+  },
+  "latency_ms": 18651.0,
+  "errors": []
+ },
+ "Q205": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "V1",
+     "type": "Vehicle"
+    },
+    {
+     "name": "P1",
+     "type": "Pedestrian"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "V1",
+     "right": "P1"
+    }
+   ],
+   "body": {
+    "kind": "Until",
+    "interval": [
+     0.0,
+     5.0
+    ],
+    "left": {
+     "kind": "EventAtom",
+     "name": "near_miss",
+     "args": [
+      "V1",
+      "P1"
+     ]
+    },
+    "right": {
+     "kind": "EventAtom",
+     "name": "stop",
+     "args": [
+      "V1"
+     ]
+    }
+   }
+  },
+  "latency_ms": 5412.0,
+  "errors": []
+ },
+ "Q206": {
+  "success": false,
+  "query": null,
+  "latency_ms": 0.0,
+  "errors": [
+   "rejected (validator raised UnboundLocalError: cannot access local variable 'text' where it is not associated with a value)"
+  ]
+ },
+ "Q207": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "P1",
+     "type": "Pedestrian"
+    },
+    {
+     "name": "V1",
+     "type": "Vehicle"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "near_miss",
+    "args": [
+     "P1",
+     "V1"
+    ]
+   }
+  },
+  "latency_ms": 5361.0,
+  "errors": []
+ },
+ "Q208": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "V1",
+     "type": "Vehicle"
+    },
+    {
+     "name": "P1",
+     "type": "Pedestrian"
+    },
+    {
+     "name": "P2",
+     "type": "Pedestrian"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "V1",
+     "right": "P1"
+    },
+    {
+     "kind": "distinct",
+     "left": "V1",
+     "right": "P2"
+    }
+   ],
+   "body": {
+    "kind": "Until",
+    "interval": [
+     0.0,
+     7.0
+    ],
+    "left": {
+     "kind": "EventAtom",
+     "name": "near_miss",
+     "args": [
+      "V1",
+      "P1"
+     ]
+    },
+    "right": {
+     "kind": "EventAtom",
+     "name": "near_miss",
+     "args": [
+      "V1",
+      "P2"
+     ]
+    }
+   }
+  },
+  "latency_ms": 6823.0,
+  "errors": []
+ },
+ "Q209": {
+  "success": false,
+  "query": null,
+  "latency_ms": 19321.0,
+  "errors": [
+   "Normalize error: 'name'"
+  ]
+ },
+ "Q21": {
+  "success": false,
+  "query": null,
+  "latency_ms": 50666.0,
+  "errors": [
+   "Event macro 'leave_pedwait' expects 1 args, got 3"
+  ]
+ },
+ "Q210": {
+  "success": false,
+  "query": null,
+  "latency_ms": 201569.0,
+  "errors": [
+   "No valid JSON after GCD"
+  ]
+ },
+ "Q211": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "P1",
+     "type": "Pedestrian"
+    },
+    {
+     "name": "V1",
+     "type": "Vehicle"
+    },
+    {
+     "name": "P2",
+     "type": "Pedestrian"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "near_miss",
+    "args": [
+     "P1",
+     "P2"
+    ]
+   }
+  },
+  "latency_ms": 9896.0,
+  "errors": []
+ },
+ "Q212": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "P1",
+     "type": "Pedestrian"
+    },
+    {
+     "name": "V1",
+     "type": "Vehicle"
+    },
+    {
+     "name": "P2",
+     "type": "Pedestrian"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "cross_from_sidewalk",
+    "args": [
+     "P1"
+    ]
+   }
+  },
+  "latency_ms": 58329.0,
+  "errors": []
+ },
+ "Q213": {
+  "success": false,
+  "query": null,
+  "latency_ms": 135993.0,
+  "errors": [
+   "No valid JSON after GCD"
+  ]
+ },
+ "Q214": {
+  "success": false,
+  "query": null,
+  "latency_ms": 14540.0,
+  "errors": [
+   "Event macro 'exit_crosswalk' expects 1 args, got 3"
+  ]
+ },
+ "Q215": {
+  "success": false,
+  "query": null,
+  "latency_ms": 53872.0,
+  "errors": [
+   "Event macro 'enter_crosswalk' expects 1 args, got 3"
+  ]
+ },
+ "Q216": {
+  "success": false,
+  "query": null,
+  "latency_ms": 122577.0,
+  "errors": [
+   "No valid JSON after GCD"
+  ]
+ },
+ "Q217": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "P1",
+     "type": "Pedestrian"
+    },
+    {
+     "name": "C1",
+     "type": "Cyclist"
+    },
+    {
+     "name": "V1",
+     "type": "Vehicle"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "near_miss",
+    "args": [
+     "P1",
+     "C1"
+    ]
+   }
+  },
+  "latency_ms": 55336.0,
+  "errors": []
+ },
+ "Q218": {
+  "success": false,
+  "query": null,
+  "latency_ms": 121479.0,
+  "errors": [
+   "No valid JSON after GCD"
+  ]
+ },
+ "Q219": {
+  "success": false,
+  "query": null,
+  "latency_ms": 12093.0,
+  "errors": [
+   "Event macro 'approach_stopbar' expects 1 args, got 2"
+  ]
+ },
+ "Q22": {
+  "success": false,
+  "query": null,
+  "latency_ms": 41977.0,
+  "errors": [
+   "Event macro 'cross_from_sidewalk' expects 1 args, got 2"
+  ]
+ },
+ "Q220": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "P1",
+     "type": "Pedestrian"
+    },
+    {
+     "name": "V1",
+     "type": "Vehicle"
+    },
+    {
+     "name": "P2",
+     "type": "Pedestrian"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "near_miss",
+    "args": [
+     "P1",
+     "P2"
+    ]
+   }
+  },
+  "latency_ms": 80647.0,
+  "errors": []
+ },
+ "Q221": {
+  "success": false,
+  "query": null,
+  "latency_ms": 48850.0,
+  "errors": [
+   "Event macro 'cross_from_sidewalk' expects 1 args, got 2"
+  ]
+ },
+ "Q222": {
+  "success": false,
+  "query": null,
+  "latency_ms": 180651.0,
+  "errors": [
+   "Constraint references undeclared variable: 'V1'"
+  ]
+ },
+ "Q223": {
+  "success": false,
+  "query": null,
+  "latency_ms": 156490.0,
+  "errors": [
+   "No valid JSON after GCD"
+  ]
+ },
+ "Q224": {
+  "success": false,
+  "query": null,
+  "latency_ms": 39616.0,
+  "errors": [
+   "Event macro 'enter_crosswalk' expects 1 args, got 3"
+  ]
+ },
+ "Q225": {
+  "success": false,
+  "query": null,
+  "latency_ms": 55548.0,
+  "errors": [
+   "Deserialization: Unknown formula kind: 'Approach_stopbar'"
+  ]
+ },
+ "Q226": {
+  "success": false,
+  "query": null,
+  "latency_ms": 55190.0,
+  "errors": [
+   "Event macro 'leave_pedwait' expects 1 args, got 3"
+  ]
+ },
+ "Q227": {
+  "success": false,
+  "query": null,
+  "latency_ms": 14221.0,
+  "errors": [
+   "Event macro 'stop_at_stopbar' expects 1 args, got 2"
+  ]
+ },
+ "Q228": {
+  "success": false,
+  "query": null,
+  "latency_ms": 197800.0,
+  "errors": [
+   "No valid JSON after GCD"
+  ]
+ },
+ "Q229": {
+  "success": false,
+  "query": null,
+  "latency_ms": 5507.0,
+  "errors": [
+   "Event macro 'enter_crosswalk' expects 1 args, got 3"
+  ]
+ },
+ "Q23": {
+  "success": false,
+  "query": null,
+  "latency_ms": 53117.0,
+  "errors": [
+   "Deserialization: 'body'"
+  ]
+ },
+ "Q230": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "C1",
+     "type": "Cyclist"
+    },
+    {
+     "name": "P1",
+     "type": "Pedestrian"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "cross_from_sidewalk",
+    "args": [
+     "C1"
+    ]
+   }
+  },
+  "latency_ms": 4133.0,
+  "errors": []
+ },
+ "Q231": {
+  "success": false,
+  "query": null,
+  "latency_ms": 63886.0,
+  "errors": [
+   "Normalize error: 'name'"
+  ]
+ },
+ "Q232": {
+  "success": false,
+  "query": null,
+  "latency_ms": 86421.0,
+  "errors": [
+   "Event macro 'enter_crosswalk' expects 1 args, got 2"
+  ]
+ },
+ "Q233": {
+  "success": false,
+  "query": null,
+  "latency_ms": 7261.0,
+  "errors": [
+   "Event macro 'enter_crosswalk' expects 1 args, got 3"
+  ]
+ },
+ "Q234": {
+  "success": false,
+  "query": null,
+  "latency_ms": 192261.0,
+  "errors": [
+   "No valid JSON after GCD"
+  ]
+ },
+ "Q235": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "P1",
+     "type": "Pedestrian"
+    },
+    {
+     "name": "V1",
+     "type": "Vehicle"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "near_miss",
+    "args": [
+     "P1",
+     "V1"
+    ]
+   }
+  },
+  "latency_ms": 29765.0,
+  "errors": []
+ },
+ "Q236": {
+  "success": false,
+  "query": null,
+  "latency_ms": 4488.0,
+  "errors": [
+   "Event macro 'enter_crosswalk' expects 1 args, got 2"
+  ]
+ },
+ "Q237": {
+  "success": false,
+  "query": null,
+  "latency_ms": 97276.0,
+  "errors": [
+   "No valid JSON after GCD"
+  ]
+ },
+ "Q238": {
+  "success": false,
+  "query": null,
+  "latency_ms": 56517.0,
+  "errors": [
+   "Deserialization: 'body'"
+  ]
+ },
+ "Q239": {
+  "success": false,
+  "query": null,
+  "latency_ms": 6932.0,
+  "errors": [
+   "Event macro 'enter_crosswalk' expects 1 args, got 3"
+  ]
+ },
+ "Q24": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "P1",
+     "type": "Pedestrian"
+    },
+    {
+     "name": "C1",
+     "type": "Cyclist"
+    },
+    {
+     "name": "C2",
+     "type": "Cyclist"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "enter_crosswalk",
+    "args": [
+     "P1"
+    ]
+   }
+  },
+  "latency_ms": 17244.0,
+  "errors": []
+ },
+ "Q240": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "V1",
+     "type": "Vehicle"
+    },
+    {
+     "name": "P1",
+     "type": "Pedestrian"
+    },
+    {
+     "name": "P2",
+     "type": "Pedestrian"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "V1",
+     "right": "P1"
+    },
+    {
+     "kind": "distinct",
+     "left": "P1",
+     "right": "P2"
+    },
+    {
+     "kind": "distinct",
+     "left": "P2",
+     "right": "V1"
+    }
+   ],
+   "body": {
+    "kind": "Until",
+    "interval": [
+     0.0,
+     30.0
+    ],
+    "left": {
+     "kind": "EventAtom",
+     "name": "moving",
+     "args": [
+      "V1"
+     ]
+    },
+    "right": {
+     "kind": "EventAtom",
+     "name": "moving",
+     "args": [
+      "P1"
+     ]
+    }
+   }
+  },
+  "latency_ms": 75905.0,
+  "errors": []
+ },
+ "Q241": {
+  "success": false,
+  "query": null,
+  "latency_ms": 163754.0,
+  "errors": [
+   "No valid JSON after GCD"
+  ]
+ },
+ "Q242": {
+  "success": false,
+  "query": null,
+  "latency_ms": 3365.0,
+  "errors": [
+   "Event macro 'enter_crosswalk' expects 1 args, got 2"
+  ]
+ },
+ "Q243": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "V1",
+     "type": "Vehicle"
+    },
+    {
+     "name": "P1",
+     "type": "Pedestrian"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "V1",
+     "right": "P1"
+    }
+   ],
+   "body": {
+    "kind": "Until",
+    "interval": [
+     0.0,
+     30.0
+    ],
+    "left": {
+     "kind": "EventAtom",
+     "name": "cross_from_sidewalk",
+     "args": [
+      "V1"
+     ]
+    },
+    "right": {
+     "kind": "EventAtom",
+     "name": "enter_crosswalk",
+     "args": [
+      "P1"
+     ]
+    }
+   }
+  },
+  "latency_ms": 63724.0,
+  "errors": []
+ },
+ "Q244": {
+  "success": false,
+  "query": null,
+  "latency_ms": 4235.0,
+  "errors": [
+   "Event macro 'enter_crosswalk' expects 1 args, got 3"
+  ]
+ },
+ "Q245": {
+  "success": false,
+  "query": null,
+  "latency_ms": 155717.0,
+  "errors": [
+   "No valid JSON after GCD"
+  ]
+ },
+ "Q246": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "P1",
+     "type": "Pedestrian"
+    },
+    {
+     "name": "C1",
+     "type": "Cyclist"
+    },
+    {
+     "name": "V1",
+     "type": "Vehicle"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "near_miss",
+    "args": [
+     "P1",
+     "C1"
+    ]
+   }
+  },
+  "latency_ms": 58858.0,
+  "errors": []
+ },
+ "Q247": {
+  "success": false,
+  "query": null,
+  "latency_ms": 7401.0,
+  "errors": [
+   "Event macro 'leave_pedwait' expects 1 args, got 2"
+  ]
+ },
+ "Q248": {
+  "success": false,
+  "query": null,
+  "latency_ms": 0.0,
+  "errors": [
+   "rejected (validator raised UnboundLocalError: cannot access local variable 'text' where it is not associated with a value)"
+  ]
+ },
+ "Q249": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "P1",
+     "type": "Pedestrian"
+    },
+    {
+     "name": "V1",
+     "type": "Vehicle"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "P1",
+     "right": "V1"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "cross_from_sidewalk",
+    "args": [
+     "P1"
+    ]
+   }
+  },
+  "latency_ms": 6587.0,
+  "errors": []
+ },
+ "Q25": {
+  "success": false,
+  "query": null,
+  "latency_ms": 208232.0,
+  "errors": [
+   "No valid JSON after GCD"
+  ]
+ },
+ "Q250": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "P1",
+     "type": "Pedestrian"
+    },
+    {
+     "name": "V1",
+     "type": "Vehicle"
+    },
+    {
+     "name": "P2",
+     "type": "Pedestrian"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "P1",
+     "right": "P2"
+    },
+    {
+     "kind": "distinct",
+     "left": "V1",
+     "right": "P1"
+    },
+    {
+     "kind": "distinct",
+     "left": "V1",
+     "right": "P2"
+    }
+   ],
+   "body": {
+    "kind": "Until",
+    "interval": [
+     0.0,
+     30.0
+    ],
+    "left": {
+     "kind": "EventAtom",
+     "name": "near_miss",
+     "args": [
+      "P1",
+      "P2"
+     ]
+    },
+    "right": {
+     "kind": "EventAtom",
+     "name": "cross_from_sidewalk",
+     "args": [
+      "P2"
+     ]
+    }
+   }
+  },
+  "latency_ms": 56534.0,
+  "errors": []
+ },
+ "Q251": {
+  "success": false,
+  "query": null,
+  "latency_ms": 2201.0,
+  "errors": [
+   "Event macro 'enter_crosswalk' expects 1 args, got 2"
+  ]
+ },
+ "Q252": {
+  "success": false,
+  "query": null,
+  "latency_ms": 12994.0,
+  "errors": [
+   "Deserialization: Unknown formula kind: 'Approach_stopbar'"
+  ]
+ },
+ "Q253": {
+  "success": false,
+  "query": null,
+  "latency_ms": 24624.0,
+  "errors": [
+   "Deserialization: 'left'"
+  ]
+ },
+ "Q254": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "P1",
+     "type": "Pedestrian"
+    },
+    {
+     "name": "C1",
+     "type": "Cyclist"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "near_miss",
+    "args": [
+     "P1",
+     "C1"
+    ]
+   }
+  },
+  "latency_ms": 2669.0,
+  "errors": []
+ },
+ "Q255": {
+  "success": false,
+  "query": null,
+  "latency_ms": 159338.0,
+  "errors": [
+   "No valid JSON after GCD"
+  ]
+ },
+ "Q256": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "V1",
+     "type": "Vehicle"
+    },
+    {
+     "name": "P1",
+     "type": "Pedestrian"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "V1",
+     "right": "P1"
+    }
+   ],
+   "body": {
+    "kind": "Until",
+    "interval": [
+     0.0,
+     30.0
+    ],
+    "left": {
+     "kind": "EventAtom",
+     "name": "enter_crosswalk",
+     "args": [
+      "V1"
+     ]
+    },
+    "right": {
+     "kind": "EventAtom",
+     "name": "exit_crosswalk",
+     "args": [
+      "P1"
+     ]
+    }
+   }
+  },
+  "latency_ms": 4810.0,
+  "errors": []
+ },
+ "Q257": {
+  "success": false,
+  "query": null,
+  "latency_ms": 3297.0,
+  "errors": [
+   "Event macro 'enter_crosswalk' expects 1 args, got 3"
+  ]
+ },
+ "Q258": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "V1",
+     "type": "Vehicle"
+    },
+    {
+     "name": "P1",
+     "type": "Pedestrian"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "V1",
+     "right": "P1"
+    }
+   ],
+   "body": {
+    "kind": "Until",
+    "interval": [
+     0.0,
+     30.0
+    ],
+    "left": {
+     "kind": "EventAtom",
+     "name": "approach_stopbar",
+     "args": [
+      "V1"
+     ]
+    },
+    "right": {
+     "kind": "EventAtom",
+     "name": "cross_from_sidewalk",
+     "args": [
+      "P1"
+     ]
+    }
+   }
+  },
+  "latency_ms": 9960.0,
+  "errors": []
+ },
+ "Q259": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "P1",
+     "type": "Pedestrian"
+    },
+    {
+     "name": "V1",
+     "type": "Vehicle"
+    },
+    {
+     "name": "P2",
+     "type": "Pedestrian"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "P1",
+     "right": "P2"
+    },
+    {
+     "kind": "distinct",
+     "left": "V1",
+     "right": "P1"
+    },
+    {
+     "kind": "distinct",
+     "left": "V1",
+     "right": "P2"
+    }
+   ],
+   "body": {
+    "kind": "Until",
+    "interval": [
+     0.0,
+     30.0
+    ],
+    "left": {
+     "kind": "EventAtom",
+     "name": "near_miss",
+     "args": [
+      "P1",
+      "P2"
+     ]
+    },
+    "right": {
+     "kind": "EventAtom",
+     "name": "stop",
+     "args": [
+      "P1"
+     ]
+    }
+   }
+  },
+  "latency_ms": 58831.0,
+  "errors": []
+ },
+ "Q26": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "V1",
+     "type": "Vehicle"
+    },
+    {
+     "name": "P1",
+     "type": "Pedestrian"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "yield_to",
+    "args": [
+     "V1",
+     "P1"
+    ]
+   }
+  },
+  "latency_ms": 2107.0,
+  "errors": []
+ },
+ "Q260": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "V1",
+     "type": "Vehicle"
+    },
+    {
+     "name": "P1",
+     "type": "Pedestrian"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "near_miss",
+    "args": [
+     "V1",
+     "P1"
+    ]
+   }
+  },
+  "latency_ms": 5200.0,
+  "errors": []
+ },
+ "Q261": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "V1",
+     "type": "Vehicle"
+    },
+    {
+     "name": "P1",
+     "type": "Pedestrian"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "near_miss",
+    "args": [
+     "V1",
+     "P1"
+    ]
+   }
+  },
+  "latency_ms": 2153.0,
+  "errors": []
+ },
+ "Q262": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "V1",
+     "type": "Vehicle"
+    },
+    {
+     "name": "P1",
+     "type": "Pedestrian"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "V1",
+     "right": "P1"
+    }
+   ],
+   "body": {
+    "kind": "Until",
+    "interval": [
+     0.0,
+     30.0
+    ],
+    "left": {
+     "kind": "EventAtom",
+     "name": "stop",
+     "args": [
+      "V1"
+     ]
+    },
+    "right": {
+     "kind": "EventAtom",
+     "name": "cross_from_sidewalk",
+     "args": [
+      "P1"
+     ]
+    }
+   }
+  },
+  "latency_ms": 4801.0,
+  "errors": []
+ },
+ "Q263": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "V1",
+     "type": "Vehicle"
+    },
+    {
+     "name": "P1",
+     "type": "Pedestrian"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "yield_to",
+    "args": [
+     "V1",
+     "P1"
+    ]
+   }
+  },
+  "latency_ms": 2358.0,
+  "errors": []
+ },
+ "Q264": {
+  "success": false,
+  "query": null,
+  "latency_ms": 11021.0,
+  "errors": [
+   "Deserialization: 'body'"
+  ]
+ },
+ "Q265": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "V1",
+     "type": "Vehicle"
+    },
+    {
+     "name": "P1",
+     "type": "Pedestrian"
+    }
+   ],
+   "body": {
+    "kind": "Until",
+    "interval": [
+     0.0,
+     30.0
+    ],
+    "left": {
+     "kind": "EventAtom",
+     "name": "approach_stopbar",
+     "args": [
+      "V1"
+     ]
+    },
+    "right": {
+     "kind": "EventAtom",
+     "name": "cross_from_sidewalk",
+     "args": [
+      "P1"
+     ]
+    }
+   }
+  },
+  "latency_ms": 28506.0,
+  "errors": []
+ },
+ "Q266": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "P1",
+     "type": "Pedestrian"
+    },
+    {
+     "name": "V1",
+     "type": "Vehicle"
+    },
+    {
+     "name": "P2",
+     "type": "Pedestrian"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "near_miss",
+    "args": [
+     "P1",
+     "P2"
+    ]
+   }
+  },
+  "latency_ms": 2460.0,
+  "errors": []
+ },
+ "Q267": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "V1",
+     "type": "Vehicle"
+    },
+    {
+     "name": "P1",
+     "type": "Pedestrian"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "V1",
+     "right": "P1"
+    }
+   ],
+   "body": {
+    "kind": "Until",
+    "interval": [
+     0.0,
+     30.0
+    ],
+    "left": {
+     "kind": "EventAtom",
+     "name": "near_miss",
+     "args": [
+      "V1",
+      "P1"
+     ]
+    },
+    "right": {
+     "kind": "EventAtom",
+     "name": "stop",
+     "args": [
+      "V1"
+     ]
+    }
+   }
+  },
+  "latency_ms": 53973.0,
+  "errors": []
+ },
+ "Q268": {
+  "success": false,
+  "query": null,
+  "latency_ms": 13575.0,
+  "errors": [
+   "Normalize error: 'name'"
+  ]
+ },
+ "Q269": {
+  "success": false,
+  "query": null,
+  "latency_ms": 20588.0,
+  "errors": [
+   "Deserialization: Unknown formula kind: 'While'"
+  ]
+ },
+ "Q27": {
+  "success": false,
+  "query": null,
+  "latency_ms": 1989.0,
+  "errors": [
+   "Event macro 'approach_stopbar' expects 1 args, got 2"
+  ]
+ },
+ "Q270": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "P1",
+     "type": "Pedestrian"
+    },
+    {
+     "name": "V1",
+     "type": "Vehicle"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "hard_brake",
+    "args": [
+     "V1"
+    ]
+   }
+  },
+  "latency_ms": 59838.0,
+  "errors": []
+ },
+ "Q271": {
+  "success": false,
+  "query": null,
+  "latency_ms": 16024.0,
+  "errors": [
+   "Event macro 'approach_stopbar' expects 1 args, got 2"
+  ]
+ },
+ "Q272": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "P1",
+     "type": "Pedestrian"
+    },
+    {
+     "name": "V1",
+     "type": "Vehicle"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "P1",
+     "right": "V1"
+    }
+   ],
+   "body": {
+    "kind": "Until",
+    "interval": [
+     0.0,
+     30.0
+    ],
+    "left": {
+     "kind": "EventAtom",
+     "name": "enter_crosswalk",
+     "args": [
+      "P1"
+     ]
+    },
+    "right": {
+     "kind": "EventAtom",
+     "name": "stop",
+     "args": [
+      "V1"
+     ]
+    }
+   }
+  },
+  "latency_ms": 5790.0,
+  "errors": []
+ },
+ "Q273": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "V1",
+     "type": "Vehicle"
+    },
+    {
+     "name": "P1",
+     "type": "Pedestrian"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "near_miss",
+    "args": [
+     "V1",
+     "P1"
+    ]
+   }
+  },
+  "latency_ms": 2610.0,
+  "errors": []
+ },
+ "Q274": {
+  "success": false,
+  "query": null,
+  "latency_ms": 11871.0,
+  "errors": [
+   "Event macro 'enter_crosswalk' expects 1 args, got 2"
+  ]
+ },
+ "Q275": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "V1",
+     "type": "Vehicle"
+    },
+    {
+     "name": "P1",
+     "type": "Pedestrian"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "V1",
+     "right": "P1"
+    }
+   ],
+   "body": {
+    "kind": "Until",
+    "interval": [
+     0.0,
+     30.0
+    ],
+    "left": {
+     "kind": "EventAtom",
+     "name": "approach_stopbar",
+     "args": [
+      "V1"
+     ]
+    },
+    "right": {
+     "kind": "EventAtom",
+     "name": "cross_from_sidewalk",
+     "args": [
+      "P1"
+     ]
+    }
+   }
+  },
+  "latency_ms": 15395.0,
+  "errors": []
+ },
+ "Q276": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "P1",
+     "type": "Pedestrian"
+    },
+    {
+     "name": "V1",
+     "type": "Vehicle"
+    },
+    {
+     "name": "P2",
+     "type": "Pedestrian"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "near_miss",
+    "args": [
+     "P1",
+     "P2"
+    ]
+   }
+  },
+  "latency_ms": 2984.0,
+  "errors": []
+ },
+ "Q277": {
+  "success": false,
+  "query": null,
+  "latency_ms": 2381.0,
+  "errors": [
+   "Event macro 'enter_crosswalk' expects 1 args, got 2"
+  ]
+ },
+ "Q278": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "V1",
+     "type": "Vehicle"
+    },
+    {
+     "name": "P1",
+     "type": "Pedestrian"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "near_miss",
+    "args": [
+     "V1",
+     "P1"
+    ]
+   }
+  },
+  "latency_ms": 2411.0,
+  "errors": []
+ },
+ "Q279": {
+  "success": false,
+  "query": null,
+  "latency_ms": 20286.0,
+  "errors": [
+   "Deserialization: Unknown formula kind: 'While'"
+  ]
+ },
+ "Q28": {
+  "success": false,
+  "query": null,
+  "latency_ms": 163814.0,
+  "errors": [
+   "No valid JSON after GCD"
+  ]
+ },
+ "Q280": {
+  "success": false,
+  "query": null,
+  "latency_ms": 2104.0,
+  "errors": [
+   "Event macro 'turn_right' expects 1 args, got 2"
+  ]
+ },
+ "Q281": {
+  "success": false,
+  "query": null,
+  "latency_ms": 212971.0,
+  "errors": [
+   "No valid JSON after GCD"
+  ]
+ },
+ "Q282": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "P1",
+     "type": "Pedestrian"
+    },
+    {
+     "name": "V1",
+     "type": "Vehicle"
+    }
+   ],
+   "body": {
+    "kind": "Until",
+    "interval": [
+     0.0,
+     30.0
+    ],
+    "left": {
+     "kind": "EventAtom",
+     "name": "near_miss",
+     "args": [
+      "P1",
+      "V1"
+     ]
+    },
+    "right": {
+     "kind": "EventAtom",
+     "name": "moving",
+     "args": [
+      "V1"
+     ]
+    }
+   }
+  },
+  "latency_ms": 31414.0,
+  "errors": []
+ },
+ "Q283": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "V1",
+     "type": "Vehicle"
+    },
+    {
+     "name": "P1",
+     "type": "Pedestrian"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "V1",
+     "right": "P1"
+    }
+   ],
+   "body": {
+    "kind": "Until",
+    "interval": [
+     0.0,
+     30.0
+    ],
+    "left": {
+     "kind": "EventAtom",
+     "name": "enter_crosswalk",
+     "args": [
+      "V1"
+     ]
+    },
+    "right": {
+     "kind": "EventAtom",
+     "name": "cross_from_sidewalk",
+     "args": [
+      "P1"
+     ]
+    }
+   }
+  },
+  "latency_ms": 5995.0,
+  "errors": []
+ },
+ "Q284": {
+  "success": false,
+  "query": null,
+  "latency_ms": 155104.0,
+  "errors": [
+   "No valid JSON after GCD"
+  ]
+ },
+ "Q285": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "V1",
+     "type": "Vehicle"
+    },
+    {
+     "name": "P1",
+     "type": "Pedestrian"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "V1",
+     "right": "P1"
+    }
+   ],
+   "body": {
+    "kind": "Until",
+    "interval": [
+     0.0,
+     30.0
+    ],
+    "left": {
+     "kind": "EventAtom",
+     "name": "decelerating",
+     "args": [
+      "V1"
+     ]
+    },
+    "right": {
+     "kind": "EventAtom",
+     "name": "exit_crosswalk",
+     "args": [
+      "P1"
+     ]
+    }
+   }
+  },
+  "latency_ms": 5236.0,
+  "errors": []
+ },
+ "Q286": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "V1",
+     "type": "Vehicle"
+    },
+    {
+     "name": "P1",
+     "type": "Pedestrian"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "near_miss",
+    "args": [
+     "V1",
+     "P1"
+    ]
+   }
+  },
+  "latency_ms": 2264.0,
+  "errors": []
+ },
+ "Q287": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "P1",
+     "type": "Pedestrian"
+    },
+    {
+     "name": "V1",
+     "type": "Vehicle"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "P1",
+     "right": "V1"
+    }
+   ],
+   "body": {
+    "kind": "Until",
+    "interval": [
+     0.0,
+     30.0
+    ],
+    "left": {
+     "kind": "EventAtom",
+     "name": "cross_from_sidewalk",
+     "args": [
+      "P1"
+     ]
+    },
+    "right": {
+     "kind": "EventAtom",
+     "name": "near_miss",
+     "args": [
+      "P1",
+      "V1"
+     ]
+    }
+   }
+  },
+  "latency_ms": 5215.0,
+  "errors": []
+ },
+ "Q288": {
+  "success": false,
+  "query": null,
+  "latency_ms": 9203.0,
+  "errors": [
+   "Deserialization: Unknown formula kind: 'Approach_stopbar'"
+  ]
+ },
+ "Q289": {
+  "success": false,
+  "query": null,
+  "latency_ms": 60386.0,
+  "errors": [
+   "Event macro 'enter_crosswalk' expects 1 args, got 2"
+  ]
+ },
+ "Q29": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "V1",
+     "type": "Vehicle"
+    },
+    {
+     "name": "P1",
+     "type": "Pedestrian"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "near_miss",
+    "args": [
+     "V1",
+     "P1"
+    ]
+   }
+  },
+  "latency_ms": 1897.0,
+  "errors": []
+ },
+ "Q290": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "V1",
+     "type": "Vehicle"
+    },
+    {
+     "name": "C1",
+     "type": "Cyclist"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "yield_to",
+    "args": [
+     "V1",
+     "C1"
+    ]
+   }
+  },
+  "latency_ms": 2052.0,
+  "errors": []
+ },
+ "Q291": {
+  "success": false,
+  "query": null,
+  "latency_ms": 13257.0,
+  "errors": [
+   "Normalize error: 'name'"
+  ]
+ },
+ "Q292": {
+  "success": false,
+  "query": null,
+  "latency_ms": 60202.0,
+  "errors": [
+   "Normalize error: 'name'"
+  ]
+ },
+ "Q293": {
+  "success": false,
+  "query": null,
+  "latency_ms": 161771.0,
+  "errors": [
+   "No valid JSON after GCD"
+  ]
+ },
+ "Q294": {
+  "success": false,
+  "query": null,
+  "latency_ms": 1743.0,
+  "errors": [
+   "Event macro 'hard_brake' expects 1 args, got 2"
+  ]
+ },
+ "Q295": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "P1",
+     "type": "Pedestrian"
+    },
+    {
+     "name": "V1",
+     "type": "Vehicle"
+    },
+    {
+     "name": "P2",
+     "type": "Pedestrian"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "P1",
+     "right": "P2"
+    },
+    {
+     "kind": "distinct",
+     "left": "V1",
+     "right": "P1"
+    },
+    {
+     "kind": "distinct",
+     "left": "V1",
+     "right": "P2"
+    }
+   ],
+   "body": {
+    "kind": "Until",
+    "interval": [
+     0.0,
+     30.0
+    ],
+    "left": {
+     "kind": "EventAtom",
+     "name": "near_miss",
+     "args": [
+      "P1",
+      "P2"
+     ]
+    },
+    "right": {
+     "kind": "EventAtom",
+     "name": "stop",
+     "args": [
+      "V1"
+     ]
+    }
+   }
+  },
+  "latency_ms": 65684.0,
+  "errors": []
+ },
+ "Q296": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "V1",
+     "type": "Vehicle"
+    },
+    {
+     "name": "P1",
+     "type": "Pedestrian"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "V1",
+     "right": "P1"
+    }
+   ],
+   "body": {
+    "kind": "Until",
+    "interval": [
+     0.0,
+     30.0
+    ],
+    "left": {
+     "kind": "EventAtom",
+     "name": "near_miss",
+     "args": [
+      "V1",
+      "P1"
+     ]
+    },
+    "right": {
+     "kind": "EventAtom",
+     "name": "exit_crosswalk",
+     "args": [
+      "V1"
+     ]
+    }
+   }
+  },
+  "latency_ms": 55279.0,
+  "errors": []
+ },
+ "Q297": {
+  "success": false,
+  "query": null,
+  "latency_ms": 5703.0,
+  "errors": [
+   "Event macro 'near_miss' expects 2 args, got 3"
+  ]
+ },
+ "Q298": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "P1",
+     "type": "Pedestrian"
+    },
+    {
+     "name": "V1",
+     "type": "Vehicle"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "near_miss",
+    "args": [
+     "P1",
+     "V1"
+    ]
+   }
+  },
+  "latency_ms": 22754.0,
+  "errors": []
+ },
+ "Q299": {
+  "success": false,
+  "query": null,
+  "latency_ms": 10058.0,
+  "errors": [
+   "Event macro 'accelerating' expects 1 args, got 2"
+  ]
+ },
+ "Q30": {
+  "success": false,
+  "query": null,
+  "latency_ms": 80975.0,
+  "errors": [
+   "Event macro 'enter_crosswalk' expects 1 args, got 2"
+  ]
+ },
+ "Q300": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "P1",
+     "type": "Pedestrian"
+    },
+    {
+     "name": "V1",
+     "type": "Vehicle"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "P1",
+     "right": "V1"
+    }
+   ],
+   "body": {
+    "kind": "Until",
+    "interval": [
+     0.0,
+     30.0
+    ],
+    "left": {
+     "kind": "EventAtom",
+     "name": "near_miss",
+     "args": [
+      "P1",
+      "V1"
+     ]
+    },
+    "right": {
+     "kind": "EventAtom",
+     "name": "stop",
+     "args": [
+      "P1"
+     ]
+    }
+   }
+  },
+  "latency_ms": 7154.0,
+  "errors": []
+ }
+}

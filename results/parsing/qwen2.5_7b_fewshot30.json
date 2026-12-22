@@ -1,0 +1,11278 @@
+{
+ "Q031": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "EventAtom",
+     "name": "turn_right",
+     "args": [
+      "v"
+     ]
+    }
+   }
+  },
+  "latency_ms": 4871,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q040": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "c",
+     "type": "Cyclist"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "hard_brake",
+    "args": [
+     "c"
+    ]
+   }
+  },
+  "latency_ms": 3680,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q049": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    }
+   ],
+   "body": {
+    "kind": "Until",
+    "interval": [
+     0,
+     30.0
+    ],
+    "left": {
+     "kind": "EventAtom",
+     "name": "accelerating",
+     "args": [
+      "v"
+     ]
+    },
+    "right": {
+     "kind": "EventAtom",
+     "name": "decelerating",
+     "args": [
+      "v"
+     ]
+    }
+   }
+  },
+  "latency_ms": 6424,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q058": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    }
+   ],
+   "body": {
+    "kind": "Until",
+    "interval": [
+     0,
+     30.0
+    ],
+    "left": {
+     "kind": "EventAtom",
+     "name": "hard_brake",
+     "args": [
+      "v"
+     ]
+    },
+    "right": {
+     "kind": "EventAtom",
+     "name": "accelerating",
+     "args": [
+      "v"
+     ]
+    }
+   }
+  },
+  "latency_ms": 6489,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q067": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "NumericAtom",
+     "signal": "speed",
+     "args": [
+      "p"
+     ],
+     "op": ">",
+     "value": 1.5
+    }
+   }
+  },
+  "latency_ms": 5579,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q076": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    },
+    {
+     "name": "c",
+     "type": "Cyclist"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "v",
+     "right": "c"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "RelationalAtom",
+     "predicate": "near",
+     "args": [
+      "v",
+      "c"
+     ]
+    }
+   }
+  },
+  "latency_ms": 7433,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q085": {
+  "success": false,
+  "query": null,
+  "latency_ms": 9721,
+  "errors": [
+   "Unknown relational predicate: 'distance'"
+  ],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q094": {
+  "success": false,
+  "query": null,
+  "latency_ms": 9594,
+  "errors": [
+   "Unknown relational predicate: 'distance'"
+  ],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q103": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v1",
+     "type": "Vehicle"
+    },
+    {
+     "name": "v2",
+     "type": "Vehicle"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "v1",
+     "right": "v2"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "RelationalAtom",
+     "predicate": "approaching",
+     "args": [
+      "v1",
+      "v2"
+     ]
+    }
+   }
+  },
+  "latency_ms": 7747,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q112": {
+  "success": false,
+  "query": null,
+  "latency_ms": 8675,
+  "errors": [
+   "Unknown parameter 'distance_m' for 'near'"
+  ],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q121": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v1",
+     "type": "Vehicle"
+    },
+    {
+     "name": "v2",
+     "type": "Vehicle"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "v1",
+     "right": "v2"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "EventAtom",
+     "name": "near_miss",
+     "args": [
+      "v1",
+      "v2"
+     ]
+    }
+   }
+  },
+  "latency_ms": 7828,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q130": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    },
+    {
+     "name": "c",
+     "type": "Cyclist"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "p",
+     "right": "c"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "EventAtom",
+     "name": "near_miss",
+     "args": [
+      "p",
+      "c"
+     ]
+    }
+   }
+  },
+  "latency_ms": 7543,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q139": {
+  "success": false,
+  "query": null,
+  "latency_ms": 8210,
+  "errors": [
+   "Invalid agent type 'Agent' for binding 'a1'. Valid types: ['Cyclist', 'Pedestrian', 'Vehicle']",
+   "Invalid agent type 'Agent' for binding 'a2'. Valid types: ['Cyclist', 'Pedestrian', 'Vehicle']"
+  ],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q148": {
+  "success": false,
+  "query": null,
+  "latency_ms": 9436,
+  "errors": [
+   "Invalid agent type 'Agent' for binding 'a'. Valid types: ['Cyclist', 'Pedestrian', 'Vehicle']"
+  ],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q157": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    },
+    {
+     "name": "c",
+     "type": "Cyclist"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "v",
+     "right": "c"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "RelationalAtom",
+     "predicate": "conflict_proximity",
+     "args": [
+      "v",
+      "c"
+     ]
+    }
+   }
+  },
+  "latency_ms": 7693,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q166": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "And",
+     "items": [
+      {
+       "kind": "EventAtom",
+       "name": "stop",
+       "args": [
+        "v"
+       ]
+      },
+      {
+       "kind": "Eventually",
+       "interval": [
+        0,
+        3.0
+       ],
+       "child": {
+        "kind": "EventAtom",
+        "name": "moving",
+        "args": [
+         "v"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  "latency_ms": 7960,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q175": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "And",
+     "items": [
+      {
+       "kind": "EventAtom",
+       "name": "moving",
+       "args": [
+        "v"
+       ]
+      },
+      {
+       "kind": "EventAtom",
+       "name": "stop",
+       "args": [
+        "v"
+       ]
+      },
+      {
+       "kind": "EventAtom",
+       "name": "moving",
+       "args": [
+        "v"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "latency_ms": 7665,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q184": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    }
+   ],
+   "body": {
+    "kind": "Until",
+    "interval": [
+     0,
+     30.0
+    ],
+    "left": {
+     "kind": "MapAtom",
+     "predicate": "in_pedwait",
+     "args": [
+      "p"
+     ]
+    },
+    "right": {
+     "kind": "MapAtom",
+     "predicate": "in_crosswalk",
+     "args": [
+      "p"
+     ]
+    }
+   }
+  },
+  "latency_ms": 6589,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q193": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    },
+    {
+     "name": "c",
+     "type": "Cyclist"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "v",
+     "right": "c"
+    }
+   ],
+   "body": {
+    "kind": "Until",
+    "interval": [
+     0,
+     30.0
+    ],
+    "left": {
+     "kind": "RelationalAtom",
+     "predicate": "approaching",
+     "args": [
+      "v",
+      "c"
+     ]
+    },
+    "right": {
+     "kind": "EventAtom",
+     "name": "stop",
+     "args": [
+      "v"
+     ]
+    }
+   }
+  },
+  "latency_ms": 8816,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q202": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    },
+    {
+     "name": "v",
+     "type": "Vehicle"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "p",
+     "right": "v"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "And",
+     "items": [
+      {
+       "kind": "MapAtom",
+       "predicate": "in_pedwait",
+       "args": [
+        "p"
+       ]
+      },
+      {
+       "kind": "EventAtom",
+       "name": "leave_pedwait",
+       "args": [
+        "p"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "latency_ms": 9301,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q211": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "MapAtom",
+     "predicate": "in_pedwait",
+     "args": [
+      "p"
+     ]
+    }
+   }
+  },
+  "latency_ms": 5025,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q220": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "MapAtom",
+     "predicate": "in_pedwait",
+     "args": [
+      "p"
+     ]
+    }
+   }
+  },
+  "latency_ms": 5009,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q229": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "exit_crosswalk",
+    "args": [
+     "p"
+    ]
+   }
+  },
+  "latency_ms": 3595,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q238": {
+  "success": false,
+  "query": null,
+  "latency_ms": 6629,
+  "errors": [
+   "Relational 'approaching' expects 2 args, got 1"
+  ],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q247": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    }
+   ],
+   "body": {
+    "kind": "Until",
+    "interval": [
+     0,
+     30.0
+    ],
+    "left": {
+     "kind": "MapAtom",
+     "predicate": "in_crosswalk",
+     "args": [
+      "p"
+     ]
+    },
+    "right": {
+     "kind": "MapAtom",
+     "predicate": "in_pedwait",
+     "args": [
+      "p"
+     ]
+    }
+   }
+  },
+  "latency_ms": 6911,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q256": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    },
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "v",
+     "right": "p"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "And",
+     "items": [
+      {
+       "kind": "MapAtom",
+       "predicate": "in_crosswalk",
+       "args": [
+        "p"
+       ]
+      },
+      {
+       "kind": "EventAtom",
+       "name": "stop_at_stopbar",
+       "args": [
+        "v"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "latency_ms": 9724,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q265": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    },
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "v",
+     "right": "p"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "And",
+     "items": [
+      {
+       "kind": "RelationalAtom",
+       "predicate": "approaching",
+       "args": [
+        "v",
+        "p"
+       ]
+      },
+      {
+       "kind": "MapAtom",
+       "predicate": "in_crosswalk",
+       "args": [
+        "p"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "latency_ms": 10090,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q274": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    },
+    {
+     "name": "c",
+     "type": "Cyclist"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "p",
+     "right": "c"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "And",
+     "items": [
+      {
+       "kind": "MapAtom",
+       "predicate": "in_crosswalk",
+       "args": [
+        "p"
+       ]
+      },
+      {
+       "kind": "MapAtom",
+       "predicate": "in_crosswalk",
+       "args": [
+        "c"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "latency_ms": 9975,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q283": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    },
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "v",
+     "right": "p"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "And",
+     "items": [
+      {
+       "kind": "EventAtom",
+       "name": "stop_at_stopbar",
+       "args": [
+        "v"
+       ]
+      },
+      {
+       "kind": "Eventually",
+       "interval": [
+        0,
+        30.0
+       ],
+       "child": {
+        "kind": "MapAtom",
+        "predicate": "in_crosswalk",
+        "args": [
+         "p"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  "latency_ms": 11369,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q292": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    },
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "v",
+     "right": "p"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "And",
+     "items": [
+      {
+       "kind": "MapAtom",
+       "predicate": "in_pedwait",
+       "args": [
+        "p"
+       ]
+      },
+      {
+       "kind": "RelationalAtom",
+       "predicate": "near",
+       "args": [
+        "v",
+        "p"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "latency_ms": 9701,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q032": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "accelerating",
+    "args": [
+     "v"
+    ]
+   }
+  },
+  "latency_ms": 3958,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q033": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "stop",
+    "args": [
+     "v"
+    ]
+   }
+  },
+  "latency_ms": 3469,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q034": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "moving",
+    "args": [
+     "v"
+    ]
+   }
+  },
+  "latency_ms": 2952,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q035": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "EventAtom",
+     "name": "decelerating",
+     "args": [
+      "v"
+     ]
+    }
+   }
+  },
+  "latency_ms": 5025,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q036": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "EventAtom",
+     "name": "turn_left",
+     "args": [
+      "v"
+     ]
+    }
+   }
+  },
+  "latency_ms": 4813,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q037": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "EventAtom",
+     "name": "moving",
+     "args": [
+      "p"
+     ]
+    }
+   }
+  },
+  "latency_ms": 4644,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q038": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "stop",
+    "args": [
+     "p"
+    ]
+   }
+  },
+  "latency_ms": 3312,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q039": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "c",
+     "type": "Cyclist"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "moving",
+    "args": [
+     "c"
+    ]
+   }
+  },
+  "latency_ms": 3520,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q041": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    }
+   ],
+   "body": {
+    "kind": "NumericAtom",
+    "signal": "speed",
+    "args": [
+     "v"
+    ],
+    "op": ">",
+    "value": 10.0
+   }
+  },
+  "latency_ms": 4293,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q042": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    }
+   ],
+   "body": {
+    "kind": "NumericAtom",
+    "signal": "speed",
+    "args": [
+     "v"
+    ],
+    "op": ">",
+    "value": 15.0
+   }
+  },
+  "latency_ms": 3692,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q043": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "NumericAtom",
+     "signal": "speed",
+     "args": [
+      "v"
+     ],
+     "op": "<",
+     "value": 2.0
+    }
+   }
+  },
+  "latency_ms": 5641,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q044": {
+  "success": false,
+  "query": null,
+  "latency_ms": 17382,
+  "errors": [
+   "No valid JSON in response"
+  ],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q045": {
+  "success": false,
+  "query": null,
+  "latency_ms": 15583,
+  "errors": [
+   "No valid JSON in response"
+  ],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q046": {
+  "success": false,
+  "query": null,
+  "latency_ms": 3525,
+  "errors": [
+   "No valid JSON in response"
+  ],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q047": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    }
+   ],
+   "body": {
+    "kind": "Until",
+    "interval": [
+     0,
+     30.0
+    ],
+    "left": {
+     "kind": "EventAtom",
+     "name": "turn_right",
+     "args": [
+      "v"
+     ]
+    },
+    "right": {
+     "kind": "EventAtom",
+     "name": "stop",
+     "args": [
+      "v"
+     ]
+    }
+   }
+  },
+  "latency_ms": 5882,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q048": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "And",
+     "items": [
+      {
+       "kind": "EventAtom",
+       "name": "stop",
+       "args": [
+        "v"
+       ]
+      },
+      {
+       "kind": "Eventually",
+       "interval": [
+        0,
+        30.0
+       ],
+       "child": {
+        "kind": "EventAtom",
+        "name": "moving",
+        "args": [
+         "v"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  "latency_ms": 14624,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q050": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "moving",
+    "args": [
+     "p"
+    ]
+   }
+  },
+  "latency_ms": 5430,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q051": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "And",
+     "items": [
+      {
+       "kind": "EventAtom",
+       "name": "decelerating",
+       "args": [
+        "v"
+       ]
+      },
+      {
+       "kind": "NumericAtom",
+       "signal": "accel",
+       "args": [
+        "v"
+       ],
+       "op": "<",
+       "value": -2.0
+      }
+     ]
+    }
+   }
+  },
+  "latency_ms": 11392,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q052": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "hard_brake",
+    "args": [
+     "v"
+    ]
+   }
+  },
+  "latency_ms": 4723,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q053": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "c",
+     "type": "Cyclist"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "EventAtom",
+     "name": "turn_left",
+     "args": [
+      "c"
+     ]
+    }
+   }
+  },
+  "latency_ms": 7003,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q054": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "c",
+     "type": "Cyclist"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "EventAtom",
+     "name": "turn_right",
+     "args": [
+      "c"
+     ]
+    }
+   }
+  },
+  "latency_ms": 7228,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q055": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "accelerating",
+    "args": [
+     "p"
+    ]
+   }
+  },
+  "latency_ms": 5950,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q056": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    }
+   ],
+   "body": {
+    "kind": "NumericAtom",
+    "signal": "speed",
+    "args": [
+     "v"
+    ],
+    "op": ">",
+    "value": 20.0
+   }
+  },
+  "latency_ms": 6969,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q057": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "NumericAtom",
+     "signal": "speed",
+     "args": [
+      "v"
+     ],
+     "op": "==",
+     "value": 1.4
+    }
+   }
+  },
+  "latency_ms": 9518,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q059": {
+  "success": false,
+  "query": null,
+  "latency_ms": 12407,
+  "errors": [
+   "No valid JSON in response"
+  ],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q060": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "c",
+     "type": "Cyclist"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "And",
+     "items": [
+      {
+       "kind": "EventAtom",
+       "name": "decelerating",
+       "args": [
+        "c"
+       ]
+      },
+      {
+       "kind": "EventAtom",
+       "name": "stop",
+       "args": [
+        "c"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "latency_ms": 10043,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q061": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    }
+   ],
+   "body": {
+    "kind": "Or",
+    "items": [
+     {
+      "kind": "EventAtom",
+      "name": "turn_left",
+      "args": [
+       "v"
+      ]
+     },
+     {
+      "kind": "EventAtom",
+      "name": "turn_right",
+      "args": [
+       "v"
+      ]
+     }
+    ]
+   }
+  },
+  "latency_ms": 7709,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q062": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "And",
+     "items": [
+      {
+       "kind": "EventAtom",
+       "name": "stop",
+       "args": [
+        "v"
+       ]
+      },
+      {
+       "kind": "Not",
+       "child": {
+        "kind": "EventAtom",
+        "name": "accelerating",
+        "args": [
+         "v"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  "latency_ms": 13583,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q063": {
+  "success": false,
+  "query": null,
+  "latency_ms": 8448,
+  "errors": [
+   "Invalid agent type 'Agent' for binding 'a'. Valid types: ['Cyclist', 'Pedestrian', 'Vehicle']"
+  ],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q064": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    }
+   ],
+   "body": {
+    "kind": "NumericAtom",
+    "signal": "speed",
+    "args": [
+     "v"
+    ],
+    "op": ">",
+    "value": 12.0
+   }
+  },
+  "latency_ms": 6217,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q065": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "And",
+     "items": [
+      {
+       "kind": "EventAtom",
+       "name": "decelerating",
+       "args": [
+        "v"
+       ]
+      },
+      {
+       "kind": "EventAtom",
+       "name": "accelerating",
+       "args": [
+        "v"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "latency_ms": 10613,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q066": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "And",
+     "items": [
+      {
+       "kind": "EventAtom",
+       "name": "moving",
+       "args": [
+        "v"
+       ]
+      },
+      {
+       "kind": "NumericAtom",
+       "signal": "speed",
+       "args": [
+        "v"
+       ],
+       "op": "<",
+       "value": 0.5
+      }
+     ]
+    }
+   }
+  },
+  "latency_ms": 11100,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q068": {
+  "success": false,
+  "query": null,
+  "latency_ms": 165703,
+  "errors": [
+   "No valid JSON in response"
+  ],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q069": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "c",
+     "type": "Cyclist"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "stop",
+    "args": [
+     "c"
+    ]
+   }
+  },
+  "latency_ms": 4783,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q070": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "And",
+     "items": [
+      {
+       "kind": "EventAtom",
+       "name": "decelerating",
+       "args": [
+        "v"
+       ]
+      },
+      {
+       "kind": "Not",
+       "child": {
+        "kind": "EventAtom",
+        "name": "stop",
+        "args": [
+         "v"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  "latency_ms": 14191,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q071": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "moving",
+    "args": [
+     "p"
+    ]
+   }
+  },
+  "latency_ms": 5948,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q072": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "EventAtom",
+     "name": "turn_left",
+     "args": [
+      "v"
+     ]
+    }
+   }
+  },
+  "latency_ms": 8670,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q073": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "c",
+     "type": "Cyclist"
+    }
+   ],
+   "body": {
+    "kind": "Until",
+    "interval": [
+     0,
+     30.0
+    ],
+    "left": {
+     "kind": "EventAtom",
+     "name": "moving",
+     "args": [
+      "c"
+     ]
+    },
+    "right": {
+     "kind": "EventAtom",
+     "name": "stop",
+     "args": [
+      "c"
+     ]
+    }
+   }
+  },
+  "latency_ms": 10039,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q074": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "And",
+     "items": [
+      {
+       "kind": "EventAtom",
+       "name": "stop",
+       "args": [
+        "v"
+       ]
+      },
+      {
+       "kind": "Eventually",
+       "interval": [
+        0,
+        3.0
+       ],
+       "child": {
+        "kind": "EventAtom",
+        "name": "moving",
+        "args": [
+         "v"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  "latency_ms": 12008,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q075": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "leave_pedwait",
+    "args": [
+     "p"
+    ]
+   }
+  },
+  "latency_ms": 5176,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q077": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    },
+    {
+     "name": "c",
+     "type": "Cyclist"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "p",
+     "right": "c"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "RelationalAtom",
+     "predicate": "near",
+     "args": [
+      "p",
+      "c"
+     ]
+    }
+   }
+  },
+  "latency_ms": 12412,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q078": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v1",
+     "type": "Vehicle"
+    },
+    {
+     "name": "v2",
+     "type": "Vehicle"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "v1",
+     "right": "v2"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "RelationalAtom",
+     "predicate": "near",
+     "args": [
+      "v1",
+      "v2"
+     ]
+    }
+   }
+  },
+  "latency_ms": 14618,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q079": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    },
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "v",
+     "right": "p"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "RelationalAtom",
+     "predicate": "approaching",
+     "args": [
+      "v",
+      "p"
+     ]
+    }
+   }
+  },
+  "latency_ms": 13952,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q080": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    },
+    {
+     "name": "c",
+     "type": "Cyclist"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "v",
+     "right": "c"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "RelationalAtom",
+     "predicate": "approaching",
+     "args": [
+      "v",
+      "c"
+     ]
+    }
+   }
+  },
+  "latency_ms": 11469,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q081": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v1",
+     "type": "Vehicle"
+    },
+    {
+     "name": "v2",
+     "type": "Vehicle"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "v1",
+     "right": "v2"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "RelationalAtom",
+     "predicate": "ahead_of",
+     "args": [
+      "v1",
+      "v2"
+     ]
+    }
+   }
+  },
+  "latency_ms": 11961,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q082": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "c",
+     "type": "Cyclist"
+    },
+    {
+     "name": "v",
+     "type": "Vehicle"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "c",
+     "right": "v"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "RelationalAtom",
+     "predicate": "ahead_of",
+     "args": [
+      "c",
+      "v"
+     ]
+    }
+   }
+  },
+  "latency_ms": 12545,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q083": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v1",
+     "type": "Vehicle"
+    },
+    {
+     "name": "v2",
+     "type": "Vehicle"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "v1",
+     "right": "v2"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "EventAtom",
+     "name": "follow_geom",
+     "args": [
+      "v1",
+      "v2"
+     ]
+    }
+   }
+  },
+  "latency_ms": 13988,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q084": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    },
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "v",
+     "right": "p"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "RelationalAtom",
+     "predicate": "near",
+     "args": [
+      "v",
+      "p"
+     ]
+    }
+   }
+  },
+  "latency_ms": 13450,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q086": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    },
+    {
+     "name": "v",
+     "type": "Vehicle"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "p",
+     "right": "v"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "RelationalAtom",
+     "predicate": "approaching",
+     "args": [
+      "p",
+      "v"
+     ]
+    }
+   }
+  },
+  "latency_ms": 10839,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q087": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "c",
+     "type": "Cyclist"
+    },
+    {
+     "name": "v",
+     "type": "Vehicle"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "c",
+     "right": "v"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "RelationalAtom",
+     "predicate": "approaching",
+     "args": [
+      "c",
+      "v"
+     ]
+    }
+   }
+  },
+  "latency_ms": 11486,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q088": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "p1",
+     "type": "Pedestrian"
+    },
+    {
+     "name": "p2",
+     "type": "Pedestrian"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "p1",
+     "right": "p2"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "RelationalAtom",
+     "predicate": "near",
+     "args": [
+      "p1",
+      "p2"
+     ]
+    }
+   }
+  },
+  "latency_ms": 13366,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q089": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    },
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "v",
+     "right": "p"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "RelationalAtom",
+     "predicate": "behind",
+     "args": [
+      "v",
+      "p"
+     ]
+    }
+   }
+  },
+  "latency_ms": 14119,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q090": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "c",
+     "type": "Cyclist"
+    },
+    {
+     "name": "v",
+     "type": "Vehicle"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "c",
+     "right": "v"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "EventAtom",
+     "name": "follow_geom",
+     "args": [
+      "c",
+      "v"
+     ]
+    }
+   }
+  },
+  "latency_ms": 13754,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q091": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v1",
+     "type": "Vehicle"
+    },
+    {
+     "name": "v2",
+     "type": "Vehicle"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "v1",
+     "right": "v2"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "RelationalAtom",
+     "predicate": "ahead_of",
+     "args": [
+      "v2",
+      "v1"
+     ]
+    }
+   }
+  },
+  "latency_ms": 11584,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q092": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v1",
+     "type": "Vehicle"
+    },
+    {
+     "name": "v2",
+     "type": "Vehicle"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "v1",
+     "right": "v2"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "RelationalAtom",
+     "predicate": "ahead_of",
+     "args": [
+      "v2",
+      "v1"
+     ]
+    }
+   }
+  },
+  "latency_ms": 11509,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q093": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    },
+    {
+     "name": "v",
+     "type": "Vehicle"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "p",
+     "right": "v"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "RelationalAtom",
+     "predicate": "behind",
+     "args": [
+      "p",
+      "v"
+     ]
+    }
+   }
+  },
+  "latency_ms": 12352,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q095": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    },
+    {
+     "name": "c",
+     "type": "Cyclist"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "v",
+     "right": "c"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "EventAtom",
+     "name": "follow_geom",
+     "args": [
+      "v",
+      "c"
+     ]
+    }
+   }
+  },
+  "latency_ms": 13770,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q096": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    },
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "v",
+     "right": "p"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "RelationalAtom",
+     "predicate": "ahead_of",
+     "args": [
+      "v",
+      "p"
+     ]
+    }
+   }
+  },
+  "latency_ms": 11839,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q097": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "c1",
+     "type": "Cyclist"
+    },
+    {
+     "name": "c2",
+     "type": "Cyclist"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "c1",
+     "right": "c2"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "RelationalAtom",
+     "predicate": "near",
+     "args": [
+      "c1",
+      "c2"
+     ]
+    }
+   }
+  },
+  "latency_ms": 12457,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q098": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    },
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "v",
+     "right": "p"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "And",
+     "items": [
+      {
+       "kind": "RelationalAtom",
+       "predicate": "near",
+       "args": [
+        "v",
+        "p"
+       ]
+      },
+      {
+       "kind": "NumericAtom",
+       "signal": "distance",
+       "args": [
+        "v",
+        "p"
+       ],
+       "op": "<",
+       "value": 20.0
+      }
+     ]
+    }
+   }
+  },
+  "latency_ms": 17707,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q099": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    },
+    {
+     "name": "v",
+     "type": "Vehicle"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "p",
+     "right": "v"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "RelationalAtom",
+     "predicate": "ahead_of",
+     "args": [
+      "p",
+      "v"
+     ]
+    }
+   }
+  },
+  "latency_ms": 13808,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q100": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    },
+    {
+     "name": "c",
+     "type": "Cyclist"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "v",
+     "right": "c"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "RelationalAtom",
+     "predicate": "behind",
+     "args": [
+      "v",
+      "c"
+     ]
+    }
+   }
+  },
+  "latency_ms": 11532,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q101": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "c",
+     "type": "Cyclist"
+    },
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "c",
+     "right": "p"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "RelationalAtom",
+     "predicate": "ahead_of",
+     "args": [
+      "c",
+      "p"
+     ]
+    }
+   }
+  },
+  "latency_ms": 11625,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q102": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    },
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "v",
+     "right": "p"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "And",
+     "items": [
+      {
+       "kind": "RelationalAtom",
+       "predicate": "near",
+       "args": [
+        "v",
+        "p"
+       ]
+      },
+      {
+       "kind": "NumericAtom",
+       "signal": "distance",
+       "args": [
+        "v",
+        "p"
+       ],
+       "op": "<",
+       "value": 1.0
+      }
+     ]
+    }
+   }
+  },
+  "latency_ms": 18012,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q104": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    },
+    {
+     "name": "v",
+     "type": "Vehicle"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "p",
+     "right": "v"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "RelationalAtom",
+     "predicate": "ahead_of",
+     "args": [
+      "p",
+      "v"
+     ]
+    }
+   }
+  },
+  "latency_ms": 13945,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q105": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "c",
+     "type": "Cyclist"
+    },
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "c",
+     "right": "p"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "And",
+     "items": [
+      {
+       "kind": "RelationalAtom",
+       "predicate": "near",
+       "args": [
+        "c",
+        "p"
+       ]
+      },
+      {
+       "kind": "NumericAtom",
+       "signal": "distance",
+       "args": [
+        "c",
+        "p"
+       ],
+       "op": "<",
+       "value": 3.0
+      }
+     ]
+    }
+   }
+  },
+  "latency_ms": 17416,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q106": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    },
+    {
+     "name": "c",
+     "type": "Cyclist"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "v",
+     "right": "c"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "RelationalAtom",
+     "predicate": "approaching",
+     "args": [
+      "v",
+      "c"
+     ]
+    }
+   }
+  },
+  "latency_ms": 11264,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q107": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "c1",
+     "type": "Cyclist"
+    },
+    {
+     "name": "c2",
+     "type": "Cyclist"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "c1",
+     "right": "c2"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "RelationalAtom",
+     "predicate": "behind",
+     "args": [
+      "c1",
+      "c2"
+     ]
+    }
+   }
+  },
+  "latency_ms": 12665,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q108": {
+  "success": false,
+  "query": null,
+  "latency_ms": 24918,
+  "errors": [
+   "Unknown relational predicate: 'distance'",
+   "Unknown relational predicate: 'ttc'"
+  ],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q109": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    },
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "v",
+     "right": "p"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "EventAtom",
+     "name": "follow_geom",
+     "args": [
+      "v",
+      "p"
+     ]
+    }
+   }
+  },
+  "latency_ms": 11178,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q110": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    },
+    {
+     "name": "v",
+     "type": "Vehicle"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "p",
+     "right": "v"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "RelationalAtom",
+     "predicate": "ahead_of",
+     "args": [
+      "p",
+      "v"
+     ]
+    }
+   }
+  },
+  "latency_ms": 10101,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q111": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    },
+    {
+     "name": "c",
+     "type": "Cyclist"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "p",
+     "right": "c"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "RelationalAtom",
+     "predicate": "approaching",
+     "args": [
+      "p",
+      "c"
+     ]
+    }
+   }
+  },
+  "latency_ms": 11757,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q113": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    },
+    {
+     "name": "c",
+     "type": "Cyclist"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "v",
+     "right": "c"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "RelationalAtom",
+     "predicate": "near",
+     "args": [
+      "v",
+      "c"
+     ]
+    }
+   }
+  },
+  "latency_ms": 12632,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q114": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    },
+    {
+     "name": "c",
+     "type": "Cyclist"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "p",
+     "right": "c"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "And",
+     "items": [
+      {
+       "kind": "RelationalAtom",
+       "predicate": "follow",
+       "args": [
+        "p",
+        "c"
+       ]
+      },
+      {
+       "kind": "EventAtom",
+       "name": "moving",
+       "args": [
+        "p"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "latency_ms": 18057,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q115": {
+  "success": false,
+  "query": null,
+  "latency_ms": 14170,
+  "errors": [
+   "No valid JSON in response"
+  ],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q116": {
+  "success": false,
+  "query": null,
+  "latency_ms": 10551,
+  "errors": [
+   "Invalid agent type 'Agent' for binding 'a'. Valid types: ['Cyclist', 'Pedestrian', 'Vehicle']"
+  ],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q117": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "c",
+     "type": "Cyclist"
+    },
+    {
+     "name": "v",
+     "type": "Vehicle"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "c",
+     "right": "v"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "RelationalAtom",
+     "predicate": "near",
+     "args": [
+      "c",
+      "v"
+     ]
+    }
+   }
+  },
+  "latency_ms": 9221,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q118": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    },
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "v",
+     "right": "p"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "RelationalAtom",
+     "predicate": "near",
+     "args": [
+      "v",
+      "p"
+     ]
+    }
+   }
+  },
+  "latency_ms": 10374,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q119": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "c",
+     "type": "Cyclist"
+    },
+    {
+     "name": "v",
+     "type": "Vehicle"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "c",
+     "right": "v"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "RelationalAtom",
+     "predicate": "ahead_of",
+     "args": [
+      "c",
+      "v"
+     ]
+    }
+   }
+  },
+  "latency_ms": 13836,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q120": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v1",
+     "type": "Vehicle"
+    },
+    {
+     "name": "v2",
+     "type": "Vehicle"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "v1",
+     "right": "v2"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "And",
+     "items": [
+      {
+       "kind": "RelationalAtom",
+       "predicate": "follow",
+       "args": [
+        "v1",
+        "v2"
+       ]
+      },
+      {
+       "kind": "RelationalAtom",
+       "predicate": "approaching",
+       "args": [
+        "v1",
+        "v2"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "latency_ms": 19789,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q122": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "c",
+     "type": "Cyclist"
+    },
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "c",
+     "right": "p"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "EventAtom",
+     "name": "near_miss",
+     "args": [
+      "c",
+      "p"
+     ]
+    }
+   }
+  },
+  "latency_ms": 13141,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q123": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "c",
+     "type": "Cyclist"
+    },
+    {
+     "name": "v",
+     "type": "Vehicle"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "c",
+     "right": "v"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "RelationalAtom",
+     "predicate": "conflict_proximity",
+     "args": [
+      "c",
+      "v"
+     ]
+    }
+   }
+  },
+  "latency_ms": 12017,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q124": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    },
+    {
+     "name": "c",
+     "type": "Cyclist"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "v",
+     "right": "c"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "And",
+     "items": [
+      {
+       "kind": "EventAtom",
+       "name": "hard_brake",
+       "args": [
+        "v"
+       ]
+      },
+      {
+       "kind": "RelationalAtom",
+       "predicate": "near",
+       "args": [
+        "v",
+        "c"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "latency_ms": 13890,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q125": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v1",
+     "type": "Vehicle"
+    },
+    {
+     "name": "v2",
+     "type": "Vehicle"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "v1",
+     "right": "v2"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "RelationalAtom",
+     "predicate": "conflict_proximity",
+     "args": [
+      "v1",
+      "v2"
+     ]
+    }
+   }
+  },
+  "latency_ms": 14413,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q126": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v1",
+     "type": "Vehicle"
+    },
+    {
+     "name": "v2",
+     "type": "Vehicle"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "v1",
+     "right": "v2"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "And",
+     "items": [
+      {
+       "kind": "EventAtom",
+       "name": "hard_brake",
+       "args": [
+        "v1"
+       ]
+      },
+      {
+       "kind": "RelationalAtom",
+       "predicate": "near",
+       "args": [
+        "v1",
+        "v2"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "latency_ms": 18816,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q127": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    },
+    {
+     "name": "v",
+     "type": "Vehicle"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "p",
+     "right": "v"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "RelationalAtom",
+     "predicate": "near",
+     "args": [
+      "p",
+      "v"
+     ]
+    }
+   }
+  },
+  "latency_ms": 14058,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q128": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    },
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "v",
+     "right": "p"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "EventAtom",
+     "name": "near_miss",
+     "args": [
+      "v",
+      "p"
+     ]
+    }
+   }
+  },
+  "latency_ms": 10675,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q129": {
+  "success": false,
+  "query": null,
+  "latency_ms": 13108,
+  "errors": [
+   "Unknown relational predicate: 'distance'"
+  ],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q131": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    },
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "v",
+     "right": "p"
+    }
+   ],
+   "body": {
+    "kind": "Until",
+    "interval": [
+     0,
+     30.0
+    ],
+    "left": {
+     "kind": "RelationalAtom",
+     "predicate": "approaching",
+     "args": [
+      "v",
+      "p"
+     ]
+    },
+    "right": {
+     "kind": "EventAtom",
+     "name": "hard_brake",
+     "args": [
+      "v"
+     ]
+    }
+   }
+  },
+  "latency_ms": 13714,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q132": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    },
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "v",
+     "right": "p"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "And",
+     "items": [
+      {
+       "kind": "RelationalAtom",
+       "predicate": "near",
+       "args": [
+        "v",
+        "p"
+       ]
+      },
+      {
+       "kind": "EventAtom",
+       "name": "decelerating",
+       "args": [
+        "v"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "latency_ms": 18824,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q133": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v1",
+     "type": "Vehicle"
+    },
+    {
+     "name": "v2",
+     "type": "Vehicle"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "v1",
+     "right": "v2"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "RelationalAtom",
+     "predicate": "conflict_proximity",
+     "args": [
+      "v1",
+      "v2"
+     ]
+    }
+   }
+  },
+  "latency_ms": 15434,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q134": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v1",
+     "type": "Vehicle"
+    },
+    {
+     "name": "v2",
+     "type": "Vehicle"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "v1",
+     "right": "v2"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "And",
+     "items": [
+      {
+       "kind": "RelationalAtom",
+       "predicate": "approaching",
+       "args": [
+        "v1",
+        "v2"
+       ]
+      },
+      {
+       "kind": "NumericAtom",
+       "signal": "closing_speed",
+       "args": [
+        "v1",
+        "v2"
+       ],
+       "op": ">",
+       "value": 5.0
+      }
+     ]
+    }
+   }
+  },
+  "latency_ms": 17756,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q135": {
+  "success": false,
+  "query": null,
+  "latency_ms": 10661,
+  "errors": [
+   "Invalid agent type 'Agent' for binding 'a'. Valid types: ['Cyclist', 'Pedestrian', 'Vehicle']"
+  ],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q136": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "c",
+     "type": "Cyclist"
+    },
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "c",
+     "right": "p"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "EventAtom",
+     "name": "near_miss",
+     "args": [
+      "c",
+      "p"
+     ]
+    }
+   }
+  },
+  "latency_ms": 12373,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q137": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    },
+    {
+     "name": "c",
+     "type": "Cyclist"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "v",
+     "right": "c"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "And",
+     "items": [
+      {
+       "kind": "EventAtom",
+       "name": "hard_brake",
+       "args": [
+        "v"
+       ]
+      },
+      {
+       "kind": "RelationalAtom",
+       "predicate": "near",
+       "args": [
+        "v",
+        "c"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "latency_ms": 18128,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q138": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    },
+    {
+     "name": "v",
+     "type": "Vehicle"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "p",
+     "right": "v"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "RelationalAtom",
+     "predicate": "conflict_proximity",
+     "args": [
+      "p",
+      "v"
+     ]
+    }
+   }
+  },
+  "latency_ms": 13718,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q140": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    },
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "v",
+     "right": "p"
+    }
+   ],
+   "body": {
+    "kind": "Until",
+    "interval": [
+     0,
+     30.0
+    ],
+    "left": {
+     "kind": "EventAtom",
+     "name": "hard_brake",
+     "args": [
+      "v"
+     ]
+    },
+    "right": {
+     "kind": "RelationalAtom",
+     "predicate": "near",
+     "args": [
+      "v",
+      "p"
+     ]
+    }
+   }
+  },
+  "latency_ms": 13580,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q141": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    },
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "v",
+     "right": "p"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "And",
+     "items": [
+      {
+       "kind": "NumericAtom",
+       "signal": "distance",
+       "args": [
+        "v",
+        "p"
+       ],
+       "op": "<",
+       "value": 5.0
+      },
+      {
+       "kind": "EventAtom",
+       "name": "moving",
+       "args": [
+        "v"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "latency_ms": 15193,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q142": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v1",
+     "type": "Vehicle"
+    },
+    {
+     "name": "v2",
+     "type": "Vehicle"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "v1",
+     "right": "v2"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "EventAtom",
+     "name": "near_miss",
+     "args": [
+      "v1",
+      "v2"
+     ]
+    }
+   }
+  },
+  "latency_ms": 14440,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q143": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "c",
+     "type": "Cyclist"
+    },
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "c",
+     "right": "p"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "near_miss",
+    "args": [
+     "c",
+     "p"
+    ]
+   }
+  },
+  "latency_ms": 10948,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q144": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    },
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "v",
+     "right": "p"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "And",
+     "items": [
+      {
+       "kind": "RelationalAtom",
+       "predicate": "approaching",
+       "args": [
+        "v",
+        "p"
+       ]
+      },
+      {
+       "kind": "EventAtom",
+       "name": "stop",
+       "args": [
+        "p"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "latency_ms": 15019,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q145": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    },
+    {
+     "name": "v",
+     "type": "Vehicle"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "p",
+     "right": "v"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "And",
+     "items": [
+      {
+       "kind": "MapAtom",
+       "predicate": "in_crosswalk",
+       "args": [
+        "p"
+       ]
+      },
+      {
+       "kind": "RelationalAtom",
+       "predicate": "approaching",
+       "args": [
+        "p",
+        "v"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "latency_ms": 14663,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q146": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    },
+    {
+     "name": "c",
+     "type": "Cyclist"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "v",
+     "right": "c"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "RelationalAtom",
+     "predicate": "conflict_proximity",
+     "args": [
+      "v",
+      "c"
+     ]
+    }
+   }
+  },
+  "latency_ms": 14031,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q147": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v1",
+     "type": "Vehicle"
+    },
+    {
+     "name": "v2",
+     "type": "Vehicle"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "v1",
+     "right": "v2"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "RelationalAtom",
+     "predicate": "near",
+     "args": [
+      "v1",
+      "v2"
+     ]
+    }
+   }
+  },
+  "latency_ms": 14481,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q149": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    },
+    {
+     "name": "v",
+     "type": "Vehicle"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "p",
+     "right": "v"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "And",
+     "items": [
+      {
+       "kind": "RelationalAtom",
+       "predicate": "approaching",
+       "args": [
+        "p",
+        "v"
+       ]
+      },
+      {
+       "kind": "EventAtom",
+       "name": "moving",
+       "args": [
+        "v"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "latency_ms": 15268,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q150": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "c1",
+     "type": "Cyclist"
+    },
+    {
+     "name": "c2",
+     "type": "Cyclist"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "c1",
+     "right": "c2"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "RelationalAtom",
+     "predicate": "conflict_proximity",
+     "args": [
+      "c1",
+      "c2"
+     ]
+    }
+   }
+  },
+  "latency_ms": 10444,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q151": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    },
+    {
+     "name": "c",
+     "type": "Cyclist"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "v",
+     "right": "c"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "near_miss",
+    "args": [
+     "v",
+     "c"
+    ]
+   }
+  },
+  "latency_ms": 8212,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q152": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    },
+    {
+     "name": "v",
+     "type": "Vehicle"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "p",
+     "right": "v"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "And",
+     "items": [
+      {
+       "kind": "NumericAtom",
+       "signal": "distance",
+       "args": [
+        "p",
+        "v"
+       ],
+       "op": "<",
+       "value": 3.0
+      },
+      {
+       "kind": "NumericAtom",
+       "signal": "speed",
+       "args": [
+        "v"
+       ],
+       "op": ">",
+       "value": 5.0
+      }
+     ]
+    }
+   }
+  },
+  "latency_ms": 20657,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q153": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    },
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "v",
+     "right": "p"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "And",
+     "items": [
+      {
+       "kind": "RelationalAtom",
+       "predicate": "near",
+       "args": [
+        "v",
+        "p"
+       ]
+      },
+      {
+       "kind": "NumericAtom",
+       "signal": "closing_speed",
+       "args": [
+        "v",
+        "p"
+       ],
+       "op": "<",
+       "value": 0.0
+      }
+     ]
+    }
+   }
+  },
+  "latency_ms": 17653,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q154": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v1",
+     "type": "Vehicle"
+    },
+    {
+     "name": "v2",
+     "type": "Vehicle"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "v1",
+     "right": "v2"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "RelationalAtom",
+     "predicate": "conflict_proximity",
+     "args": [
+      "v1",
+      "v2"
+     ]
+    }
+   }
+  },
+  "latency_ms": 12030,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q155": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v1",
+     "type": "Vehicle"
+    },
+    {
+     "name": "v2",
+     "type": "Vehicle"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "v1",
+     "right": "v2"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "And",
+     "items": [
+      {
+       "kind": "NumericAtom",
+       "signal": "speed",
+       "args": [
+        "v1"
+       ],
+       "op": ">",
+       "value": 5.0
+      },
+      {
+       "kind": "RelationalAtom",
+       "predicate": "near",
+       "args": [
+        "v1",
+        "v2"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "latency_ms": 18973,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q156": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    },
+    {
+     "name": "v",
+     "type": "Vehicle"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "p",
+     "right": "v"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "And",
+     "items": [
+      {
+       "kind": "RelationalAtom",
+       "predicate": "near",
+       "args": [
+        "p",
+        "v"
+       ]
+      },
+      {
+       "kind": "EventAtom",
+       "name": "decelerating",
+       "args": [
+        "v"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "latency_ms": 16759,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q158": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    },
+    {
+     "name": "v",
+     "type": "Vehicle"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "p",
+     "right": "v"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "RelationalAtom",
+     "predicate": "conflict_proximity",
+     "args": [
+      "p",
+      "v"
+     ]
+    }
+   }
+  },
+  "latency_ms": 11442,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q159": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "c",
+     "type": "Cyclist"
+    },
+    {
+     "name": "v",
+     "type": "Vehicle"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "c",
+     "right": "v"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "And",
+     "items": [
+      {
+       "kind": "EventAtom",
+       "name": "decelerating",
+       "args": [
+        "c"
+       ]
+      },
+      {
+       "kind": "RelationalAtom",
+       "predicate": "near",
+       "args": [
+        "c",
+        "v"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "latency_ms": 15384,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q160": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    },
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "v",
+     "right": "p"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "EventAtom",
+     "name": "near_miss",
+     "args": [
+      "v",
+      "p"
+     ]
+    }
+   }
+  },
+  "latency_ms": 13385,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q161": {
+  "success": false,
+  "query": null,
+  "latency_ms": 14688,
+  "errors": [
+   "Invalid agent type 'Agent' for binding 'a1'. Valid types: ['Cyclist', 'Pedestrian', 'Vehicle']",
+   "Invalid agent type 'Agent' for binding 'a2'. Valid types: ['Cyclist', 'Pedestrian', 'Vehicle']"
+  ],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q162": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v1",
+     "type": "Vehicle"
+    },
+    {
+     "name": "v2",
+     "type": "Vehicle"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "v1",
+     "right": "v2"
+    }
+   ],
+   "body": {
+    "kind": "Until",
+    "interval": [
+     0,
+     30.0
+    ],
+    "left": {
+     "kind": "EventAtom",
+     "name": "hard_brake",
+     "args": [
+      "v1"
+     ]
+    },
+    "right": {
+     "kind": "RelationalAtom",
+     "predicate": "follow",
+     "args": [
+      "v2",
+      "v1"
+     ]
+    }
+   }
+  },
+  "latency_ms": 14061,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q163": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    },
+    {
+     "name": "c",
+     "type": "Cyclist"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "p",
+     "right": "c"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "And",
+     "items": [
+      {
+       "kind": "EventAtom",
+       "name": "moving",
+       "args": [
+        "c"
+       ]
+      },
+      {
+       "kind": "RelationalAtom",
+       "predicate": "near",
+       "args": [
+        "p",
+        "c"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "latency_ms": 13789,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q164": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v1",
+     "type": "Vehicle"
+    },
+    {
+     "name": "v2",
+     "type": "Vehicle"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "v1",
+     "right": "v2"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "And",
+     "items": [
+      {
+       "kind": "EventAtom",
+       "name": "hard_brake",
+       "args": [
+        "v1"
+       ]
+      },
+      {
+       "kind": "RelationalAtom",
+       "predicate": "follow",
+       "args": [
+        "v1",
+        "v2"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "latency_ms": 17186,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q165": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    },
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "v",
+     "right": "p"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "near_miss",
+    "args": [
+     "v",
+     "p"
+    ]
+   }
+  },
+  "latency_ms": 10803,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q167": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "And",
+     "items": [
+      {
+       "kind": "EventAtom",
+       "name": "accelerating",
+       "args": [
+        "v"
+       ]
+      },
+      {
+       "kind": "EventAtom",
+       "name": "decelerating",
+       "args": [
+        "v"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "latency_ms": 13018,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q168": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    }
+   ],
+   "body": {
+    "kind": "Until",
+    "interval": [
+     0,
+     30.0
+    ],
+    "left": {
+     "kind": "EventAtom",
+     "name": "turn_right",
+     "args": [
+      "v"
+     ]
+    },
+    "right": {
+     "kind": "EventAtom",
+     "name": "stop",
+     "args": [
+      "v"
+     ]
+    }
+   }
+  },
+  "latency_ms": 9329,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q169": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "And",
+     "items": [
+      {
+       "kind": "EventAtom",
+       "name": "stop",
+       "args": [
+        "p"
+       ]
+      },
+      {
+       "kind": "Eventually",
+       "interval": [
+        0,
+        30.0
+       ],
+       "child": {
+        "kind": "EventAtom",
+        "name": "moving",
+        "args": [
+         "p"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  "latency_ms": 11884,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q170": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "c",
+     "type": "Cyclist"
+    }
+   ],
+   "body": {
+    "kind": "Until",
+    "interval": [
+     0,
+     30.0
+    ],
+    "left": {
+     "kind": "EventAtom",
+     "name": "moving",
+     "args": [
+      "c"
+     ]
+    },
+    "right": {
+     "kind": "EventAtom",
+     "name": "hard_brake",
+     "args": [
+      "c"
+     ]
+    }
+   }
+  },
+  "latency_ms": 8996,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q171": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    },
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "v",
+     "right": "p"
+    }
+   ],
+   "body": {
+    "kind": "Until",
+    "interval": [
+     0,
+     30.0
+    ],
+    "left": {
+     "kind": "EventAtom",
+     "name": "hard_brake",
+     "args": [
+      "v"
+     ]
+    },
+    "right": {
+     "kind": "RelationalAtom",
+     "predicate": "near",
+     "args": [
+      "p",
+      "v"
+     ]
+    }
+   }
+  },
+  "latency_ms": 16520,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q172": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    }
+   ],
+   "body": {
+    "kind": "Until",
+    "interval": [
+     0,
+     30.0
+    ],
+    "left": {
+     "kind": "EventAtom",
+     "name": "moving",
+     "args": [
+      "p"
+     ]
+    },
+    "right": {
+     "kind": "EventAtom",
+     "name": "stop",
+     "args": [
+      "p"
+     ]
+    }
+   }
+  },
+  "latency_ms": 11410,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q173": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    },
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "v",
+     "right": "p"
+    }
+   ],
+   "body": {
+    "kind": "Until",
+    "interval": [
+     0,
+     30.0
+    ],
+    "left": {
+     "kind": "EventAtom",
+     "name": "moving",
+     "args": [
+      "v"
+     ]
+    },
+    "right": {
+     "kind": "EventAtom",
+     "name": "cross_from_sidewalk",
+     "args": [
+      "p"
+     ]
+    }
+   }
+  },
+  "latency_ms": 15307,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q174": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "And",
+     "items": [
+      {
+       "kind": "EventAtom",
+       "name": "stop",
+       "args": [
+        "v"
+       ]
+      },
+      {
+       "kind": "Always",
+       "interval": [
+        0,
+        4.0
+       ],
+       "child": {
+        "kind": "EventAtom",
+        "name": "stop",
+        "args": [
+         "v"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  "latency_ms": 10016,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q176": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "c",
+     "type": "Cyclist"
+    }
+   ],
+   "body": {
+    "kind": "Until",
+    "interval": [
+     0,
+     30.0
+    ],
+    "left": {
+     "kind": "EventAtom",
+     "name": "decelerating",
+     "args": [
+      "c"
+     ]
+    },
+    "right": {
+     "kind": "EventAtom",
+     "name": "stop",
+     "args": [
+      "c"
+     ]
+    }
+   }
+  },
+  "latency_ms": 9376,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q177": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "And",
+     "items": [
+      {
+       "kind": "EventAtom",
+       "name": "hard_brake",
+       "args": [
+        "v"
+       ]
+      },
+      {
+       "kind": "Eventually",
+       "interval": [
+        0,
+        30.0
+       ],
+       "child": {
+        "kind": "EventAtom",
+        "name": "accelerating",
+        "args": [
+         "v"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  "latency_ms": 10460,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q178": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    },
+    {
+     "name": "v",
+     "type": "Vehicle"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "p",
+     "right": "v"
+    }
+   ],
+   "body": {
+    "kind": "Until",
+    "interval": [
+     0,
+     30.0
+    ],
+    "left": {
+     "kind": "MapAtom",
+     "predicate": "in_pedwait",
+     "args": [
+      "p"
+     ]
+    },
+    "right": {
+     "kind": "RelationalAtom",
+     "predicate": "near",
+     "args": [
+      "p",
+      "v"
+     ]
+    }
+   }
+  },
+  "latency_ms": 15474,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q179": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    },
+    {
+     "name": "c",
+     "type": "Cyclist"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "v",
+     "right": "c"
+    }
+   ],
+   "body": {
+    "kind": "Until",
+    "interval": [
+     0,
+     30.0
+    ],
+    "left": {
+     "kind": "RelationalAtom",
+     "predicate": "approaching",
+     "args": [
+      "v",
+      "c"
+     ]
+    },
+    "right": {
+     "kind": "EventAtom",
+     "name": "hard_brake",
+     "args": [
+      "v"
+     ]
+    }
+   }
+  },
+  "latency_ms": 16788,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q180": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    }
+   ],
+   "body": {
+    "kind": "Until",
+    "interval": [
+     0,
+     30.0
+    ],
+    "left": {
+     "kind": "EventAtom",
+     "name": "turn_left",
+     "args": [
+      "v"
+     ]
+    },
+    "right": {
+     "kind": "EventAtom",
+     "name": "decelerating",
+     "args": [
+      "v"
+     ]
+    }
+   }
+  },
+  "latency_ms": 11947,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q181": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    },
+    {
+     "name": "v",
+     "type": "Vehicle"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "p",
+     "right": "v"
+    }
+   ],
+   "body": {
+    "kind": "Until",
+    "interval": [
+     0,
+     30.0
+    ],
+    "left": {
+     "kind": "MapAtom",
+     "predicate": "in_pedwait",
+     "args": [
+      "p"
+     ]
+    },
+    "right": {
+     "kind": "EventAtom",
+     "name": "stop",
+     "args": [
+      "v"
+     ]
+    }
+   }
+  },
+  "latency_ms": 12346,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q182": {
+  "success": false,
+  "query": null,
+  "latency_ms": 9524,
+  "errors": [
+   "Deserialization: Unknown formula kind: 'Interval'"
+  ],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q183": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v1",
+     "type": "Vehicle"
+    },
+    {
+     "name": "v2",
+     "type": "Vehicle"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "v1",
+     "right": "v2"
+    }
+   ],
+   "body": {
+    "kind": "Until",
+    "interval": [
+     0,
+     30.0
+    ],
+    "left": {
+     "kind": "EventAtom",
+     "name": "stop",
+     "args": [
+      "v1"
+     ]
+    },
+    "right": {
+     "kind": "EventAtom",
+     "name": "stop",
+     "args": [
+      "v2"
+     ]
+    }
+   }
+  },
+  "latency_ms": 13969,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q185": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    }
+   ],
+   "body": {
+    "kind": "Until",
+    "interval": [
+     0,
+     30.0
+    ],
+    "left": {
+     "kind": "EventAtom",
+     "name": "turn_right",
+     "args": [
+      "v"
+     ]
+    },
+    "right": {
+     "kind": "EventAtom",
+     "name": "decelerating",
+     "args": [
+      "v"
+     ]
+    }
+   }
+  },
+  "latency_ms": 11986,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q186": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    },
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "v",
+     "right": "p"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "And",
+     "items": [
+      {
+       "kind": "RelationalAtom",
+       "predicate": "approaching",
+       "args": [
+        "v",
+        "p"
+       ]
+      },
+      {
+       "kind": "Eventually",
+       "interval": [
+        0,
+        30.0
+       ],
+       "child": {
+        "kind": "Not",
+        "child": {
+         "kind": "RelationalAtom",
+         "predicate": "approaching",
+         "args": [
+          "v",
+          "p"
+         ]
+        }
+       }
+      }
+     ]
+    }
+   }
+  },
+  "latency_ms": 22211,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q187": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "c",
+     "type": "Cyclist"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "Always",
+     "interval": [
+      0,
+      3.0
+     ],
+     "child": {
+      "kind": "EventAtom",
+      "name": "stop",
+      "args": [
+       "c"
+      ]
+     }
+    }
+   }
+  },
+  "latency_ms": 8948,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q188": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "And",
+     "items": [
+      {
+       "kind": "EventAtom",
+       "name": "hard_brake",
+       "args": [
+        "v"
+       ]
+      },
+      {
+       "kind": "Eventually",
+       "interval": [
+        0,
+        30.0
+       ],
+       "child": {
+        "kind": "EventAtom",
+        "name": "hard_brake",
+        "args": [
+         "v"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  "latency_ms": 10122,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q189": {
+  "success": false,
+  "query": null,
+  "latency_ms": 8207,
+  "errors": [
+   "No valid JSON in response"
+  ],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q190": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    },
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "v",
+     "right": "p"
+    }
+   ],
+   "body": {
+    "kind": "Until",
+    "interval": [
+     0,
+     30.0
+    ],
+    "left": {
+     "kind": "EventAtom",
+     "name": "moving",
+     "args": [
+      "v"
+     ]
+    },
+    "right": {
+     "kind": "EventAtom",
+     "name": "moving",
+     "args": [
+      "p"
+     ]
+    }
+   }
+  },
+  "latency_ms": 15246,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q191": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "And",
+     "items": [
+      {
+       "kind": "EventAtom",
+       "name": "hard_brake",
+       "args": [
+        "v"
+       ]
+      },
+      {
+       "kind": "EventAtom",
+       "name": "turn_left",
+       "args": [
+        "v"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "latency_ms": 13712,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q192": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "c",
+     "type": "Cyclist"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "And",
+     "items": [
+      {
+       "kind": "EventAtom",
+       "name": "stop",
+       "args": [
+        "c"
+       ]
+      },
+      {
+       "kind": "Eventually",
+       "interval": [
+        0,
+        3.0
+       ],
+       "child": {
+        "kind": "EventAtom",
+        "name": "moving",
+        "args": [
+         "c"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  "latency_ms": 13665,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q194": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    }
+   ],
+   "body": {
+    "kind": "Until",
+    "interval": [
+     0,
+     30.0
+    ],
+    "left": {
+     "kind": "EventAtom",
+     "name": "accelerating",
+     "args": [
+      "p"
+     ]
+    },
+    "right": {
+     "kind": "EventAtom",
+     "name": "decelerating",
+     "args": [
+      "p"
+     ]
+    }
+   }
+  },
+  "latency_ms": 10422,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q195": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "And",
+     "items": [
+      {
+       "kind": "EventAtom",
+       "name": "stop",
+       "args": [
+        "v"
+       ]
+      },
+      {
+       "kind": "Eventually",
+       "interval": [
+        0,
+        3.0
+       ],
+       "child": {
+        "kind": "EventAtom",
+        "name": "turn_left",
+        "args": [
+         "v"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  "latency_ms": 11068,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q196": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    },
+    {
+     "name": "v",
+     "type": "Vehicle"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "p",
+     "right": "v"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "And",
+     "items": [
+      {
+       "kind": "MapAtom",
+       "predicate": "in_crosswalk",
+       "args": [
+        "p"
+       ]
+      },
+      {
+       "kind": "RelationalAtom",
+       "predicate": "approaching",
+       "args": [
+        "p",
+        "v"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "latency_ms": 16514,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q197": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    }
+   ],
+   "body": {
+    "kind": "Until",
+    "interval": [
+     0,
+     30.0
+    ],
+    "left": {
+     "kind": "EventAtom",
+     "name": "turn_left",
+     "args": [
+      "v"
+     ]
+    },
+    "right": {
+     "kind": "EventAtom",
+     "name": "hard_brake",
+     "args": [
+      "v"
+     ]
+    }
+   }
+  },
+  "latency_ms": 11997,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q198": {
+  "success": false,
+  "query": null,
+  "latency_ms": 11575,
+  "errors": [
+   "No valid JSON in response"
+  ],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q199": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v1",
+     "type": "Vehicle"
+    },
+    {
+     "name": "v2",
+     "type": "Vehicle"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "v1",
+     "right": "v2"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "And",
+     "items": [
+      {
+       "kind": "EventAtom",
+       "name": "hard_brake",
+       "args": [
+        "v1"
+       ]
+      },
+      {
+       "kind": "EventAtom",
+       "name": "hard_brake",
+       "args": [
+        "v2"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "latency_ms": 15599,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q200": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "c",
+     "type": "Cyclist"
+    },
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "c",
+     "right": "p"
+    }
+   ],
+   "body": {
+    "kind": "Until",
+    "interval": [
+     0,
+     30.0
+    ],
+    "left": {
+     "kind": "RelationalAtom",
+     "predicate": "approaching",
+     "args": [
+      "c",
+      "p"
+     ]
+    },
+    "right": {
+     "kind": "EventAtom",
+     "name": "stop",
+     "args": [
+      "c"
+     ]
+    }
+   }
+  },
+  "latency_ms": 13024,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q201": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "And",
+     "items": [
+      {
+       "kind": "EventAtom",
+       "name": "turn_left",
+       "args": [
+        "v"
+       ]
+      },
+      {
+       "kind": "EventAtom",
+       "name": "decelerating",
+       "args": [
+        "v"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "latency_ms": 10301,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q203": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v1",
+     "type": "Vehicle"
+    },
+    {
+     "name": "v2",
+     "type": "Vehicle"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "v1",
+     "right": "v2"
+    }
+   ],
+   "body": {
+    "kind": "Until",
+    "interval": [
+     0,
+     30.0
+    ],
+    "left": {
+     "kind": "EventAtom",
+     "name": "stop",
+     "args": [
+      "v1"
+     ]
+    },
+    "right": {
+     "kind": "RelationalAtom",
+     "predicate": "approaching",
+     "args": [
+      "v2",
+      "v1"
+     ]
+    }
+   }
+  },
+  "latency_ms": 17766,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q204": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "c",
+     "type": "Cyclist"
+    }
+   ],
+   "body": {
+    "kind": "Until",
+    "interval": [
+     0,
+     30.0
+    ],
+    "left": {
+     "kind": "EventAtom",
+     "name": "turn_left",
+     "args": [
+      "c"
+     ]
+    },
+    "right": {
+     "kind": "EventAtom",
+     "name": "stop",
+     "args": [
+      "c"
+     ]
+    }
+   }
+  },
+  "latency_ms": 12114,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q205": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    },
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "v",
+     "right": "p"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "And",
+     "items": [
+      {
+       "kind": "MapAtom",
+       "predicate": "on_stopbar",
+       "args": [
+        "v"
+       ]
+      },
+      {
+       "kind": "NumericAtom",
+       "signal": "distance",
+       "args": [
+        "v",
+        "p"
+       ],
+       "op": "<=",
+       "value": 5.0
+      }
+     ]
+    }
+   }
+  },
+  "latency_ms": 18653,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q206": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "And",
+     "items": [
+      {
+       "kind": "EventAtom",
+       "name": "stop",
+       "args": [
+        "v"
+       ]
+      },
+      {
+       "kind": "EventAtom",
+       "name": "accelerating",
+       "args": [
+        "v"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "latency_ms": 9390,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q207": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    },
+    {
+     "name": "v",
+     "type": "Vehicle"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "p",
+     "right": "v"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "And",
+     "items": [
+      {
+       "kind": "RelationalAtom",
+       "predicate": "near",
+       "args": [
+        "p",
+        "v"
+       ]
+      },
+      {
+       "kind": "Not",
+       "child": {
+        "kind": "NumericAtom",
+        "signal": "speed",
+        "args": [
+         "p"
+        ],
+        "op": "==",
+        "value": 0.0
+       }
+      }
+     ]
+    }
+   }
+  },
+  "latency_ms": 15122,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q208": {
+  "success": false,
+  "query": null,
+  "latency_ms": 9297,
+  "errors": [
+   "No valid JSON in response"
+  ],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q209": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v1",
+     "type": "Vehicle"
+    },
+    {
+     "name": "v2",
+     "type": "Vehicle"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "v1",
+     "right": "v2"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "And",
+     "items": [
+      {
+       "kind": "EventAtom",
+       "name": "turn_left",
+       "args": [
+        "v1"
+       ]
+      },
+      {
+       "kind": "RelationalAtom",
+       "predicate": "near",
+       "args": [
+        "v1",
+        "v2"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "latency_ms": 18410,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q210": {
+  "success": false,
+  "query": null,
+  "latency_ms": 11709,
+  "errors": [
+   "No valid JSON in response"
+  ],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q212": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "MapAtom",
+     "predicate": "in_sidewalk",
+     "args": [
+      "p"
+     ]
+    }
+   }
+  },
+  "latency_ms": 9732,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q213": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "MapAtom",
+     "predicate": "on_stopbar",
+     "args": [
+      "v"
+     ]
+    }
+   }
+  },
+  "latency_ms": 7952,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q214": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "MapAtom",
+     "predicate": "in_crosswalk",
+     "args": [
+      "p"
+     ]
+    }
+   }
+  },
+  "latency_ms": 5482,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q215": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "enter_crosswalk",
+    "args": [
+     "p"
+    ]
+   }
+  },
+  "latency_ms": 4436,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q216": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "MapAtom",
+     "predicate": "on_stopbar",
+     "args": [
+      "v"
+     ]
+    }
+   }
+  },
+  "latency_ms": 6338,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q217": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "MapAtom",
+     "predicate": "in_crosswalk",
+     "args": [
+      "p"
+     ]
+    }
+   }
+  },
+  "latency_ms": 6875,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q218": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "And",
+     "items": [
+      {
+       "kind": "MapAtom",
+       "predicate": "on_stopbar",
+       "args": [
+        "v"
+       ]
+      },
+      {
+       "kind": "EventAtom",
+       "name": "stop",
+       "args": [
+        "v"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "latency_ms": 9308,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q219": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "MapAtom",
+     "predicate": "in_sidewalk",
+     "args": [
+      "p"
+     ]
+    }
+   }
+  },
+  "latency_ms": 8375,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q221": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "leave_pedwait",
+    "args": [
+     "p"
+    ]
+   }
+  },
+  "latency_ms": 6255,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q222": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "cross_from_sidewalk",
+    "args": [
+     "p"
+    ]
+   }
+  },
+  "latency_ms": 6663,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q223": {
+  "success": false,
+  "query": null,
+  "latency_ms": 18380,
+  "errors": [
+   "Deserialization: Invalid comparator: '-'"
+  ],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q224": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "c",
+     "type": "Cyclist"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "MapAtom",
+     "predicate": "in_crosswalk",
+     "args": [
+      "c"
+     ]
+    }
+   }
+  },
+  "latency_ms": 8902,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q225": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    }
+   ],
+   "body": {
+    "kind": "Until",
+    "interval": [
+     0,
+     30.0
+    ],
+    "left": {
+     "kind": "EventAtom",
+     "name": "moving",
+     "args": [
+      "v"
+     ]
+    },
+    "right": {
+     "kind": "MapAtom",
+     "predicate": "on_stopbar",
+     "args": [
+      "v"
+     ]
+    }
+   }
+  },
+  "latency_ms": 8890,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q226": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "leave_pedwait",
+    "args": [
+     "p"
+    ]
+   }
+  },
+  "latency_ms": 4890,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q227": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "MapAtom",
+     "predicate": "in_crosswalk",
+     "args": [
+      "p"
+     ]
+    }
+   }
+  },
+  "latency_ms": 6639,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q228": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    }
+   ],
+   "body": {
+    "kind": "And",
+    "items": [
+     {
+      "kind": "MapAtom",
+      "predicate": "on_stopbar",
+      "args": [
+       "v"
+      ]
+     },
+     {
+      "kind": "EventAtom",
+      "name": "hard_brake",
+      "args": [
+       "v"
+      ]
+     }
+    ]
+   }
+  },
+  "latency_ms": 7422,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q230": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "c",
+     "type": "Cyclist"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "MapAtom",
+     "predicate": "in_sidewalk",
+     "args": [
+      "c"
+     ]
+    }
+   }
+  },
+  "latency_ms": 6698,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q231": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "And",
+     "items": [
+      {
+       "kind": "MapAtom",
+       "predicate": "on_stopbar",
+       "args": [
+        "v"
+       ]
+      },
+      {
+       "kind": "EventAtom",
+       "name": "decelerating",
+       "args": [
+        "v"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "latency_ms": 12563,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q232": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    }
+   ],
+   "body": {
+    "kind": "Until",
+    "interval": [
+     0,
+     30.0
+    ],
+    "left": {
+     "kind": "MapAtom",
+     "predicate": "in_pedwait",
+     "args": [
+      "p"
+     ]
+    },
+    "right": {
+     "kind": "MapAtom",
+     "predicate": "in_sidewalk",
+     "args": [
+      "p"
+     ]
+    }
+   }
+  },
+  "latency_ms": 12446,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q233": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "cross_from_sidewalk",
+    "args": [
+     "p"
+    ]
+   }
+  },
+  "latency_ms": 6869,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q234": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "And",
+     "items": [
+      {
+       "kind": "EventAtom",
+       "name": "stop_at_stopbar",
+       "args": [
+        "v"
+       ]
+      },
+      {
+       "kind": "Eventually",
+       "interval": [
+        0,
+        30.0
+       ],
+       "child": {
+        "kind": "EventAtom",
+        "name": "moving",
+        "args": [
+         "v"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  "latency_ms": 14082,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q235": {
+  "success": false,
+  "query": null,
+  "latency_ms": 9273,
+  "errors": [
+   "Normalize/repair error: 'str' object has no attribute 'get'"
+  ],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q236": {
+  "success": false,
+  "query": null,
+  "latency_ms": 6754,
+  "errors": [
+   "Invalid agent type 'Agent' for binding 'a'. Valid types: ['Cyclist', 'Pedestrian', 'Vehicle']"
+  ],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q237": {
+  "success": false,
+  "query": null,
+  "latency_ms": 15113,
+  "errors": [
+   "Deserialization: Invalid comparator: '-'"
+  ],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q239": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "enter_crosswalk",
+    "args": [
+     "p"
+    ]
+   }
+  },
+  "latency_ms": 6344,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q240": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "And",
+     "items": [
+      {
+       "kind": "MapAtom",
+       "predicate": "on_stopbar",
+       "args": [
+        "v"
+       ]
+      },
+      {
+       "kind": "EventAtom",
+       "name": "moving",
+       "args": [
+        "v"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "latency_ms": 12360,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q241": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    }
+   ],
+   "body": {
+    "kind": "Until",
+    "interval": [
+     0,
+     30.0
+    ],
+    "left": {
+     "kind": "MapAtom",
+     "predicate": "in_crosswalk",
+     "args": [
+      "p"
+     ]
+    },
+    "right": {
+     "kind": "MapAtom",
+     "predicate": "in_pedwait",
+     "args": [
+      "p"
+     ]
+    }
+   }
+  },
+  "latency_ms": 12258,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q242": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "c",
+     "type": "Cyclist"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "cross_from_sidewalk",
+    "args": [
+     "c"
+    ]
+   }
+  },
+  "latency_ms": 5098,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q243": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    },
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "v",
+     "right": "p"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "And",
+     "items": [
+      {
+       "kind": "MapAtom",
+       "predicate": "on_stopbar",
+       "args": [
+        "v"
+       ]
+      },
+      {
+       "kind": "MapAtom",
+       "predicate": "in_sidewalk",
+       "args": [
+        "p"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "latency_ms": 13263,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q244": {
+  "success": false,
+  "query": null,
+  "latency_ms": 11413,
+  "errors": [
+   "Deserialization: Invalid comparator: ' >'"
+  ],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q245": {
+  "success": false,
+  "query": null,
+  "latency_ms": 18911,
+  "errors": [
+   "Deserialization: Invalid comparator: '-'"
+  ],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q246": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "And",
+     "items": [
+      {
+       "kind": "MapAtom",
+       "predicate": "in_crosswalk",
+       "args": [
+        "p"
+       ]
+      },
+      {
+       "kind": "EventAtom",
+       "name": "stop",
+       "args": [
+        "p"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "latency_ms": 12992,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q248": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    }
+   ],
+   "body": {
+    "kind": "Until",
+    "interval": [
+     0,
+     30.0
+    ],
+    "left": {
+     "kind": "MapAtom",
+     "predicate": "on_stopbar",
+     "args": [
+      "v"
+     ]
+    },
+    "right": {
+     "kind": "EventAtom",
+     "name": "hard_brake",
+     "args": [
+      "v"
+     ]
+    }
+   }
+  },
+  "latency_ms": 10688,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q249": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    },
+    {
+     "name": "v",
+     "type": "Vehicle"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "p",
+     "right": "v"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "And",
+     "items": [
+      {
+       "kind": "MapAtom",
+       "predicate": "in_sidewalk",
+       "args": [
+        "p"
+       ]
+      },
+      {
+       "kind": "MapAtom",
+       "predicate": "on_stopbar",
+       "args": [
+        "v"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "latency_ms": 14019,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q250": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    }
+   ],
+   "body": {
+    "kind": "Until",
+    "interval": [
+     0,
+     30.0
+    ],
+    "left": {
+     "kind": "MapAtom",
+     "predicate": "in_pedwait",
+     "args": [
+      "p"
+     ]
+    },
+    "right": {
+     "kind": "MapAtom",
+     "predicate": "in_crosswalk",
+     "args": [
+      "p"
+     ]
+    }
+   }
+  },
+  "latency_ms": 9275,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q251": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "c",
+     "type": "Cyclist"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "cross_from_sidewalk",
+    "args": [
+     "c"
+    ]
+   }
+  },
+  "latency_ms": 4416,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q252": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "And",
+     "items": [
+      {
+       "kind": "MapAtom",
+       "predicate": "on_stopbar",
+       "args": [
+        "v"
+       ]
+      },
+      {
+       "kind": "EventAtom",
+       "name": "decelerating",
+       "args": [
+        "v"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "latency_ms": 5824,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q253": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "enter_crosswalk",
+    "args": [
+     "p"
+    ]
+   }
+  },
+  "latency_ms": 6491,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q254": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    },
+    {
+     "name": "c",
+     "type": "Cyclist"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "p",
+     "right": "c"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "And",
+     "items": [
+      {
+       "kind": "MapAtom",
+       "predicate": "in_sidewalk",
+       "args": [
+        "p"
+       ]
+      },
+      {
+       "kind": "MapAtom",
+       "predicate": "in_crosswalk",
+       "args": [
+        "c"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "latency_ms": 18014,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q255": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "And",
+     "items": [
+      {
+       "kind": "MapAtom",
+       "predicate": "on_stopbar",
+       "args": [
+        "v"
+       ]
+      },
+      {
+       "kind": "Not",
+       "child": {
+        "kind": "EventAtom",
+        "name": "stop",
+        "args": [
+         "v"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  "latency_ms": 14162,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q257": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    },
+    {
+     "name": "v",
+     "type": "Vehicle"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "p",
+     "right": "v"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "And",
+     "items": [
+      {
+       "kind": "MapAtom",
+       "predicate": "in_crosswalk",
+       "args": [
+        "p"
+       ]
+      },
+      {
+       "kind": "RelationalAtom",
+       "predicate": "near",
+       "args": [
+        "p",
+        "v"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "latency_ms": 12548,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q258": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    },
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "v",
+     "right": "p"
+    }
+   ],
+   "body": {
+    "kind": "Until",
+    "interval": [
+     0,
+     30.0
+    ],
+    "left": {
+     "kind": "MapAtom",
+     "predicate": "on_stopbar",
+     "args": [
+      "v"
+     ]
+    },
+    "right": {
+     "kind": "And",
+     "items": [
+      {
+       "kind": "MapAtom",
+       "predicate": "in_crosswalk",
+       "args": [
+        "p"
+       ]
+      },
+      {
+       "kind": "EventAtom",
+       "name": "hard_brake",
+       "args": [
+        "v"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "latency_ms": 16871,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q259": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    },
+    {
+     "name": "v",
+     "type": "Vehicle"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "p",
+     "right": "v"
+    }
+   ],
+   "body": {
+    "kind": "Until",
+    "interval": [
+     0,
+     30.0
+    ],
+    "left": {
+     "kind": "MapAtom",
+     "predicate": "in_pedwait",
+     "args": [
+      "p"
+     ]
+    },
+    "right": {
+     "kind": "And",
+     "items": [
+      {
+       "kind": "MapAtom",
+       "predicate": "in_crosswalk",
+       "args": [
+        "p"
+       ]
+      },
+      {
+       "kind": "EventAtom",
+       "name": "stop_at_stopbar",
+       "args": [
+        "v"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "latency_ms": 20704,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q260": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    },
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "v",
+     "right": "p"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "And",
+     "items": [
+      {
+       "kind": "RelationalAtom",
+       "predicate": "near",
+       "args": [
+        "v",
+        "p"
+       ]
+      },
+      {
+       "kind": "EventAtom",
+       "name": "decelerating",
+       "args": [
+        "v"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "latency_ms": 18636,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q261": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    },
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "v",
+     "right": "p"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "And",
+     "items": [
+      {
+       "kind": "RelationalAtom",
+       "predicate": "near",
+       "args": [
+        "v",
+        "p"
+       ]
+      },
+      {
+       "kind": "MapAtom",
+       "predicate": "in_crosswalk",
+       "args": [
+        "p"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "latency_ms": 15905,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q262": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    },
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "v",
+     "right": "p"
+    }
+   ],
+   "body": {
+    "kind": "Until",
+    "interval": [
+     0,
+     30.0
+    ],
+    "left": {
+     "kind": "MapAtom",
+     "predicate": "in_crosswalk",
+     "args": [
+      "p"
+     ]
+    },
+    "right": {
+     "kind": "EventAtom",
+     "name": "stop_at_stopbar",
+     "args": [
+      "v"
+     ]
+    }
+   }
+  },
+  "latency_ms": 12834,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q263": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "c",
+     "type": "Cyclist"
+    },
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "c",
+     "right": "p"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "yield_to",
+    "args": [
+     "c",
+     "p"
+    ]
+   }
+  },
+  "latency_ms": 8157,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q264": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    },
+    {
+     "name": "v",
+     "type": "Vehicle"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "p",
+     "right": "v"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "And",
+     "items": [
+      {
+       "kind": "MapAtom",
+       "predicate": "in_crosswalk",
+       "args": [
+        "p"
+       ]
+      },
+      {
+       "kind": "EventAtom",
+       "name": "stop_at_stopbar",
+       "args": [
+        "v"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "latency_ms": 17447,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q266": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    },
+    {
+     "name": "v",
+     "type": "Vehicle"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "p",
+     "right": "v"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "And",
+     "items": [
+      {
+       "kind": "RelationalAtom",
+       "predicate": "near",
+       "args": [
+        "p",
+        "v"
+       ]
+      },
+      {
+       "kind": "Not",
+       "child": {
+        "kind": "RelationalAtom",
+        "predicate": "conflict_proximity",
+        "args": [
+         "p",
+         "v"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  "latency_ms": 19603,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q267": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    },
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "v",
+     "right": "p"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "And",
+     "items": [
+      {
+       "kind": "MapAtom",
+       "predicate": "on_stopbar",
+       "args": [
+        "v"
+       ]
+      },
+      {
+       "kind": "RelationalAtom",
+       "predicate": "near",
+       "args": [
+        "v",
+        "p"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "latency_ms": 14325,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q268": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    },
+    {
+     "name": "v",
+     "type": "Vehicle"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "p",
+     "right": "v"
+    }
+   ],
+   "body": {
+    "kind": "Until",
+    "interval": [
+     0,
+     30.0
+    ],
+    "left": {
+     "kind": "MapAtom",
+     "predicate": "in_pedwait",
+     "args": [
+      "p"
+     ]
+    },
+    "right": {
+     "kind": "EventAtom",
+     "name": "decelerating",
+     "args": [
+      "v"
+     ]
+    }
+   }
+  },
+  "latency_ms": 12097,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q269": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    },
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "v",
+     "right": "p"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "And",
+     "items": [
+      {
+       "kind": "EventAtom",
+       "name": "turn_left",
+       "args": [
+        "v"
+       ]
+      },
+      {
+       "kind": "MapAtom",
+       "predicate": "in_crosswalk",
+       "args": [
+        "p"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "latency_ms": 12590,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q270": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    },
+    {
+     "name": "v",
+     "type": "Vehicle"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "p",
+     "right": "v"
+    }
+   ],
+   "body": {
+    "kind": "Until",
+    "interval": [
+     0,
+     30.0
+    ],
+    "left": {
+     "kind": "MapAtom",
+     "predicate": "in_crosswalk",
+     "args": [
+      "p"
+     ]
+    },
+    "right": {
+     "kind": "EventAtom",
+     "name": "hard_brake",
+     "args": [
+      "v"
+     ]
+    }
+   }
+  },
+  "latency_ms": 16437,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q271": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    },
+    {
+     "name": "c",
+     "type": "Cyclist"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "v",
+     "right": "c"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "And",
+     "items": [
+      {
+       "kind": "MapAtom",
+       "predicate": "on_stopbar",
+       "args": [
+        "v"
+       ]
+      },
+      {
+       "kind": "MapAtom",
+       "predicate": "in_crosswalk",
+       "args": [
+        "c"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "latency_ms": 17537,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q272": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    },
+    {
+     "name": "v",
+     "type": "Vehicle"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "p",
+     "right": "v"
+    }
+   ],
+   "body": {
+    "kind": "Until",
+    "interval": [
+     0,
+     30.0
+    ],
+    "left": {
+     "kind": "MapAtom",
+     "predicate": "in_crosswalk",
+     "args": [
+      "p"
+     ]
+    },
+    "right": {
+     "kind": "EventAtom",
+     "name": "stop_at_stopbar",
+     "args": [
+      "v"
+     ]
+    }
+   }
+  },
+  "latency_ms": 14410,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q273": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    },
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "v",
+     "right": "p"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "yield_to",
+    "args": [
+     "v",
+     "p"
+    ]
+   }
+  },
+  "latency_ms": 8559,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q275": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    },
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "v",
+     "right": "p"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "And",
+     "items": [
+      {
+       "kind": "EventAtom",
+       "name": "approach_stopbar",
+       "args": [
+        "v"
+       ]
+      },
+      {
+       "kind": "MapAtom",
+       "predicate": "in_pedwait",
+       "args": [
+        "p"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "latency_ms": 13456,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q276": {
+  "success": false,
+  "query": null,
+  "latency_ms": 20362,
+  "errors": [
+   "Unknown map predicate: 'stop'"
+  ],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q277": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    },
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "v",
+     "right": "p"
+    }
+   ],
+   "body": {
+    "kind": "Until",
+    "interval": [
+     0,
+     30.0
+    ],
+    "left": {
+     "kind": "EventAtom",
+     "name": "hard_brake",
+     "args": [
+      "v"
+     ]
+    },
+    "right": {
+     "kind": "EventAtom",
+     "name": "cross_from_sidewalk",
+     "args": [
+      "p"
+     ]
+    }
+   }
+  },
+  "latency_ms": 16655,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q278": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "c",
+     "type": "Cyclist"
+    },
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "c",
+     "right": "p"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "RelationalAtom",
+     "predicate": "near",
+     "args": [
+      "c",
+      "p"
+     ]
+    }
+   }
+  },
+  "latency_ms": 10241,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q279": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    },
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "v",
+     "right": "p"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "And",
+     "items": [
+      {
+       "kind": "EventAtom",
+       "name": "turn_left",
+       "args": [
+        "v"
+       ]
+      },
+      {
+       "kind": "MapAtom",
+       "predicate": "in_crosswalk",
+       "args": [
+        "p"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "latency_ms": 11121,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q280": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    },
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "v",
+     "right": "p"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "And",
+     "items": [
+      {
+       "kind": "EventAtom",
+       "name": "turn_right",
+       "args": [
+        "v"
+       ]
+      },
+      {
+       "kind": "MapAtom",
+       "predicate": "in_crosswalk",
+       "args": [
+        "p"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "latency_ms": 13302,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q281": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    },
+    {
+     "name": "v",
+     "type": "Vehicle"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "p",
+     "right": "v"
+    }
+   ],
+   "body": {
+    "kind": "Until",
+    "interval": [
+     0,
+     30.0
+    ],
+    "left": {
+     "kind": "MapAtom",
+     "predicate": "in_crosswalk",
+     "args": [
+      "p"
+     ]
+    },
+    "right": {
+     "kind": "EventAtom",
+     "name": "accelerating",
+     "args": [
+      "v"
+     ]
+    }
+   }
+  },
+  "latency_ms": 16414,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q282": {
+  "success": false,
+  "query": null,
+  "latency_ms": 37551,
+  "errors": [
+   "No valid JSON in response"
+  ],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q284": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    },
+    {
+     "name": "v",
+     "type": "Vehicle"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "p",
+     "right": "v"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "And",
+     "items": [
+      {
+       "kind": "MapAtom",
+       "predicate": "in_crosswalk",
+       "args": [
+        "p"
+       ]
+      },
+      {
+       "kind": "MapAtom",
+       "predicate": "on_stopbar",
+       "args": [
+        "v"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "latency_ms": 14548,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q285": {
+  "success": false,
+  "query": null,
+  "latency_ms": 17463,
+  "errors": [
+   "No valid JSON in response"
+  ],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q286": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    },
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "v",
+     "right": "p"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "And",
+     "items": [
+      {
+       "kind": "MapAtom",
+       "predicate": "on_stopbar",
+       "args": [
+        "v"
+       ]
+      },
+      {
+       "kind": "MapAtom",
+       "predicate": "in_pedwait",
+       "args": [
+        "p"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "latency_ms": 17764,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q287": {
+  "success": false,
+  "query": null,
+  "latency_ms": 13561,
+  "errors": [
+   "No valid JSON in response"
+  ],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q288": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    },
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "v",
+     "right": "p"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "And",
+     "items": [
+      {
+       "kind": "RelationalAtom",
+       "predicate": "approaching",
+       "args": [
+        "v",
+        "p"
+       ]
+      },
+      {
+       "kind": "MapAtom",
+       "predicate": "in_crosswalk",
+       "args": [
+        "p"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "latency_ms": 13451,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q289": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    },
+    {
+     "name": "v",
+     "type": "Vehicle"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "p",
+     "right": "v"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "And",
+     "items": [
+      {
+       "kind": "MapAtom",
+       "predicate": "in_crosswalk",
+       "args": [
+        "p"
+       ]
+      },
+      {
+       "kind": "MapAtom",
+       "predicate": "in_crosswalk",
+       "args": [
+        "v"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "latency_ms": 15157,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q290": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    },
+    {
+     "name": "c",
+     "type": "Cyclist"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "v",
+     "right": "c"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "yield_to",
+    "args": [
+     "v",
+     "c"
+    ]
+   }
+  },
+  "latency_ms": 10452,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q291": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    },
+    {
+     "name": "v",
+     "type": "Vehicle"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "p",
+     "right": "v"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "And",
+     "items": [
+      {
+       "kind": "MapAtom",
+       "predicate": "in_crosswalk",
+       "args": [
+        "p"
+       ]
+      },
+      {
+       "kind": "EventAtom",
+       "name": "turn_left",
+       "args": [
+        "v"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "latency_ms": 17462,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q293": {
+  "success": false,
+  "query": null,
+  "latency_ms": 16251,
+  "errors": [
+   "No valid JSON in response"
+  ],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q294": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    },
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "v",
+     "right": "p"
+    }
+   ],
+   "body": {
+    "kind": "Until",
+    "interval": [
+     0,
+     30.0
+    ],
+    "left": {
+     "kind": "RelationalAtom",
+     "predicate": "near",
+     "args": [
+      "p",
+      "v"
+     ]
+    },
+    "right": {
+     "kind": "EventAtom",
+     "name": "hard_brake",
+     "args": [
+      "v"
+     ]
+    }
+   }
+  },
+  "latency_ms": 12675,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q295": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    },
+    {
+     "name": "v",
+     "type": "Vehicle"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "p",
+     "right": "v"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "And",
+     "items": [
+      {
+       "kind": "MapAtom",
+       "predicate": "in_crosswalk",
+       "args": [
+        "p"
+       ]
+      },
+      {
+       "kind": "EventAtom",
+       "name": "stop_at_stopbar",
+       "args": [
+        "v"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "latency_ms": 17018,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q296": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    },
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "v",
+     "right": "p"
+    }
+   ],
+   "body": {
+    "kind": "Until",
+    "interval": [
+     0,
+     30.0
+    ],
+    "left": {
+     "kind": "MapAtom",
+     "predicate": "on_stopbar",
+     "args": [
+      "v"
+     ]
+    },
+    "right": {
+     "kind": "And",
+     "items": [
+      {
+       "kind": "MapAtom",
+       "predicate": "in_pedwait",
+       "args": [
+        "p"
+       ]
+      },
+      {
+       "kind": "EventAtom",
+       "name": "leave_pedwait",
+       "args": [
+        "p"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "latency_ms": 19288,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q297": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "c",
+     "type": "Cyclist"
+    },
+    {
+     "name": "v",
+     "type": "Vehicle"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "c",
+     "right": "v"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "RelationalAtom",
+     "predicate": "near",
+     "args": [
+      "c",
+      "v"
+     ]
+    }
+   }
+  },
+  "latency_ms": 10847,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q298": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    },
+    {
+     "name": "v1",
+     "type": "Vehicle"
+    },
+    {
+     "name": "v2",
+     "type": "Vehicle"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "p",
+     "right": "v1"
+    },
+    {
+     "kind": "distinct",
+     "left": "p",
+     "right": "v2"
+    },
+    {
+     "kind": "distinct",
+     "left": "v1",
+     "right": "v2"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "And",
+     "items": [
+      {
+       "kind": "MapAtom",
+       "predicate": "in_crosswalk",
+       "args": [
+        "p"
+       ]
+      },
+      {
+       "kind": "RelationalAtom",
+       "predicate": "near",
+       "args": [
+        "p",
+        "v1"
+       ]
+      },
+      {
+       "kind": "RelationalAtom",
+       "predicate": "near",
+       "args": [
+        "p",
+        "v2"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "latency_ms": 24701,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q299": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    },
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "v",
+     "right": "p"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "And",
+     "items": [
+      {
+       "kind": "MapAtom",
+       "predicate": "in_crosswalk",
+       "args": [
+        "p"
+       ]
+      },
+      {
+       "kind": "EventAtom",
+       "name": "accelerating",
+       "args": [
+        "v"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "latency_ms": 17189,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q300": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    },
+    {
+     "name": "v",
+     "type": "Vehicle"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "p",
+     "right": "v"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "And",
+     "items": [
+      {
+       "kind": "MapAtom",
+       "predicate": "in_crosswalk",
+       "args": [
+        "p"
+       ]
+      },
+      {
+       "kind": "EventAtom",
+       "name": "stop",
+       "args": [
+        "v"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "latency_ms": 13698,
+  "errors": [],
+  "loo": false,
+  "n_examples": 30
+ },
+ "Q01": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "hard_brake",
+    "args": [
+     "v"
+    ]
+   }
+  },
+  "latency_ms": 67989,
+  "errors": [],
+  "loo": true,
+  "n_examples": 28
+ },
+ "Q02": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "hard_brake",
+    "args": [
+     "v"
+    ]
+   }
+  },
+  "latency_ms": 4239,
+  "errors": [],
+  "loo": true,
+  "n_examples": 28
+ },
+ "Q03": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "EventAtom",
+     "name": "turn_left",
+     "args": [
+      "v"
+     ]
+    }
+   }
+  },
+  "latency_ms": 45777,
+  "errors": [],
+  "loo": true,
+  "n_examples": 29
+ },
+ "Q04": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    }
+   ],
+   "body": {
+    "kind": "Until",
+    "interval": [
+     0,
+     30.0
+    ],
+    "left": {
+     "kind": "EventAtom",
+     "name": "moving",
+     "args": [
+      "v"
+     ]
+    },
+    "right": {
+     "kind": "EventAtom",
+     "name": "stop",
+     "args": [
+      "v"
+     ]
+    }
+   }
+  },
+  "latency_ms": 46848,
+  "errors": [],
+  "loo": true,
+  "n_examples": 29
+ },
+ "Q05": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "And",
+     "items": [
+      {
+       "kind": "EventAtom",
+       "name": "decelerating",
+       "args": [
+        "v"
+       ]
+      },
+      {
+       "kind": "EventAtom",
+       "name": "stop",
+       "args": [
+        "v"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "latency_ms": 40584,
+  "errors": [],
+  "loo": true,
+  "n_examples": 29
+ },
+ "Q06": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    },
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "v",
+     "right": "p"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "RelationalAtom",
+     "predicate": "near",
+     "args": [
+      "v",
+      "p"
+     ]
+    }
+   }
+  },
+  "latency_ms": 36231,
+  "errors": [],
+  "loo": true,
+  "n_examples": 29
+ },
+ "Q07": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    },
+    {
+     "name": "v",
+     "type": "Vehicle"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "p",
+     "right": "v"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "RelationalAtom",
+     "predicate": "near",
+     "args": [
+      "p",
+      "v"
+     ]
+    }
+   }
+  },
+  "latency_ms": 42086,
+  "errors": [],
+  "loo": true,
+  "n_examples": 29
+ },
+ "Q08": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v1",
+     "type": "Vehicle"
+    },
+    {
+     "name": "v2",
+     "type": "Vehicle"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "v1",
+     "right": "v2"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "RelationalAtom",
+     "predicate": "approaching",
+     "args": [
+      "v1",
+      "v2"
+     ]
+    }
+   }
+  },
+  "latency_ms": 41300,
+  "errors": [],
+  "loo": true,
+  "n_examples": 29
+ },
+ "Q09": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "c",
+     "type": "Cyclist"
+    },
+    {
+     "name": "v",
+     "type": "Vehicle"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "c",
+     "right": "v"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "RelationalAtom",
+     "predicate": "ahead_of",
+     "args": [
+      "c",
+      "v"
+     ]
+    }
+   }
+  },
+  "latency_ms": 37235,
+  "errors": [],
+  "loo": true,
+  "n_examples": 29
+ },
+ "Q10": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v1",
+     "type": "Vehicle"
+    },
+    {
+     "name": "v2",
+     "type": "Vehicle"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "v1",
+     "right": "v2"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "RelationalAtom",
+     "predicate": "follow",
+     "args": [
+      "v1",
+      "v2"
+     ]
+    }
+   }
+  },
+  "latency_ms": 30696,
+  "errors": [],
+  "loo": true,
+  "n_examples": 29
+ },
+ "Q11": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    },
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "v",
+     "right": "p"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "EventAtom",
+     "name": "near_miss",
+     "args": [
+      "v",
+      "p"
+     ]
+    }
+   }
+  },
+  "latency_ms": 30141,
+  "errors": [],
+  "loo": true,
+  "n_examples": 29
+ },
+ "Q12": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    },
+    {
+     "name": "c",
+     "type": "Cyclist"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "v",
+     "right": "c"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "RelationalAtom",
+     "predicate": "conflict_proximity",
+     "args": [
+      "v",
+      "c"
+     ]
+    }
+   }
+  },
+  "latency_ms": 28739,
+  "errors": [],
+  "loo": true,
+  "n_examples": 29
+ },
+ "Q13": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v1",
+     "type": "Vehicle"
+    },
+    {
+     "name": "v2",
+     "type": "Vehicle"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "v1",
+     "right": "v2"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "RelationalAtom",
+     "predicate": "conflict_proximity",
+     "args": [
+      "v1",
+      "v2"
+     ]
+    }
+   }
+  },
+  "latency_ms": 27483,
+  "errors": [],
+  "loo": true,
+  "n_examples": 29
+ },
+ "Q14": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    },
+    {
+     "name": "v",
+     "type": "Vehicle"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "p",
+     "right": "v"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "EventAtom",
+     "name": "near_miss",
+     "args": [
+      "v",
+      "p"
+     ]
+    }
+   }
+  },
+  "latency_ms": 25961,
+  "errors": [],
+  "loo": true,
+  "n_examples": 29
+ },
+ "Q15": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    },
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "v",
+     "right": "p"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "And",
+     "items": [
+      {
+       "kind": "EventAtom",
+       "name": "hard_brake",
+       "args": [
+        "v"
+       ]
+      },
+      {
+       "kind": "RelationalAtom",
+       "predicate": "near",
+       "args": [
+        "v",
+        "p"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "latency_ms": 25936,
+  "errors": [],
+  "loo": true,
+  "n_examples": 29
+ },
+ "Q16": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    }
+   ],
+   "body": {
+    "kind": "Until",
+    "interval": [
+     0,
+     30.0
+    ],
+    "left": {
+     "kind": "EventAtom",
+     "name": "turn_left",
+     "args": [
+      "v"
+     ]
+    },
+    "right": {
+     "kind": "EventAtom",
+     "name": "stop",
+     "args": [
+      "v"
+     ]
+    }
+   }
+  },
+  "latency_ms": 22156,
+  "errors": [],
+  "loo": true,
+  "n_examples": 29
+ },
+ "Q17": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    }
+   ],
+   "body": {
+    "kind": "Until",
+    "interval": [
+     0,
+     30.0
+    ],
+    "left": {
+     "kind": "EventAtom",
+     "name": "moving",
+     "args": [
+      "v"
+     ]
+    },
+    "right": {
+     "kind": "EventAtom",
+     "name": "hard_brake",
+     "args": [
+      "v"
+     ]
+    }
+   }
+  },
+  "latency_ms": 20810,
+  "errors": [],
+  "loo": true,
+  "n_examples": 29
+ },
+ "Q18": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    },
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "v",
+     "right": "p"
+    }
+   ],
+   "body": {
+    "kind": "Until",
+    "interval": [
+     0,
+     30.0
+    ],
+    "left": {
+     "kind": "RelationalAtom",
+     "predicate": "approaching",
+     "args": [
+      "v",
+      "p"
+     ]
+    },
+    "right": {
+     "kind": "EventAtom",
+     "name": "stop",
+     "args": [
+      "v"
+     ]
+    }
+   }
+  },
+  "latency_ms": 22222,
+  "errors": [],
+  "loo": true,
+  "n_examples": 29
+ },
+ "Q19": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "And",
+     "items": [
+      {
+       "kind": "EventAtom",
+       "name": "stop",
+       "args": [
+        "v"
+       ]
+      },
+      {
+       "kind": "Always",
+       "interval": [
+        0,
+        10.0
+       ],
+       "child": {
+        "kind": "EventAtom",
+        "name": "stop",
+        "args": [
+         "v"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  "latency_ms": 21056,
+  "errors": [],
+  "loo": true,
+  "n_examples": 29
+ },
+ "Q20": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    },
+    {
+     "name": "v",
+     "type": "Vehicle"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "p",
+     "right": "v"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "And",
+     "items": [
+      {
+       "kind": "RelationalAtom",
+       "predicate": "near",
+       "args": [
+        "p",
+        "v"
+       ]
+      },
+      {
+       "kind": "EventAtom",
+       "name": "hard_brake",
+       "args": [
+        "v"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "latency_ms": 20000,
+  "errors": [],
+  "loo": true,
+  "n_examples": 29
+ },
+ "Q21": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "leave_pedwait",
+    "args": [
+     "p"
+    ]
+   }
+  },
+  "latency_ms": 13828,
+  "errors": [],
+  "loo": true,
+  "n_examples": 29
+ },
+ "Q22": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "And",
+     "items": [
+      {
+       "kind": "MapAtom",
+       "predicate": "in_sidewalk",
+       "args": [
+        "p"
+       ]
+      },
+      {
+       "kind": "MapAtom",
+       "predicate": "in_crosswalk",
+       "args": [
+        "p"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "latency_ms": 16645,
+  "errors": [],
+  "loo": true,
+  "n_examples": 29
+ },
+ "Q23": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "stop_at_stopbar",
+    "args": [
+     "v"
+    ]
+   }
+  },
+  "latency_ms": 11552,
+  "errors": [],
+  "loo": true,
+  "n_examples": 29
+ },
+ "Q24": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    }
+   ],
+   "body": {
+    "kind": "MapAtom",
+    "predicate": "in_crosswalk",
+    "args": [
+     "p"
+    ]
+   }
+  },
+  "latency_ms": 10897,
+  "errors": [],
+  "loo": true,
+  "n_examples": 29
+ },
+ "Q25": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "And",
+     "items": [
+      {
+       "kind": "MapAtom",
+       "predicate": "on_stopbar",
+       "args": [
+        "v"
+       ]
+      },
+      {
+       "kind": "EventAtom",
+       "name": "approach_stopbar",
+       "args": [
+        "v"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "latency_ms": 13325,
+  "errors": [],
+  "loo": true,
+  "n_examples": 29
+ },
+ "Q26": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    },
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "v",
+     "right": "p"
+    }
+   ],
+   "body": {
+    "kind": "EventAtom",
+    "name": "yield_to",
+    "args": [
+     "v",
+     "p"
+    ]
+   }
+  },
+  "latency_ms": 9302,
+  "errors": [],
+  "loo": true,
+  "n_examples": 27
+ },
+ "Q27": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    },
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "v",
+     "right": "p"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "And",
+     "items": [
+      {
+       "kind": "EventAtom",
+       "name": "approach_stopbar",
+       "args": [
+        "v"
+       ]
+      },
+      {
+       "kind": "EventAtom",
+       "name": "cross_from_sidewalk",
+       "args": [
+        "p"
+       ]
+      },
+      {
+       "kind": "EventAtom",
+       "name": "yield_to",
+       "args": [
+        "v",
+        "p"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "latency_ms": 10966,
+  "errors": [],
+  "loo": true,
+  "n_examples": 27
+ },
+ "Q28": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    },
+    {
+     "name": "v",
+     "type": "Vehicle"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "p",
+     "right": "v"
+    }
+   ],
+   "body": {
+    "kind": "And",
+    "items": [
+     {
+      "kind": "EventAtom",
+      "name": "cross_from_sidewalk",
+      "args": [
+       "p"
+      ]
+     },
+     {
+      "kind": "Eventually",
+      "interval": [
+       0,
+       30.0
+      ],
+      "child": {
+       "kind": "And",
+       "items": [
+        {
+         "kind": "MapAtom",
+         "predicate": "on_stopbar",
+         "args": [
+          "v"
+         ]
+        },
+        {
+         "kind": "EventAtom",
+         "name": "stop",
+         "args": [
+          "v"
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "latency_ms": 15585,
+  "errors": [],
+  "loo": true,
+  "n_examples": 29
+ },
+ "Q29": {
+  "success": true,
+  "query": {
+   "bindings": [
+    {
+     "name": "v",
+     "type": "Vehicle"
+    },
+    {
+     "name": "p",
+     "type": "Pedestrian"
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "distinct",
+     "left": "v",
+     "right": "p"
+    }
+   ],
+   "body": {
+    "kind": "Eventually",
+    "interval": [
+     0,
+     30.0
+    ],
+    "child": {
+     "kind": "EventAtom",
+     "name": "yield_to",
+     "args": [
+      "v",
+      "p"
+     ]
+    }
+   }
+  },
+  "latency_ms": 10015,
+  "errors": [],
+  "loo": true,
+  "n_examples": 27
+ },
+ "Q30": {
+  "success": false,
+  "query": null,
+  "latency_ms": 15360,
+  "errors": [
+   "Unknown event macro: 'collision'"
+  ],
+  "loo": true,
+  "n_examples": 29
+ }
+}

@@ -1,0 +1,18 @@
+# Intent2Query library, labeler, Intent2Query runs, NL2LTL-Rule and RefAV-style execution, tables
+numpy>=1.24
+pydantic>=2.5
+shapely>=2.0
+pandas>=2.0
+# figures
+matplotlib>=3.7
+# tests
+pytest>=7.4
+
+# Optional (see README):
+#   baselines (Few-Shot/QBE, embedders, rerankers, fine-tuning):  scikit-learn sentence-transformers torch transformers datasets
+#   local LLMs through Ollama (LLM parsers, RefAV-style generation): requests
+#   LLM-as-Judge on Apple silicon:                                  mlx mlx-lm
+#   annotation tool:                                                fastapi uvicorn
+# Versions used for the reported results: Python 3.12.8, numpy 2.5.4, shapely 2.2.0, pandas 3.1.1, scikit-learn 1.9.1,
+# sentence-transformers 6.2.0, torch 2.15.0, transformers 5.22.2, datasets 5.2.0, mlx 0.32.4, mlx-lm 0.32.2,
+# matplotlib 3.11.2.

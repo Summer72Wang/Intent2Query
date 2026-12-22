@@ -1,0 +1,82 @@
+{
+ "laddms": {
+  "stored": {
+   "scenes": 940,
+   "tracks": 16918,
+   "trajectory_hours": 101.22316419861112,
+   "classes": {
+    "vehicle": 15565,
+    "pedestrian": 1020,
+    "unknown": 262,
+    "cyclist": 71
+   }
+  },
+  "evaluated": {
+   "scenes": 940,
+   "tracks": 16413,
+   "trajectory_hours": 97.30685858555556,
+   "classes": {
+    "vehicle": 15074,
+    "pedestrian": 1017,
+    "unknown": 253,
+    "cyclist": 69
+   }
+  },
+  "intents": 300,
+  "difficulty": {
+   "easy": 49,
+   "hard": 146,
+   "medium": 105
+  }
+ },
+ "ngsim": {
+  "stored": {
+   "scenes": 174,
+   "tracks": 5985,
+   "trajectory_hours": 10.70188888888889,
+   "classes": {
+    "vehicle": 5985
+   }
+  },
+  "evaluated": {
+   "scenes": 174,
+   "tracks": 5985,
+   "trajectory_hours": 10.70188888888889,
+   "classes": {
+    "vehicle": 5985
+   }
+  },
+  "intents": 86,
+  "difficulty": {
+   "easy": 23,
+   "hard": 26,
+   "medium": 37
+  }
+ },
+ "interaction": {
+  "stored": {
+   "scenes": 51,
+   "tracks": 492,
+   "trajectory_hours": 0.99375,
+   "classes": {
+    "vehicle": 381,
+    "pedestrian": 111
+   }
+  },
+  "evaluated": {
+   "scenes": 51,
+   "tracks": 492,
+   "trajectory_hours": 0.99375,
+   "classes": {
+    "vehicle": 381,
+    "pedestrian": 111
+   }
+  },
+  "intents": 200,
+  "difficulty": {
+   "easy": 42,
+   "hard": 75,
+   "medium": 83
+  }
+ }
+}

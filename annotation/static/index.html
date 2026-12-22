@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Intent2Query Annotation Tool</title>
+<style>
+:root{--bg:#0f1117;--card:#1a1d27;--border:#2a2d3a;--text:#e4e4e7;--muted:#71717a;--blue:#3b82f6;--green:#22c55e;--amber:#f59e0b;--red:#ef4444;--purple:#a855f7;--cyan:#06b6d4}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);font-size:13px}
+.hdr{background:var(--card);border-bottom:1px solid var(--border);padding:6px 16px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:50}
+.hdr h1{font-size:14px;font-weight:600} .hdr .st{font-size:10px;color:var(--muted);margin-left:auto}
+.hdr .help-btn{background:var(--border);color:var(--muted);border:none;padding:2px 8px;border-radius:3px;cursor:pointer;font-size:10px}
+.main{display:grid;grid-template-columns:260px 1fr 300px;height:calc(100vh - 36px)}
+.pnl{border-right:1px solid var(--border);overflow-y:auto;padding:10px}
+.pnl:last-child{border-right:none}
+.pnl h3{font-size:10px;text-transform:uppercase;color:var(--muted);margin-bottom:6px;letter-spacing:.5px}
+input,select,textarea{background:var(--bg);border:1px solid var(--border);color:var(--text);padding:4px 6px;border-radius:3px;font-size:11px;width:100%}
+input:focus,textarea:focus{outline:none;border-color:var(--blue)}
+button{background:var(--blue);color:#fff;border:none;padding:5px 10px;border-radius:3px;cursor:pointer;font-size:11px}
+button:hover{opacity:.9} button.sec{background:var(--border)} button.grn{background:var(--green)} button.rd{background:var(--red)} button.amb{background:var(--amber);color:#000}
+.si{padding:6px;border:1px solid var(--border);border-radius:5px;margin-bottom:4px;cursor:pointer;font-size:11px}
+.si:hover{border-color:var(--blue)} .si.sel{border-color:var(--blue);background:rgba(59,130,246,.08)}
+.si .id{font-family:monospace;font-size:10px;font-weight:600} .si .meta{font-size:9px;color:var(--muted);margin-top:1px}
+.badge{display:inline-block;padding:0 5px;border-radius:8px;font-size:9px;font-weight:500}
+.badge.exact{background:rgba(34,197,94,.15);color:var(--green)} .badge.partial{background:rgba(245,158,11,.15);color:var(--amber)}
+.badge.negative{background:rgba(239,68,68,.15);color:var(--red)} .badge.unsure{background:rgba(113,113,122,.15);color:var(--muted)}
+.badge.labeled{background:rgba(59,130,246,.15);color:var(--blue)}
+.qi{padding:6px;border:1px solid var(--border);border-radius:5px;margin-bottom:4px;cursor:pointer}
+.qi:hover{border-color:var(--blue)} .qi.sel{border-color:var(--blue);background:rgba(59,130,246,.08)}
+.qi .nl{font-size:11px} .qi .cat{font-size:9px;color:var(--muted)}
+.lbl-grp{display:flex;gap:3px;margin:6px 0}
+.lbl-btn{flex:1;padding:6px 2px;border:2px solid var(--border);border-radius:5px;background:transparent;color:var(--text);cursor:pointer;text-align:center;font-size:10px}
+.lbl-btn:hover{border-color:var(--muted)}
+.lbl-btn.a-exact{border-color:var(--green);background:rgba(34,197,94,.1)} .lbl-btn.a-partial{border-color:var(--amber);background:rgba(245,158,11,.1)}
+.lbl-btn.a-negative{border-color:var(--red);background:rgba(239,68,68,.1)} .lbl-btn.a-unsure{border-color:var(--purple);background:rgba(168,85,247,.1)}
+.fld{margin-bottom:8px} .fld label{display:block;font-size:10px;color:var(--muted);margin-bottom:2px}
+.ag-row{display:flex;align-items:center;gap:4px;padding:4px 6px;border:1px solid var(--border);border-radius:3px;margin-bottom:3px;cursor:pointer;font-size:10px}
+.ag-row:hover{border-color:var(--blue)} .ag-row.sel{border-color:var(--green);background:rgba(34,197,94,.06)}
+.ag-dot{width:7px;height:7px;border-radius:50%}
+.dot-vehicle{background:var(--blue)} .dot-pedestrian{background:var(--amber)} .dot-cyclist{background:var(--green)} .dot-unknown{background:var(--muted)}
+.tb{display:flex;border-bottom:1px solid var(--border);margin-bottom:6px}
+.tab{padding:4px 10px;cursor:pointer;font-size:10px;color:var(--muted);border-bottom:2px solid transparent}
+.tab:hover{color:var(--text)} .tab.act{color:var(--blue);border-bottom-color:var(--blue)}
+.ctrl{display:flex;gap:4px;align-items:center;padding:6px 10px;background:var(--card);border-top:1px solid var(--border)}
+.ctrl button{padding:3px 8px;font-size:10px}
+.timeline-wrap{position:relative;padding:0 10px;height:28px;background:var(--card)}
+.timeline-bar{position:absolute;top:10px;left:10px;right:10px;height:8px;background:var(--border);border-radius:4px;cursor:pointer}
+.timeline-fill{position:absolute;top:0;left:0;height:100%;background:var(--blue);border-radius:4px;opacity:.3}
+.timeline-pos{position:absolute;top:-2px;width:12px;height:12px;background:var(--blue);border-radius:50%;transform:translateX(-6px);cursor:grab;z-index:2}
+.timeline-interval{position:absolute;top:0;height:100%;background:rgba(34,197,94,.25);border-radius:4px}
+.qtag{display:inline-block;padding:1px 6px;margin:1px;border:1px solid var(--border);border-radius:3px;font-size:9px;cursor:pointer;color:var(--muted)}
+.qtag:hover{border-color:var(--blue);color:var(--text)} .qtag.on{border-color:var(--cyan);color:var(--cyan);background:rgba(6,182,212,.1)}
+.help-overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:100;display:none;align-items:center;justify-content:center}
+.help-box{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:20px;max-width:400px;font-size:11px}
+.help-box h2{font-size:14px;margin-bottom:10px} .help-box dt{font-weight:600;color:var(--blue);float:left;width:100px} .help-box dd{margin-left:110px;margin-bottom:4px;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <h1>Intent2Query Annotation</h1>
+  <div id="qryBanner" style="font-size:11px;color:var(--cyan);max-width:400px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis"></div>
+  <div id="progBadge" class="st"></div>
+  <button class="help-btn" onclick="toggleHelp()">? Shortcuts</button>
+</header>
+
+<div class="main">
+<!-- LEFT -->
+<div class="pnl" id="leftP">
+  <div class="tb"><div class="tab act" onclick="swTab('q',this)">Queries</div><div class="tab" onclick="swTab('s',this)">Scenes</div></div>
+  <div id="qTab"><h3>Benchmark Queries</h3><div id="qList"></div></div>
+  <div id="sTab" style="display:none">
+    <h3>Scenes</h3>
+    <div class="fld"><input id="sSrch" placeholder="Search ID..." oninput="ldScenes()"></div>
+    <div class="fld" style="display:flex;gap:6px;font-size:10px">
+      <label style="display:flex;align-items:center;gap:3px"><input type="checkbox" id="sUnlab" onchange="ldScenes()"> Unlabeled</label>
+    </div>
+    <div id="sList"></div>
+    <div style="display:flex;gap:3px;margin-top:4px"><button class="sec" onclick="pgPrev()">Prev</button><button class="sec" onclick="pgNext()">Next</button></div>
+  </div>
+</div>
+
+<!-- CENTER -->
+<div class="pnl" style="padding:0;display:flex;flex-direction:column">
+  <div id="emptyV" style="flex:1;display:flex;align-items:center;justify-content:center;color:var(--muted)">Select a query and scene</div>
+  <div id="vizW" style="display:none;flex:1;display:flex;flex-direction:column">
+    <div style="padding:6px 10px;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--border)">
+      <span id="vSid" style="font-family:monospace;font-weight:600;font-size:11px"></span>
+      <span id="vMeta" style="font-size:9px;color:var(--muted);margin-left:auto"></span>
+      <label style="font-size:9px;color:var(--muted);display:flex;align-items:center;gap:3px"><input type="checkbox" id="togTails" checked onchange="draw()"> Tails</label>
+      <label style="font-size:9px;color:var(--muted);display:flex;align-items:center;gap:3px"><input type="checkbox" id="togLabels" checked onchange="draw()"> Labels</label>
+      <label style="font-size:9px;color:var(--muted);display:flex;align-items:center;gap:3px"><input type="checkbox" id="togMap" checked onchange="draw()"> Map</label>
+    </div>
+    <svg id="svg" style="background:#0d0f14;height:75vh;max-height:720px" viewBox="0 0 600 400"></svg>
+    <!-- Timeline with interval markers -->
+    <div class="timeline-wrap" id="tlWrap">
+      <div class="timeline-bar" id="tlBar">
+        <div class="timeline-interval" id="tlInterval" style="display:none"></div>
+        <div class="timeline-pos" id="tlPos" style="left:0%"></div>
+      </div>
+    </div>
+    <div class="ctrl">
+      <button class="sec" onclick="framePrev()" title="Prev frame [Left]">&lt;</button>
+      <button class="sec" onclick="togglePlay()" id="playBtn" style="width:50px" title="[Space]">Play</button>
+      <button class="sec" onclick="frameNext()" title="Next frame [Right]">&gt;</button>
+      <select id="speedSel" style="width:55px;font-size:10px" onchange="playSpeed=parseFloat(this.value)">
+        <option value="0.25">0.25x</option><option value="0.5">0.5x</option><option value="1" selected>1x</option><option value="2">2x</option><option value="4">4x</option>
+      </select>
+      <span id="tLbl" style="font-size:10px;color:var(--muted);width:70px;text-align:right">0.0s / 0.0s</span>
+      <span style="flex:1"></span>
+      <button class="sec" onclick="setWitStart()" title="Set witness start [I]" style="font-size:9px">W.Start</button>
+      <button class="sec" onclick="setWitEnd()" title="Set witness end [O]" style="font-size:9px">W.End</button>
+      <button class="sec" onclick="clearWit()" style="font-size:9px">Clear</button>
+    </div>
+    <div style="padding:6px 10px;max-height:140px;overflow-y:auto">
+      <h3>Agents <span style="font-size:9px;color:var(--muted);font-weight:400">(click to bind)</span></h3>
+      <div id="agList"></div>
+    </div>
+  </div>
+</div>
+
+<!-- RIGHT -->
+<div class="pnl">
+  <div id="emptyA" style="text-align:center;padding:30px 10px;color:var(--muted)">Select a query and scene to annotate</div>
+  <div id="annF" style="display:none">
+    <h3>Annotation</h3>
+    <div style="margin-bottom:6px">
+      <div id="aQL" style="font-size:11px;color:var(--blue);margin-bottom:2px"></div>
+      <div id="aSL" style="font-size:10px;font-family:monospace"></div>
+    </div>
+
+    <div class="fld">
+      <label>Relevance <span style="color:var(--muted);font-size:9px">[1-4]</span></label>
+      <div class="lbl-grp">
+        <div class="lbl-btn" onclick="setLbl('exact')" id="lE">Exact</div>
+        <div class="lbl-btn" onclick="setLbl('partial')" id="lP">Partial</div>
+        <div class="lbl-btn" onclick="setLbl('negative')" id="lN">Neg</div>
+        <div class="lbl-btn" onclick="setLbl('unsure')" id="lU">Unsure</div>
+      </div>
+    </div>
+
+    <div class="fld">
+      <label>Confidence (1-5)</label>
+      <input type="range" id="conf" min="1" max="5" value="3">
+    </div>
+
+    <div class="fld">
+      <label>Agent Bindings</label>
+      <div id="bindList" style="font-size:10px;color:var(--muted)">Click agents to bind variables</div>
+    </div>
+
+    <div class="fld">
+      <label>Witness Interval</label>
+      <div id="witInfo" style="font-size:10px;color:var(--muted)">Use W.Start/W.End or keys [I]/[O]</div>
+    </div>
+
+    <div class="fld">
+      <label>Quick Tags</label>
+      <div id="qTags"></div>
+    </div>
+
+    <div class="fld">
+      <label>Evidence Markers <span style="color:var(--muted);font-size:9px">[E] to mark current frame</span></label>
+      <div id="evList" style="font-size:10px;max-height:60px;overflow-y:auto"></div>
+    </div>
+
+    <div class="fld"><label>Notes</label><textarea id="notes" rows="2" placeholder="Optional..." style="font-size:10px"></textarea></div>
+
+    <div style="display:flex;gap:4px;margin-top:8px">
+      <button class="grn" onclick="saveAnn()" style="flex:2" title="[S]">Save</button>
+      <button class="sec" onclick="saveNext()" style="flex:1" title="[N]">Save+Next</button>
+      <button class="sec" onclick="skipS()" style="flex:1" title="[K]">Skip</button>
+    </div>
+    <div id="saveMsg" style="font-size:9px;color:var(--green);margin-top:4px;min-height:14px"></div>
+  </div>
+</div>
+</div>
+
+<!-- Help overlay -->
+<div class="help-overlay" id="helpOv" onclick="if(event.target===this)toggleHelp()">
+<div class="help-box">
+  <h2>Keyboard Shortcuts</h2>
+  <dl>
+    <dt>Space</dt><dd>Play / Pause</dd>
+    <dt>Left / Right</dt><dd>Prev / Next frame</dd>
+    <dt>Shift+L / R</dt><dd>Jump 10 frames</dd>
+    <dt>1 / 2 / 3 / 4</dt><dd>Exact / Partial / Negative / Unsure</dd>
+    <dt>S</dt><dd>Save annotation</dd>
+    <dt>N</dt><dd>Save & Next scene</dd>
+    <dt>K</dt><dd>Skip scene</dd>
+    <dt>I / O</dt><dd>Set witness start / end</dd>
+    <dt>R</dt><dd>Reset witness interval</dd>
+    <dt>E</dt><dd>Add evidence marker at current frame</dd>
+    <dt>M / T / L</dt><dd>Toggle Map / Tails / Labels</dd>
+  </dl>
+  <button onclick="toggleHelp()" style="margin-top:10px;width:100%">Close</button>
+</div>
+</div>
+
+<script>
+const API='';
+let queries=[],scenes=[],curQ=null,curS=null,curSD=null;
+let curLbl='unsure',sOff=0;
+let playing=false,playSpeed=1,frameIdx=0,totalFrames=0,animId=null,lastT=0;
+let boundAg={},bindVars=[],witStart=null,witEnd=null;
+let quickTags=new Set(),evidenceMarkers=[];
+const CC={vehicle:'#3b82f6',pedestrian:'#f59e0b',cyclist:'#22c55e',unknown:'#71717a'};
+const QTAG_LIST=['hard_brake','stop','turn_left','turn_right','near_miss','in_crosswalk','stop_at_stopbar','yield_to','pedestrian_crossing','vehicle_near_pedestrian'];
+
+// ===== INIT =====
+async function init(){await ldQ();await ldProg()}
+
+// ===== QUERIES =====
+async function ldQ(){const r=await(await fetch(`${API}/api/queries`)).json();queries=r.queries||[];rndrQ()}
+function rndrQ(){document.getElementById('qList').innerHTML=queries.map((q,i)=>`<div class="qi ${curQ?.query_id===q.query_id?'sel':''}" onclick="selQ(${i})"><div class="nl">${q.nl_query}</div><div class="cat">${q.query_category} | ${q.difficulty}</div></div>`).join('')}
+async function selQ(i){curQ=queries[i];rndrQ();bindVars=curQ.gold_dsl?.bindings?.map(b=>b.name)||[];boundAg={};sOff=0;swTab('s',document.querySelectorAll('.tab')[1]);await ldScenes();document.getElementById('qryBanner').textContent=curQ.nl_query}
+
+// ===== SCENES =====
+async function ldScenes(){const s=document.getElementById('sSrch').value;const u=document.getElementById('sUnlab').checked;let url=`${API}/api/scenes?offset=${sOff}&limit=30`;if(s)url+=`&search=${s}`;if(u&&curQ)url+=`&unlabeled_only=true&query_id=${curQ.query_id}`;const r=await(await fetch(url)).json();scenes=r.scenes||[];rndrS(r.total)}
+function rndrS(t){document.getElementById('sList').innerHTML=scenes.map(s=>`<div class="si ${curS?.scene_id===s.scene_id?'sel':''}" onclick="selS('${s.scene_id}')"><div class="id">${s.scene_id}</div><div class="meta">${s.num_agents}ag | ${s.duration_s}s | int:${s.intersection_id||'?'}</div></div>`).join('')+(t?`<div style="text-align:center;font-size:9px;color:var(--muted);margin-top:4px">${t} total</div>`:'')}
+function pgPrev(){sOff=Math.max(0,sOff-30);ldScenes()} function pgNext(){sOff+=30;ldScenes()}
+async function selS(id){const r=await fetch(`${API}/api/scenes/${id}`);curSD=await r.json();curS={scene_id:id};rndrS();showViz();showAnn();await ldAnn();draw()}
+
+// ===== VISUALIZATION =====
+let vb={x:0,y:0,w:600,h:400}; // viewbox cache
+function showViz(){document.getElementById('emptyV').style.display='none';document.getElementById('vizW').style.display='flex';document.getElementById('vSid').textContent=curSD.scene_id;document.getElementById('vMeta').textContent=`${curSD.num_agents}ag | ${curSD.duration_s}s`;computeFrames();frameIdx=0;updateTimeline()}
+
+function computeFrames(){if(!curSD?.tracks?.length){totalFrames=0;return}
+// Gather all unique timestamps across tracks, sorted
+const allTS=new Set();curSD.tracks.forEach(t=>t.timestamps.forEach(ts=>allTS.add(ts)));
+curSD._sortedTS=[...allTS].sort();totalFrames=curSD._sortedTS.length;
+// Precompute normalized times
+const t0=parseTS(curSD._sortedTS[0]),tN=parseTS(curSD._sortedTS[totalFrames-1]);
+curSD._dur=tN-t0||1;curSD._t0=t0}
+
+function parseTS(ts){return typeof ts==='number'?ts:new Date(ts).getTime()/1000}
+
+function interpTrack(track,time){// Linear interp x,y at given time (seconds since epoch)
+const ts=track.timestamps.map(parseTS);const xs=track.utm_x||track.x;const ys=track.utm_y||track.y;
+if(time<=ts[0])return{x:xs[0],y:ys[0],active:time>=ts[0]-.5};if(time>=ts[ts.length-1])return{x:xs[ts.length-1],y:ys[ts.length-1],active:time<=ts[ts.length-1]+.5};
+for(let i=0;i<ts.length-1;i++){if(time>=ts[i]&&time<=ts[i+1]){const f=(time-ts[i])/(ts[i+1]-ts[i]);return{x:xs[i]+(xs[i+1]-xs[i])*f,y:ys[i]+(ys[i+1]-ys[i])*f,active:true}}}
+return{x:xs[0],y:ys[0],active:false}}
+
+function draw(){const svg=document.getElementById('svg');const d=curSD;if(!d?.tracks?.length)return;
+const showTails=document.getElementById('togTails').checked;const showLbls=document.getElementById('togLabels').checked;const showMap=document.getElementById('togMap').checked;
+// Bounds
+let ax=[],ay=[];d.tracks.forEach(t=>{(t.utm_x||t.x).forEach(v=>ax.push(v));(t.utm_y||t.y).forEach(v=>ay.push(v))});
+if(showMap)(d.zones||[]).forEach(z=>z.coords.forEach(c=>{ax.push(c[0]);ay.push(c[1])}));
+const mx=Math.min(...ax),Mx=Math.max(...ax),my=Math.min(...ay),My=Math.max(...ay);
+const px=(Mx-mx)*.1||10,py=(My-my)*.1||10;
+vb={x:mx-px,y:-(My+py),w:(Mx-mx)+2*px,h:(My-my)+2*py};
+svg.setAttribute('viewBox',`${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
+
+let h='';
+// Grid
+h+=`<defs><pattern id="g" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="#1a1d27" stroke-width=".3"/></pattern></defs><rect x="${vb.x}" y="${vb.y}" width="${vb.w}" height="${vb.h}" fill="url(#g)"/>`;
+// Zones
+if(showMap)(d.zones||[]).forEach(z=>{const pts=z.coords.map(c=>`${c[0]},${-c[1]}`).join(' ');const fc={xwalk:'rgba(250,204,21,.12)',stopbar:'rgba(239,68,68,.12)',sidewalk:'rgba(156,163,175,.08)',pedwait:'rgba(168,85,247,.12)'}; const sc={xwalk:'#fbbf24',stopbar:'#ef4444',sidewalk:'#6b7280',pedwait:'#a855f7'};h+=`<polygon points="${pts}" fill="${fc[z.zone_type]||'none'}" stroke="${sc[z.zone_type]||'#444'}" stroke-width=".4"/>`});
+// Witness interval overlay (timeline is separate, but shade SVG bg if set)
+// Trajectories + current positions
+const curTime=curSD._t0+(frameIdx/Math.max(totalFrames-1,1))*curSD._dur;
+d.tracks.forEach(t=>{const xs=t.utm_x||t.x;const ys=t.utm_y||t.y;const col=CC[t.agent_class]||'#71717a';
+const isBound=Object.values(boundAg).includes(t.agent_id);const op=isBound?1:.4;
+// Full trail
+if(showTails){const pts=xs.map((x,i)=>`${x},${-ys[i]}`).join(' ');h+=`<polyline points="${pts}" fill="none" stroke="${col}" stroke-width=".8" opacity="${op*.5}"/>`}
+// Current position
+const p=interpTrack(t,curTime);if(p.active){
+h+=`<circle cx="${p.x}" cy="${-p.y}" r="${isBound?2.5:1.5}" fill="${col}" opacity="${op}" stroke="${isBound?'#fff':'none'}" stroke-width="${isBound?.5:0}"/>`;
+if(showLbls)h+=`<text x="${p.x+2.5}" y="${-p.y-2}" fill="${col}" font-size="2.5" opacity="${op}">${t.agent_id}</text>`}
+// Start/end markers
+h+=`<circle cx="${xs[0]}" cy="${-ys[0]}" r="1" fill="${col}" opacity="${op*.3}"/>`;
+const li=xs.length-1;h+=`<circle cx="${xs[li]}" cy="${-ys[li]}" r="1" fill="${col}" stroke="#fff" stroke-width=".3" opacity="${op*.3}"/>`});
+// Evidence markers on viz
+evidenceMarkers.forEach(em=>{if(em.frame!==undefined){const t2=curSD._t0+(em.frame/Math.max(totalFrames-1,1))*curSD._dur;
+// small diamond marker
+h+=`<circle cx="${vb.x+vb.w*.05}" cy="${vb.y+vb.h*.05}" r="1" fill="var(--cyan)" opacity=".5"/>`}});
+svg.innerHTML=h;rndrAg()}
+
+function rndrAg(){const el=document.getElementById('agList');if(!curSD)return;
+el.innerHTML=curSD.tracks.map(t=>{const bv=Object.entries(boundAg).find(([_,id])=>id===t.agent_id)?.[0];
+return`<div class="ag-row ${bv?'sel':''}" onclick="togBind('${t.agent_id}')"><div class="ag-dot dot-${t.agent_class}"></div><span style="font-family:monospace">#${t.agent_id}</span><span style="color:var(--muted)">${t.agent_class}</span>${t.speed_max?`<span style="color:var(--muted);margin-left:auto;font-size:9px">${t.speed_max}m/s</span>`:''}${bv?`<span class="badge labeled">${bv}</span>`:''}</div>`}).join('')}
+
+function togBind(aid){if(!bindVars.length)return;const ev=Object.entries(boundAg).find(([_,id])=>id===aid)?.[0];
+if(ev){delete boundAg[ev]}else{const nv=bindVars.find(v=>!(v in boundAg));if(nv)boundAg[nv]=aid}
+rndrAg();rndrBind();draw()}
+
+function rndrBind(){const el=document.getElementById('bindList');if(!bindVars.length){el.innerHTML='<span style="font-size:10px;color:var(--muted)">No variables</span>';return}
+el.innerHTML=bindVars.map(v=>{const a=boundAg[v]||'';return`<div style="display:flex;align-items:center;gap:3px;margin:2px 0;font-size:10px"><span style="font-family:monospace;width:20px">${v}:</span><input value="${a}" style="flex:1;font-size:10px;padding:2px 4px" onchange="boundAg['${v}']=this.value;draw();rndrAg()"><button class="sec" style="padding:1px 4px;font-size:9px" onclick="delete boundAg['${v}'];rndrBind();draw();rndrAg()">x</button></div>`}).join('')}
+
+// ===== PLAYBACK =====
+function togglePlay(){playing=!playing;document.getElementById('playBtn').textContent=playing?'Pause':'Play';if(playing){lastT=performance.now();anim()}}
+function anim(){if(!playing)return;const now=performance.now();const dt=(now-lastT)/1000*playSpeed;lastT=now;
+const framesPerSec=totalFrames/(curSD?._dur||1);frameIdx=Math.min(totalFrames-1,frameIdx+dt*framesPerSec);
+if(frameIdx>=totalFrames-1){playing=false;document.getElementById('playBtn').textContent='Play';frameIdx=totalFrames-1}
+updateTimeline();draw();animId=requestAnimationFrame(anim)}
+function frameNext(){frameIdx=Math.min(totalFrames-1,frameIdx+1);updateTimeline();draw()}
+function framePrev(){frameIdx=Math.max(0,frameIdx-1);updateTimeline();draw()}
+function seekTo(frac){frameIdx=Math.round(frac*(totalFrames-1));updateTimeline();draw()}
+function updateTimeline(){const frac=totalFrames>1?frameIdx/(totalFrames-1):0;
+document.getElementById('tlPos').style.left=`${frac*100}%`;
+const cur=(frameIdx/Math.max(totalFrames-1,1))*(curSD?._dur||0);
+document.getElementById('tLbl').textContent=`${cur.toFixed(1)}s / ${(curSD?._dur||0).toFixed(1)}s`;
+updateWitViz()}
+
+// Timeline click-to-seek
+document.getElementById('tlBar')?.addEventListener('click',function(e){const r=this.getBoundingClientRect();const frac=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width));seekTo(frac)});
+
+// ===== WITNESS INTERVAL =====
+function setWitStart(){witStart=frameIdx/Math.max(totalFrames-1,1)*(curSD?._dur||0);updateWitViz();rndrWit()}
+function setWitEnd(){witEnd=frameIdx/Math.max(totalFrames-1,1)*(curSD?._dur||0);updateWitViz();rndrWit()}
+function clearWit(){witStart=null;witEnd=null;updateWitViz();rndrWit()}
+function updateWitViz(){const iv=document.getElementById('tlInterval');if(witStart!==null&&witEnd!==null&&curSD?._dur){const dur=curSD._dur;const l=(witStart/dur)*100;const w=((witEnd-witStart)/dur)*100;iv.style.display='block';iv.style.left=l+'%';iv.style.width=Math.max(0,w)+'%'}else{iv.style.display='none'}}
+function rndrWit(){const el=document.getElementById('witInfo');if(witStart!==null||witEnd!==null){el.innerHTML=`<span style="color:var(--green)">[${witStart?.toFixed(1)||'?'}s - ${witEnd?.toFixed(1)||'?'}s]</span>`}else{el.innerHTML='<span style="color:var(--muted)">Use W.Start/W.End or [I]/[O]</span>'}}
+
+// ===== QUICK TAGS =====
+function initQTags(){document.getElementById('qTags').innerHTML=QTAG_LIST.map(t=>`<span class="qtag ${quickTags.has(t)?'on':''}" onclick="togQTag('${t}')">${t}</span>`).join('')}
+function togQTag(t){if(quickTags.has(t))quickTags.delete(t);else quickTags.add(t);initQTags()}
+
+// ===== EVIDENCE MARKERS =====
+function addEvMarker(){if(!curSD)return;const time=(frameIdx/Math.max(totalFrames-1,1))*(curSD._dur||0);
+evidenceMarkers.push({time:parseFloat(time.toFixed(2)),frame:Math.round(frameIdx),label:'event'});rndrEv();draw()}
+function rndrEv(){document.getElementById('evList').innerHTML=evidenceMarkers.map((m,i)=>`<div style="display:flex;align-items:center;gap:4px;margin:1px 0"><span style="color:var(--cyan)">@${m.time}s</span><input value="${m.label}" style="flex:1;font-size:9px;padding:1px 3px" onchange="evidenceMarkers[${i}].label=this.value"><button class="sec" style="padding:0 4px;font-size:9px" onclick="evidenceMarkers.splice(${i},1);rndrEv()">x</button></div>`).join('')||'<span style="color:var(--muted)">None</span>'}
+
+// ===== ANNOTATION =====
+function showAnn(){document.getElementById('emptyA').style.display='none';document.getElementById('annF').style.display='block';document.getElementById('aQL').textContent=curQ?.nl_query||'';document.getElementById('aSL').textContent=curS?.scene_id||'';resetForm()}
+function resetForm(){setLbl('unsure');document.getElementById('conf').value=3;document.getElementById('notes').value='';boundAg={};witStart=null;witEnd=null;quickTags=new Set();evidenceMarkers=[];rndrBind();rndrWit();initQTags();rndrEv();document.getElementById('saveMsg').textContent=''}
+async function ldAnn(){if(!curQ||!curS)return;const r=await(await fetch(`${API}/api/annotations?scene_id=${curS.scene_id}&query_id=${curQ.query_id}`)).json();if(r.annotation){const a=r.annotation;setLbl(a.relevance_label);document.getElementById('conf').value=a.confidence;document.getElementById('notes').value=a.notes||'';boundAg=a.bound_agents||{};witStart=a.witness_time_start;witEnd=a.witness_time_end;quickTags=new Set(a.quick_tags||[]);evidenceMarkers=a.evidence_markers||[];rndrBind();rndrWit();initQTags();rndrEv();updateWitViz();draw();rndrAg();document.getElementById('saveMsg').textContent='Loaded existing'}}
+function setLbl(l){curLbl=l;['exact','partial','negative','unsure'].forEach(x=>{const el=document.getElementById('l'+x[0].toUpperCase());el.className=`lbl-btn ${l===x?'a-'+x:''}`})}
+async function saveAnn(){if(!curQ||!curS)return;
+await fetch(`${API}/api/annotations`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({scene_id:curS.scene_id,query_id:curQ.query_id,relevance_label:curLbl,confidence:parseInt(document.getElementById('conf').value),bound_agents:boundAg,witness_time_start:witStart,witness_time_end:witEnd,notes:document.getElementById('notes').value,quick_tags:[...quickTags],evidence_markers:evidenceMarkers})});
+document.getElementById('saveMsg').textContent='Saved!';setTimeout(()=>document.getElementById('saveMsg').textContent='',2000);await ldProg();await ldScenes()}
+async function saveNext(){await saveAnn();const i=scenes.findIndex(s=>s.scene_id===curS?.scene_id);if(i>=0&&i<scenes.length-1)await selS(scenes[i+1].scene_id)}
+function skipS(){const i=scenes.findIndex(s=>s.scene_id===curS?.scene_id);if(i>=0&&i<scenes.length-1)selS(scenes[i+1].scene_id)}
+
+// ===== TABS =====
+function swTab(t,el){document.querySelectorAll('.tb .tab').forEach(x=>x.classList.remove('act'));if(el)el.classList.add('act');document.getElementById('qTab').style.display=t==='q'?'block':'none';document.getElementById('sTab').style.display=t==='s'?'block':'none';if(t==='s')ldScenes()}
+
+// ===== PROGRESS =====
+async function ldProg(){const r=await(await fetch(`${API}/api/progress`)).json();document.getElementById('progBadge').textContent=`${r.total_annotations} labels | ${r.total_scenes} scenes`}
+
+// ===== HELP =====
+function toggleHelp(){const h=document.getElementById('helpOv');h.style.display=h.style.display==='flex'?'none':'flex'}
+
+// ===== KEYBOARD =====
+document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA'||e.target.tagName==='SELECT')return;
+if(e.key===' '){e.preventDefault();togglePlay()}
+else if(e.key==='ArrowLeft'){e.preventDefault();if(e.shiftKey){frameIdx=Math.max(0,frameIdx-10);updateTimeline();draw()}else framePrev()}
+else if(e.key==='ArrowRight'){e.preventDefault();if(e.shiftKey){frameIdx=Math.min(totalFrames-1,frameIdx+10);updateTimeline();draw()}else frameNext()}
+else if(e.key==='1')setLbl('exact');else if(e.key==='2')setLbl('partial');else if(e.key==='3')setLbl('negative');else if(e.key==='4')setLbl('unsure');
+else if(e.key==='s'&&!e.ctrlKey){e.preventDefault();saveAnn()}
+else if(e.key==='n'){e.preventDefault();saveNext()}
+else if(e.key==='k'){e.preventDefault();skipS()}
+else if(e.key==='i'||e.key==='I')setWitStart();
+else if(e.key==='o'||e.key==='O')setWitEnd();
+else if(e.key==='r'||e.key==='R')clearWit();
+else if(e.key==='e'||e.key==='E')addEvMarker();
+else if(e.key==='m'||e.key==='M'){document.getElementById('togMap').checked=!document.getElementById('togMap').checked;draw()}
+else if(e.key==='t'||e.key==='T'){document.getElementById('togTails').checked=!document.getElementById('togTails').checked;draw()}
+else if(e.key==='l'||e.key==='L'){document.getElementById('togLabels').checked=!document.getElementById('togLabels').checked;draw()}
+else if(e.key==='?')toggleHelp()});
+
+// ===== BOOT =====
+init();
+</script>
+</body>
+</html>

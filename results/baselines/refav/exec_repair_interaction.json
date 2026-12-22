@@ -1,0 +1,30 @@
+{
+ "Q100": {
+  "retrieved": [],
+  "errors": {
+   "TypeError": 51
+  },
+  "exception": true,
+  "traceback": "Traceback (most recent call last):\n  File \"refav_execute.py\", line 111, in _scene_job\n    exec(code, ns)\n  File \"<scenario>\", line 20, in <module>\n  File \"refav_api.py\", line 256, in scenario_and\n    keys &= set(s)\n            ^^^^^^\nTypeError: 'function' object is not iterable\n",
+  "no_output_scenes": 0,
+  "max_scene_s": 0.0008464159909635782
+ },
+ "Q157": {
+  "retrieved": [],
+  "errors": {},
+  "exception": false,
+  "traceback": null,
+  "no_output_scenes": 0,
+  "max_scene_s": 3.933277912437916e-05
+ },
+ "Q198": {
+  "retrieved": [],
+  "errors": {
+   "IndexError": 51
+  },
+  "exception": true,
+  "traceback": "Traceback (most recent call last):\n  File \"refav_execute.py\", line 111, in _scene_job\n    exec(code, ns)\n  File \"<scenario>\", line 12, in <module>\n  File \"<scenario>\", line 9, in moving_for_8_seconds\nIndexError: only integers, slices (`:`), ellipsis (`...`), numpy.newaxis (`None`) and integer or boolean arrays are valid indices\n",
+  "no_output_scenes": 0,
+  "max_scene_s": 0.00034562498331069946
+ }
+}
