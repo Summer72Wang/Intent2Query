@@ -40,7 +40,9 @@
   }
   h1 .brand { color: var(--navy); }
   .authors { font-size: 19px; margin: 0; }
-  .authors span { white-space: nowrap; margin: 0 10px; }
+  .authors span { white-space: nowrap; margin: 0 10px; display: inline-block; }
+  .authors a { color: var(--navy); text-decoration: none; }
+  .authors a:hover { text-decoration: underline; text-underline-offset: 3px; }
   .affil { color: var(--muted); margin: 4px 0 0; }
   .venue {
     display: inline-block;
@@ -105,7 +107,7 @@
   <header class="hero">
     <img class="logo" src="static/images/banner.png" alt="Intent2Query logo">
     <h1><span class="brand">Intent2Query</span>: From Natural Language Intent to Executable Spatiotemporal Queries for Multi-Agent Trajectory Retrieval</h1>
-    <p class="authors"><span>Xia Wang</span><span>Ziyan An</span><span>Meiyi Ma</span><span>Jonathan Sprinkle</span></p>
+    <p class="authors"><span><a href="https://summer72wang.github.io/">Xia Wang</a></span><span>Ziyan An</span><span>Meiyi Ma</span><span>Jonathan Sprinkle</span></p>
     <p class="affil">Vanderbilt University, Nashville, TN, USA</p>
     <span class="venue">ICLR 2027</span>
     <nav class="buttons" aria-label="Links">
