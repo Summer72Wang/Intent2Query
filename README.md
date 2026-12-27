@@ -12,7 +12,7 @@
 <p align="center"><b>ICLR 2027</b></p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/arXiv-coming%20soon-b31b1b.svg" alt="arXiv: coming soon">
+  <a href="https://arxiv.org/abs/2612.36222"><img src="https://img.shields.io/badge/arXiv-2612.36222-b31b1b.svg" alt="arXiv: 2612.36222"></a>
   <a href="https://ndot-laddms.org/"><img src="https://img.shields.io/badge/Dataset-LADDMS-0f766e.svg" alt="Dataset: LADDMS"></a>
   <a href="https://summer72wang.github.io/Intent2Query/"><img src="https://img.shields.io/badge/Project-Website-4c1d95.svg" alt="Project website"></a>
 </p>
